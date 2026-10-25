@@ -421,7 +421,7 @@ This section lists all public request and response structs for the Name.com clie
     *   `pub autorenew_enabled: Option<bool>`
     *   `pub locked: Option<bool>`
     *   `pub privacy_enabled: Option<bool>`
-*   **`struct AvailabilityResult`**: The result of an availability check for a single domain.
+*   **`struct AvailabilityResult`**: The result of an availability check for a single domain. Name.com omits fields that hold their default value, so every field except `domain_name` falls back to `false`, `0.0` or `""` when absent. A `purchase_price` of `0.0` means no price was returned.
     *   `pub domain_name: String`
     *   `pub purchasable: bool`
     *   `pub premium: bool`
