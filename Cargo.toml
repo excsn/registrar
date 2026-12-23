@@ -12,8 +12,13 @@ categories = ["api-bindings", "web-programming"]
 readme = "README.md"
 repository = "https://github.com/excsn/registrar"
 
-exclude = [
-  "/tests/",
+include = [
+  "/src/**/*.rs",
+  "/Cargo.toml",
+  "/Cargo.lock",
+  "/README.md",
+  "/README.USAGE.md",
+  "/API_REFERENCE.md",
 ]
 
 [features]
