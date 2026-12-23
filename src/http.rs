@@ -34,8 +34,12 @@ pub(crate) fn segment(value: &str) -> String {
   escaped
 }
 
-/// How long a rate-limited response asks to wait: `Retry-After` in seconds or `X-RateLimit-Reset` as a Unix time.
+/// How long a 429 asks to wait: `Retry-After` in seconds or `X-RateLimit-Reset` as a Unix time.
+/// Porkbun sends the headers with other responses too.
 pub(crate) fn retry_after(response: &Response<AsyncBody>) -> Option<Duration> {
+  if response.status().as_u16() != 429 {
+    return None;
+  }
   let number = |name: &str| response.headers().get(name)?.to_str().ok()?.trim().parse::<u64>().ok();
   if let Some(seconds) = number("retry-after") {
     return Some(Duration::from_secs(seconds));

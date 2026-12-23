@@ -54,3 +54,17 @@ pub(crate) fn map<'de, D: Deserializer<'de>, T: DeserializeOwned>(
     Some(MapOrList::List(_)) | None => HashMap::new(),
   })
 }
+
+/// An object, which PHP encodes as `[]` when it is empty.
+pub(crate) fn object<'de, D: Deserializer<'de>, T: DeserializeOwned>(deserializer: D) -> Result<Option<T>, D::Error> {
+  #[derive(Deserialize)]
+  #[serde(untagged)]
+  enum ObjectOrList<T> {
+    List([(); 0]),
+    Object(T),
+  }
+  Ok(match Option::<ObjectOrList<T>>::deserialize(deserializer)? {
+    Some(ObjectOrList::Object(object)) => Some(object),
+    Some(ObjectOrList::List(_)) | None => None,
+  })
+}

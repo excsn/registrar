@@ -580,3 +580,26 @@ async fn api_errors_carry_status_code_and_retry_delay() {
     }
   }
 }
+
+#[tokio::test]
+async fn retry_delay_is_only_read_from_a_429() {
+  let body = r#"{"status":"ERROR","code":"INVALID_DOMAIN","message":"no"}"#;
+  let server = FakeServer::start_with_headers(&[(400, "X-RateLimit-Reset: 1\r\nRetry-After: 9\r\n", body)]);
+  match client(&server).ping().await {
+    Err(Error::Api(error)) => assert_eq!(error.retry_after, None),
+    other => panic!("expected an API error, got {other:?}"),
+  }
+}
+
+#[tokio::test]
+async fn contacts_that_are_not_set_are_read() {
+  for body in [
+    r#"{"status":"SUCCESS","contacts":[]}"#,
+    r#"{"status":"SUCCESS","contacts":null}"#,
+    r#"{"status":"SUCCESS","contacts":{"registrant":[],"admin":null}}"#,
+  ] {
+    let server = FakeServer::start(&[(200, body)]);
+    let contacts = client(&server).domain("a.com").contacts().await.unwrap_or_else(|e| panic!("{body}: {e}"));
+    assert_eq!(contacts, Default::default());
+  }
+}

@@ -289,7 +289,7 @@ impl<'a> Domain<'a> {
       .client
       .get(&format!("/domain/getContacts/{}", segment(self.domain)), &[])
       .await?;
-    Ok(response.contacts)
+    Ok(response.contacts.unwrap_or_default())
   }
 
   /// Changes the domain's contacts.

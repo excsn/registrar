@@ -414,19 +414,20 @@ pub struct Contact {
 /// The contacts of a domain by role.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq)]
 pub struct Contacts {
-  #[serde(skip_serializing_if = "Option::is_none")]
+  #[serde(default, deserialize_with = "lenient::object", skip_serializing_if = "Option::is_none")]
   pub registrant: Option<Contact>,
-  #[serde(skip_serializing_if = "Option::is_none")]
+  #[serde(default, deserialize_with = "lenient::object", skip_serializing_if = "Option::is_none")]
   pub admin: Option<Contact>,
-  #[serde(skip_serializing_if = "Option::is_none")]
+  #[serde(default, deserialize_with = "lenient::object", skip_serializing_if = "Option::is_none")]
   pub tech: Option<Contact>,
-  #[serde(skip_serializing_if = "Option::is_none")]
+  #[serde(default, deserialize_with = "lenient::object", skip_serializing_if = "Option::is_none")]
   pub billing: Option<Contact>,
 }
 
 #[derive(Deserialize)]
 pub(crate) struct ContactsResponse {
-  pub contacts: Contacts,
+  #[serde(default, deserialize_with = "lenient::object")]
+  pub contacts: Option<Contacts>,
 }
 
 /// Options for changing the contacts of a domain. Set `contacts` or `contact`.
