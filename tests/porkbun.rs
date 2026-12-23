@@ -10,7 +10,7 @@ use uuid::Uuid;
 async fn ping_succeeds() {
   let _turn = common::PORKBUN_TURN.lock().await;
   let client = common::porkbun_client();
-  let result = client.ping().await;
+  let result = patiently!(client.ping());
   assert!(result.is_ok(), "Porkbun ping failed: {:?}", result.err());
   println!("Porkbun ping successful. Your IP is: {}", result.unwrap().your_ip);
 }
@@ -34,9 +34,7 @@ async fn can_create_and_get_dns_record() {
     ..Default::default()
   };
 
-  let create_result = dns_client
-    .create_record(options)
-    .await
+  let create_result = patiently!(dns_client.create_record(options.clone()))
     .expect("SETUP FAILED: Could not create DNS record.");
   let new_record_id = create_result.id;
   println!("[Setup] Created Porkbun DNS record with ID: {}", new_record_id);
@@ -45,9 +43,7 @@ async fn can_create_and_get_dns_record() {
   let guard = common::PorkbunDnsRecordGuard::new(new_record_id, domain_name, &client);
 
   // --- EXECUTE & ASSERT ---
-  let retrieved_record = dns_client
-    .retrieve_record_by_id(new_record_id)
-    .await
+  let retrieved_record = patiently!(dns_client.retrieve_record_by_id(new_record_id))
     .expect("Failed to retrieve DNS record by ID.")
     .expect("Expected to find record by ID, but it was not found.");
 
@@ -76,16 +72,12 @@ async fn can_create_and_get_url_forward() {
     redirect_type: None,
   };
 
-  domain_client
-    .add_url_forward(&options)
-    .await
+  patiently!(domain_client.add_url_forward(&options))
     .expect("SETUP FAILED: Could not create URL forward.");
   println!("[Setup] Created URL forward for subdomain: {}", unique_subdomain);
 
   // --- EXECUTE & ASSERT ---
-  let forwards = domain_client
-    .get_url_forwarding()
-    .await
+  let forwards = patiently!(domain_client.get_url_forwarding())
     .expect("Failed to retrieve URL forwards.");
   let record = forwards
     .into_iter()
@@ -114,9 +106,7 @@ async fn can_create_and_get_glue_record() {
     IpAddr::from_str("2001:4860:4860::8888").unwrap(),
   ];
 
-  domain_client
-    .create_glue_record(&subdomain, &ips)
-    .await
+  patiently!(domain_client.create_glue_record(&subdomain, &ips))
     .expect("SETUP FAILED: Could not create glue record.");
   println!("[Setup] Creating Porkbun glue record: {}", subdomain);
 
@@ -127,9 +117,7 @@ async fn can_create_and_get_glue_record() {
   println!("[Test] Verifying glue record {} exists...", _guard.subdomain);
   tokio::time::sleep(Duration::from_secs(3)).await;
 
-  let all_records = domain_client
-    .get_glue_records()
-    .await
+  let all_records = patiently!(domain_client.get_glue_records())
     .expect("Failed to get glue records");
   let maybe_record = all_records
     .into_iter()
@@ -142,8 +130,7 @@ async fn can_create_and_get_glue_record() {
 /// Records a failed call and goes on, so one run shows every call the sandbox refuses.
 macro_rules! call {
   ($failed:ident, $name:literal, $call:expr) => {{
-    tokio::time::sleep(Duration::from_millis(400)).await;
-    match $call.await {
+    match patiently!($call) {
       Ok(value) => {
         println!("[Test] {} ok", $name);
         Some(value)
@@ -213,8 +200,9 @@ async fn one_domain_can_be_managed() {
   if let Some(contacts) = call!(failed, "domain.contacts after the update", domain.contacts()) {
     assert_eq!(contacts.registrant.and_then(|contact| contact.first_name).as_deref(), Some("Ada"));
   }
-  let pricing = client.get_pricing_for(&["com"]).await.expect("Failed to read the price.");
-  let cost = common::cents(&pricing.pricing["com"].renewal);
+  let tld = name.split_once('.').expect("a domain name").1;
+  let pricing = patiently!(client.get_pricing_for(&[tld])).expect("Failed to read the price.");
+  let cost = common::cents(&pricing.pricing[tld].renewal);
   let options = RenewOptions { cost, ..Default::default() };
   call!(failed, "domain.preview_renew", domain.preview_renew(&options));
   let keyed = client.with_idempotency_key(Uuid::new_v4().to_string());
@@ -229,7 +217,7 @@ async fn one_domain_can_be_managed() {
 
 #[tokio::test]
 async fn dns_can_be_changed() {
-  use registrar::porkbun::dns::types::{DnsRecordBulkEditOptions, DnsRecordEditOptions, DnssecRecord, ZoneRecord};
+  use registrar::porkbun::dns::types::{DnsRecordBulkEditOptions, DnsRecordEditOptions, DnsRestoreOptions, DnssecRecord, ZoneRecord};
   let _turn = common::PORKBUN_TURN.lock().await;
   let client = common::porkbun_client();
   let name = common::porkbun_domain().await;
@@ -239,7 +227,7 @@ async fn dns_can_be_changed() {
 
   let preview = call!(failed, "dry_run", client.dry_run(|c| async move { c.dns(name).create_record(options("192.0.2.9")).await }));
   println!("[Test] dry run would succeed: {:?}", preview.and_then(|preview| preview.would_succeed));
-  assert!(dns.retrieve_records_by_name_type("A", "bulk").await.unwrap().is_empty(), "the dry run created a record");
+  assert!(patiently!(dns.retrieve_records_by_name_type("A", "bulk")).unwrap().is_empty(), "the dry run created a record");
 
   if let Some(record) = call!(failed, "dns.create_record", dns.create_record(options("192.0.2.1"))) {
     call!(failed, "dns.edit_record_by_id", dns.edit_record_by_id(record.id, DnsRecordEditOptions { name: Some("bulk"), r#type: Some("A"), content: Some("192.0.2.2"), ..Default::default() }));
@@ -255,6 +243,7 @@ async fn dns_can_be_changed() {
   call!(failed, "dns.preflight", dns.preflight(None));
   if let Some(point) = call!(failed, "dns.history", dns.history()).and_then(|points| points.first().map(|point| point.id)) {
     call!(failed, "dns.diff", dns.diff(point));
+    call!(failed, "dns.restore", dns.restore(&DnsRestoreOptions { snapshot_id: point, ..Default::default() }));
   }
   let ds = DnssecRecord {
     key_tag: "12345".to_string(),
@@ -282,12 +271,106 @@ async fn webhook_can_be_changed_and_deleted() {
   let mut failed = Vec::new();
   call!(failed, "webhooks.event_types", webhooks.event_types());
   let url = format!("https://example.com/{}", Uuid::new_v4());
-  let endpoint = webhooks.create(&url, Some(&["domain.renewed"])).await.expect("Failed to create the webhook.");
+  let endpoint = patiently!(webhooks.create(&url, Some(&["domain.renewed"]))).expect("Failed to create the webhook.");
   call!(failed, "webhooks.get", webhooks.get(endpoint.id));
   call!(failed, "webhooks.list", webhooks.list());
   call!(failed, "webhooks.update", webhooks.update(&WebhookUpdateOptions { id: endpoint.id, status: Some("DISABLED"), ..Default::default() }));
   call!(failed, "webhooks.rotate_secret", webhooks.rotate_secret(endpoint.id));
   call!(failed, "webhooks.deliveries", webhooks.deliveries(&DeliveryOptions::default()));
   call!(failed, "webhooks.delete", webhooks.delete(endpoint.id));
+  assert!(failed.is_empty(), "{failed:#?}");
+}
+
+/// For calls a sandbox may turn down: an answer from the API passes, a response the crate cannot read does not.
+macro_rules! answered {
+  ($failed:ident, $name:literal, $call:expr) => {{
+    match patiently!($call) {
+      Ok(_) => println!("[Test] {} ok", $name),
+      Err(registrar::Error::Api(error)) => println!("[Test] {} REFUSED {} {:?}: {error}", $name, error.status, error.code),
+      Err(error) => $failed.push(format!("{}: {error:?}", $name)),
+    }
+  }};
+}
+
+#[tokio::test]
+async fn remaining_calls_work() {
+  use registrar::porkbun::{account::types::ListInvoicesOptions, market::types::AftermarketOptions, webhooks::types::DeliveryOptions};
+  let _turn = common::PORKBUN_TURN.lock().await;
+  let client = common::porkbun_client();
+  let name = common::porkbun_domain().await;
+  let domain = client.domain(name);
+  let mut failed = Vec::new();
+
+  let ip = |text: &str| [text.parse::<IpAddr>().unwrap()];
+  call!(failed, "domain.create_glue_record", domain.create_glue_record("ns9", &ip("192.0.2.1")));
+  call!(failed, "domain.update_glue_record", domain.update_glue_record("ns9", &ip("192.0.2.2")));
+  if let Some(records) = call!(failed, "domain.get_glue_records", domain.get_glue_records()) {
+    println!("[Test] glue records: {records:?}");
+  }
+  call!(failed, "domain.delete_glue_record", domain.delete_glue_record("ns9"));
+
+  let free = format!("registrar-test-{}.net", Uuid::new_v4().simple());
+  answered!(failed, "domains.check", client.domains().check(&[name, &free]));
+  answered!(failed, "dns.scan", client.dns(name).scan());
+  answered!(failed, "ssl.retrieve_bundle", client.ssl(name).retrieve_bundle());
+  answered!(failed, "market.aftermarket", client.market().aftermarket(&AftermarketOptions { query: "fox", tld: None, sale_type: None, price_min: None, price_max: None, limit: Some(2) }));
+
+  if let Some(list) = call!(failed, "account.invoices", client.account().invoices(&ListInvoicesOptions::default())) {
+    println!("[Test] {} invoices", list.invoices.len());
+    if let Some(invoice) = list.invoices.first() {
+      call!(failed, "account.invoice", client.account().invoice(invoice.id));
+      call!(failed, "account.invoice_pdf", client.account().invoice_pdf(invoice.id));
+    }
+  }
+
+  let webhooks = client.webhooks();
+  if let Some(endpoint) = call!(failed, "webhooks.create", webhooks.create("https://example.com/registrar-test", None)) {
+    answered!(failed, "webhooks.test", webhooks.test(endpoint.id));
+    answered!(failed, "sandbox.trigger_webhook", client.sandbox().trigger_webhook("domain.registered", Some(name)));
+    let options = DeliveryOptions { endpoint_id: Some(endpoint.id), ..Default::default() };
+    if let Some(delivery) = call!(failed, "webhooks.deliveries", webhooks.deliveries(&options)).and_then(|list| list.deliveries.into_iter().next()) {
+      call!(failed, "webhooks.delivery", webhooks.delivery(delivery.id));
+      answered!(failed, "webhooks.resend", webhooks.resend(delivery.id));
+    }
+    call!(failed, "webhooks.delete", webhooks.delete(endpoint.id));
+  }
+
+  answered!(failed, "cloudflare.connection", client.cloudflare().connection());
+  answered!(failed, "cloudflare.inventory", client.cloudflare().inventory());
+  answered!(failed, "cloudflare.queue", client.cloudflare().queue());
+  answered!(failed, "cloudflare.status", client.cloudflare().status(name));
+  answered!(failed, "cloudflare.preview", client.cloudflare().preview(name));
+  answered!(failed, "link_in_bio.get", client.link_in_bio(name).get());
+  answered!(failed, "hosting.get", client.hosting(name).get());
+  answered!(failed, "hosting_plans", client.hosting_plans());
+  answered!(failed, "email.forwards", client.email(name).forwards());
+  answered!(failed, "agents.list", client.agents().list());
+  answered!(failed, "market.closeouts", client.market().closeouts(&Default::default()));
+  assert!(failed.is_empty(), "{failed:#?}");
+}
+
+/// The sandbox completes a transfer at once, so the calls for a held one can only be refused.
+#[tokio::test]
+async fn a_domain_can_be_transferred_in() {
+  use registrar::porkbun::domain::types::TransferOptions;
+  let _turn = common::PORKBUN_TURN.lock().await;
+  let client = common::porkbun_client();
+  patiently!(client.sandbox().topup(Some(10_000))).expect("SETUP FAILED: Could not add sandbox credit.");
+  let price = patiently!(client.get_pricing_for(&["com"])).expect("Failed to read the price.").pricing["com"].transfer.clone();
+  let name = format!("registrar-test-{}.com", Uuid::new_v4().simple());
+  let domain = client.domain(&name);
+  let options = TransferOptions { auth_code: "sandbox-code", cost: common::cents(&price), hold_for_dns_setup: None, payment: Default::default() };
+  let mut failed = Vec::new();
+  call!(failed, "domain.preview_transfer", domain.preview_transfer(&options));
+  call!(failed, "domain.transfer", domain.transfer(&options));
+  if let Some(transfer) = call!(failed, "domain.transfer_status", domain.transfer_status()) {
+    assert_eq!(transfer.status, "DONE");
+  }
+  call!(failed, "domains.transfers", client.domains().transfers());
+  answered!(failed, "domain.transfer_setup", domain.transfer_setup());
+  answered!(failed, "domain.prepare_transfer", domain.prepare_transfer());
+  answered!(failed, "domain.start_transfer", domain.start_transfer(false));
+  answered!(failed, "domain.update_transfer_auth_code", domain.update_transfer_auth_code("another-code"));
+  answered!(failed, "domain.cancel_transfer", domain.cancel_transfer());
   assert!(failed.is_empty(), "{failed:#?}");
 }

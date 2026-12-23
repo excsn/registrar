@@ -31,6 +31,7 @@ pub struct TestConfig {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PorkbunConfig {
+  pub domain: String,
   pub credentials: PorkbunCredentials,
 }
 
@@ -82,6 +83,7 @@ pub fn get_config() -> TestConfig {
   let mut config: TestConfig = STORE
     .get_into_struct("")
     .expect("Failed to deserialize configuration into TestConfig struct");
+  config.porkbun.domain = expand_random_token(&config.porkbun.domain, &RUN_TOKEN);
   config.name_com.domain = expand_random_token(&config.name_com.domain, &RUN_TOKEN);
   config
 }
@@ -102,24 +104,50 @@ pub fn porkbun_client() -> Porkbun {
   Porkbun::new(credentials.apikey, credentials.secretapikey)
 }
 
+/// Awaits a Porkbun call, again after a pause when the gateway answers 503 for too many requests.
+/// Such a request has not reached the API, so repeating a write is safe.
+#[macro_export]
+macro_rules! patiently {
+  ($call:expr) => {{
+    let mut tries = 0;
+    loop {
+      tokio::time::sleep(std::time::Duration::from_millis(400)).await;
+      match $call.await {
+        Err(registrar::Error::Http(fibre_http::Error::Status(503))) if tries < 3 => {
+          tries += 1;
+          tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+        }
+        result => break result,
+      }
+    }
+  }};
+}
+
 /// Held by each test, since Porkbun answers 503 to requests that arrive together.
 pub static PORKBUN_TURN: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 static PORKBUN_DOMAIN: tokio::sync::OnceCell<String> = tokio::sync::OnceCell::const_new();
 
-/// Registers one sandbox domain per run and returns its name.
+/// Makes sure the configured domain is in the sandbox account and returns its name.
 pub async fn porkbun_domain() -> &'static str {
   PORKBUN_DOMAIN
     .get_or_init(|| async {
       let client = porkbun_client();
-      let name = format!("registrar-test-{}.com", *RUN_TOKEN);
-      let price = client.domain(&name).check().await.expect("SETUP FAILED: Could not price the domain.").response.price;
+      let name = get_config().porkbun.domain;
+      if patiently!(client.domain(&name).get()).is_ok() {
+        return name;
+      }
+      let price = patiently!(client.domain(&name).check()).expect("SETUP FAILED: Could not price the domain.").response.price;
       let options = RegisterOptions {
         cost: cents(&price),
         ..Default::default()
       };
-      client.sandbox().topup(Some(10_000)).await.expect("SETUP FAILED: Could not add sandbox credit.");
-      client.domain(&name).register(&options).await.expect("SETUP FAILED: Could not register the domain.");
+      patiently!(client.sandbox().topup(Some(10_000))).expect("SETUP FAILED: Could not add sandbox credit.");
+      if let Err(error) = patiently!(client.domain(&name).register(&options)) {
+        panic!(
+          "Test domain '{name}' could not be registered ({error:?}). Set porkbun.domain to an unused name such as registrar-test-<random>.com."
+        );
+      }
       println!("[Setup] Registered {name} in the Porkbun sandbox");
       name
     })

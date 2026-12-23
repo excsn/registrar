@@ -3,6 +3,9 @@
 # Copy this file to 'local.yaml' for local testing with plaintext credentials.
 # 'local.yaml' is ignored by git and should NEVER be committed.
 porkbun:
+  # A domain name to register in the sandbox. It does not need to be a real domain you own.
+  # Each <random> is replaced with the same 8 hex characters for the whole test run.
+  domain: "registrar-test-<random>.com"
   # Sandbox keys from https://porkbun.com/account/api. The tests refuse any other key.
   credentials:
     apikey: "pk1_sb_your_porkbun_sandbox_key_here"

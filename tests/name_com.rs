@@ -331,3 +331,70 @@ async fn registration_with_an_idempotency_key_can_be_repeated_and_refunded() {
   }
   assert!(failed.is_empty(), "{failed:#?}");
 }
+
+/// For calls a sandbox may turn down: an answer from the API passes, a response the crate cannot read does not.
+macro_rules! answered {
+  ($failed:ident, $name:literal, $call:expr) => {{
+    match $call.await {
+      Ok(_) => println!("[Test] {} ok", $name),
+      Err(registrar::Error::Api(error)) => println!("[Test] {} REFUSED {} {:?}: {error}", $name, error.status, error.code),
+      Err(error) => $failed.push(format!("{}: {error:?}", $name)),
+    }
+  }};
+}
+
+#[tokio::test]
+async fn remaining_domain_calls_work() {
+  use registrar::name_com::{
+    dns::types::DnssecCreatePayload, transfers::types::CreateTransferPayload,
+    url_forwarding::types::UrlForwardingUpdatePayload, vanity_ns::types::VanityNsUpdatePayload,
+  };
+  let client = common::namecom_dev_client();
+  let domain_name = format!("registrar-test-{}.net", &Uuid::new_v4().to_string()[..8]);
+  client.domains().create(&domain_name).await.expect("SETUP FAILED: Could not register the domain.");
+  let mut failed = Vec::new();
+
+  let dns = client.dns(&domain_name);
+  let record = |answer| DnsRecordPayload { host: Some("www"), r#type: "A", answer, ttl: 300, priority: None };
+  if let Some(created) = call!(failed, "dns.create_record", dns.create_record(record("192.0.2.1"))) {
+    if let Some(updated) = call!(failed, "dns.update_record", dns.update_record(created.id, record("192.0.2.2"))) {
+      assert_eq!(updated.answer, "192.0.2.2");
+    }
+    call!(failed, "dns.delete_record", dns.delete_record(created.id));
+  }
+
+  let digest = "AB".repeat(32);
+  let ds = DnssecCreatePayload { digest: &digest, digest_type: 2, key_tag: 12345, algorithm: 13 };
+  if call!(failed, "dns.create_dnssec", dns.create_dnssec(ds)).is_some() {
+    call!(failed, "dns.get_dnssec", dns.get_dnssec(&digest));
+    call!(failed, "dns.delete_dnssec", dns.delete_dnssec(&digest));
+  }
+
+  let forwards = client.url_forwarding(&domain_name);
+  let host = "old";
+  let payload = UrlForwardingCreatePayload { domain_name: &domain_name, host, forwards_to: "https://example.com", r#type: "redirect", title: None, meta: None };
+  call!(failed, "url.create", forwards.create(payload));
+  call!(failed, "url.list", forwards.list());
+  let update = UrlForwardingUpdatePayload { forwards_to: "https://example.org", r#type: "redirect", title: None, meta: None };
+  if let Some(updated) = call!(failed, "url.update", forwards.update(host, update)) {
+    assert_eq!(updated.forwards_to, "https://example.org");
+  }
+  call!(failed, "url.delete", forwards.delete(host));
+
+  let nameservers = client.vanity_ns(&domain_name);
+  let hostname = format!("ns1.{domain_name}");
+  call!(failed, "vanity.create", nameservers.create(VanityNsCreatePayload { hostname: "ns1", ips: vec!["1.2.3.4"] }));
+  if let Some(updated) = call!(failed, "vanity.update", nameservers.update(&hostname, VanityNsUpdatePayload { ips: vec!["5.6.7.8"] })) {
+    assert_eq!(updated.ips, ["5.6.7.8"]);
+  }
+  call!(failed, "vanity.list", nameservers.list());
+  call!(failed, "vanity.delete", nameservers.delete(&hostname));
+
+  let transfers = client.transfers();
+  answered!(failed, "domain.get_auth_code", client.domains().domain(&domain_name).get_auth_code());
+  answered!(failed, "transfers.create", transfers.create(&CreateTransferPayload { domain_name: "example.com", auth_code: "not-a-code", ..Default::default() }));
+  answered!(failed, "transfers.get", transfers.get("example.com"));
+  answered!(failed, "transfers.cancel", transfers.cancel("example.com"));
+  answered!(failed, "transfers.cancel_outbound", transfers.cancel_outbound(&domain_name));
+  assert!(failed.is_empty(), "{failed:#?}");
+}
