@@ -1,0 +1,3199 @@
+{
+  "CheckAccountBalance": [
+    {
+      "balance": 103.35
+    }
+  ],
+  "CreateAccount": [
+    {
+      "accountName": "new_reseller_account",
+      "apiToken": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "apiTokenName": "my_reseller_token"
+    }
+  ],
+  "ListDomains": [
+    {
+      "domains": [
+        {
+          "domainName": "example.com",
+          "createDate": "2023-01-15T14:30:00Z",
+          "expireDate": "2025-01-15T14:30:00Z",
+          "autorenewEnabled": true,
+          "locked": true,
+          "locks": [
+            "clientTransferProhibited",
+            "clientHold"
+          ],
+          "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+          "privacyEnabled": true,
+          "contacts": {
+            "admin": {
+              "firstName": "John",
+              "lastName": "Doe",
+              "companyName": "Example Inc.",
+              "address1": "123 Main Street",
+              "address2": "Suite 400",
+              "city": "New York",
+              "state": "NY",
+              "zip": "10001",
+              "country": "US",
+              "email": "john.doe@example.com",
+              "phone": "+15551234567",
+              "fax": "+15557654321",
+              "isVerified": true,
+              "verificationId": 12345
+            },
+            "billing": {
+              "firstName": "John",
+              "lastName": "Doe",
+              "companyName": "Example Inc.",
+              "address1": "123 Main Street",
+              "address2": "Suite 400",
+              "city": "New York",
+              "state": "NY",
+              "zip": "10001",
+              "country": "US",
+              "email": "john.doe@example.com",
+              "phone": "+15551234567",
+              "fax": "+15557654321",
+              "isVerified": true,
+              "verificationId": 12345
+            },
+            "registrant": {
+              "firstName": "John",
+              "lastName": "Doe",
+              "companyName": "Example Inc.",
+              "address1": "123 Main Street",
+              "address2": "Suite 400",
+              "city": "New York",
+              "state": "NY",
+              "zip": "10001",
+              "country": "US",
+              "email": "john.doe@example.com",
+              "phone": "+15551234567",
+              "fax": "+15557654321",
+              "isVerified": true,
+              "verificationId": 12345
+            },
+            "tech": {
+              "firstName": "John",
+              "lastName": "Doe",
+              "companyName": "Example Inc.",
+              "address1": "123 Main Street",
+              "address2": "Suite 400",
+              "city": "New York",
+              "state": "NY",
+              "zip": "10001",
+              "country": "US",
+              "email": "john.doe@example.com",
+              "phone": "+15551234567",
+              "fax": "+15557654321",
+              "isVerified": true,
+              "verificationId": 12345
+            }
+          },
+          "nameservers": [
+            "ns1.example.com",
+            "ns2.example.com"
+          ],
+          "renewalPrice": 12.99
+        }
+      ],
+      "from": 1,
+      "lastPage": 1,
+      "nextPage": 1,
+      "to": 1,
+      "totalCount": 1
+    }
+  ],
+  "CreateDomain": [
+    {
+      "domain": {
+        "domainName": "example.com",
+        "createDate": "2023-01-15T14:30:00Z",
+        "expireDate": "2025-01-15T14:30:00Z",
+        "autorenewEnabled": true,
+        "locked": true,
+        "locks": [
+          "clientTransferProhibited",
+          "clientHold"
+        ],
+        "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+        "privacyEnabled": true,
+        "contacts": {
+          "admin": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "billing": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "registrant": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "tech": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          }
+        },
+        "nameservers": [
+          "ns1.example.com",
+          "ns2.example.com"
+        ],
+        "renewalPrice": 12.99
+      },
+      "order": 1,
+      "totalPaid": 1.5
+    }
+  ],
+  "GetDomain": [
+    {
+      "domainName": "example.com",
+      "createDate": "2023-01-15T14:30:00Z",
+      "expireDate": "2025-01-15T14:30:00Z",
+      "autorenewEnabled": true,
+      "locked": true,
+      "locks": [
+        "clientTransferProhibited",
+        "clientHold"
+      ],
+      "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+      "privacyEnabled": true,
+      "contacts": {
+        "admin": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "billing": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "registrant": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "tech": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        }
+      },
+      "nameservers": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "renewalPrice": 12.99
+    }
+  ],
+  "UpdateDomain": [
+    {
+      "domainName": "example.com",
+      "createDate": "2023-01-15T14:30:00Z",
+      "expireDate": "2025-01-15T14:30:00Z",
+      "autorenewEnabled": true,
+      "locked": true,
+      "locks": [
+        "clientTransferProhibited",
+        "clientHold"
+      ],
+      "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+      "privacyEnabled": true,
+      "contacts": {
+        "admin": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "billing": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "registrant": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "tech": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        }
+      },
+      "nameservers": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "renewalPrice": 12.99
+    }
+  ],
+  "ListDNSSECs": [
+    {
+      "dnssec": [
+        {
+          "algorithm": 1,
+          "digest": "text",
+          "digestType": 1,
+          "domainName": "text",
+          "keyTag": 1
+        }
+      ]
+    }
+  ],
+  "CreateDNSSEC": [
+    {
+      "algorithm": 1,
+      "digest": "text",
+      "digestType": 1,
+      "domainName": "text",
+      "keyTag": 1
+    }
+  ],
+  "GetDNSSEC": [
+    {
+      "algorithm": 1,
+      "digest": "text",
+      "digestType": 1,
+      "domainName": "text",
+      "keyTag": 1
+    }
+  ],
+  "ListEmailForwardings": [
+    {
+      "emailForwarding": [
+        {
+          "domainName": "example.com",
+          "emailBox": "admin",
+          "emailTo": "webmaster@example.com"
+        }
+      ],
+      "lastPage": 1,
+      "nextPage": 1
+    }
+  ],
+  "CreateEmailForwarding": [
+    {
+      "domainName": "example.com",
+      "emailBox": "admin",
+      "emailTo": "webmaster@example.com"
+    }
+  ],
+  "GetEmailForwarding": [
+    {
+      "domainName": "example.com",
+      "emailBox": "admin",
+      "emailTo": "webmaster@example.com"
+    }
+  ],
+  "UpdateEmailForwarding": [
+    {
+      "domainName": "example.com",
+      "emailBox": "admin",
+      "emailTo": "webmaster@example.com"
+    }
+  ],
+  "ListRecords": [
+    {
+      "lastPage": 1,
+      "nextPage": 1,
+      "totalCount": 1,
+      "from": 1,
+      "to": 1,
+      "records": [
+        {
+          "answer": "text",
+          "domainName": "text",
+          "fqdn": "text",
+          "host": "text",
+          "id": 1,
+          "priority": 1,
+          "ttl": 1,
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "CreateRecord": [
+    {
+      "answer": "text",
+      "domainName": "text",
+      "fqdn": "text",
+      "host": "text",
+      "id": 1,
+      "priority": 1,
+      "ttl": 1,
+      "type": "text"
+    }
+  ],
+  "GetRecord": [
+    {
+      "answer": "text",
+      "domainName": "text",
+      "fqdn": "text",
+      "host": "text",
+      "id": 1,
+      "priority": 1,
+      "ttl": 1,
+      "type": "text"
+    }
+  ],
+  "UpdateRecord": [
+    {
+      "answer": "text",
+      "domainName": "text",
+      "fqdn": "text",
+      "host": "text",
+      "id": 1,
+      "priority": 1,
+      "ttl": 1,
+      "type": "text"
+    }
+  ],
+  "ListURLForwardings": [
+    {
+      "lastPage": 5,
+      "nextPage": 2,
+      "urlForwarding": [
+        {
+          "domainName": "example.org",
+          "forwardsTo": "https://destination-site.com",
+          "host": "www",
+          "meta": "<meta name='keywords' content='website, forwarding, masked'>",
+          "title": "Welcome to my forwarded website",
+          "type": "redirect",
+          "id": 12345
+        }
+      ]
+    }
+  ],
+  "CreateURLForwarding": [
+    {
+      "domainName": "example.org",
+      "forwardsTo": "https://destination-site.com",
+      "host": "www",
+      "meta": "<meta name='keywords' content='website, forwarding, masked'>",
+      "title": "Welcome to my forwarded website",
+      "type": "redirect",
+      "id": 12345
+    }
+  ],
+  "GetURLForwarding": [
+    {
+      "domainName": "example.org",
+      "forwardsTo": "https://destination-site.com",
+      "host": "www",
+      "meta": "<meta name='keywords' content='website, forwarding, masked'>",
+      "title": "Welcome to my forwarded website",
+      "type": "redirect",
+      "id": 12345
+    }
+  ],
+  "UpdateURLForwarding": [
+    {
+      "domainName": "example.org",
+      "forwardsTo": "https://destination-site.com",
+      "host": "www",
+      "meta": "<meta name='keywords' content='website, forwarding, masked'>",
+      "title": "Welcome to my forwarded website",
+      "type": "redirect",
+      "id": 12345
+    }
+  ],
+  "ListURLForwardingsByDomain": [
+    {
+      "lastPage": 5,
+      "nextPage": 2,
+      "urlForwarding": [
+        {
+          "domainName": "example.org",
+          "forwardsTo": "https://destination-site.com",
+          "host": "www",
+          "meta": "<meta name='keywords' content='website, forwarding, masked'>",
+          "title": "Welcome to my forwarded website",
+          "type": "redirect",
+          "id": 12345
+        }
+      ]
+    }
+  ],
+  "GetURLForwardingById": [
+    {
+      "domainName": "example.org",
+      "forwardsTo": "https://destination-site.com",
+      "host": "www",
+      "meta": "<meta name='keywords' content='website, forwarding, masked'>",
+      "title": "Welcome to my forwarded website",
+      "type": "redirect",
+      "id": 12345
+    }
+  ],
+  "UpdateURLForwardingById": [
+    {
+      "domainName": "example.org",
+      "forwardsTo": "https://destination-site.com",
+      "host": "www",
+      "meta": "<meta name='keywords' content='website, forwarding, masked'>",
+      "title": "Welcome to my forwarded website",
+      "type": "redirect",
+      "id": 12345
+    }
+  ],
+  "ListVanityNameservers": [
+    {
+      "lastPage": 5,
+      "nextPage": 2,
+      "vanityNameservers": [
+        {
+          "domainName": "example.com",
+          "hostname": "ns1.example.com",
+          "ips": [
+            "192.168.1.1",
+            "2001:0db8:85a3:0000:0000:8a2e:0370:7334"
+          ]
+        }
+      ]
+    }
+  ],
+  "CreateVanityNameserver": [
+    {
+      "domainName": "example.com",
+      "hostname": "ns1.example.com",
+      "ips": [
+        "192.168.1.1",
+        "2001:0db8:85a3:0000:0000:8a2e:0370:7334"
+      ]
+    }
+  ],
+  "GetVanityNameserver": [
+    {
+      "domainName": "example.com",
+      "hostname": "ns1.example.com",
+      "ips": [
+        "192.168.1.1",
+        "2001:0db8:85a3:0000:0000:8a2e:0370:7334"
+      ]
+    }
+  ],
+  "UpdateVanityNameserver": [
+    {
+      "domainName": "example.com",
+      "hostname": "ns1.example.com",
+      "ips": [
+        "192.168.1.1",
+        "2001:0db8:85a3:0000:0000:8a2e:0370:7334"
+      ]
+    }
+  ],
+  "DisableAutorenew": [
+    {
+      "domainName": "example.com",
+      "createDate": "2023-01-15T14:30:00Z",
+      "expireDate": "2025-01-15T14:30:00Z",
+      "autorenewEnabled": true,
+      "locked": true,
+      "locks": [
+        "clientTransferProhibited",
+        "clientHold"
+      ],
+      "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+      "privacyEnabled": true,
+      "contacts": {
+        "admin": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "billing": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "registrant": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "tech": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        }
+      },
+      "nameservers": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "renewalPrice": 12.99
+    }
+  ],
+  "DisableWhoisPrivacy": [
+    {
+      "domainName": "example.com",
+      "createDate": "2023-01-15T14:30:00Z",
+      "expireDate": "2025-01-15T14:30:00Z",
+      "autorenewEnabled": true,
+      "locked": true,
+      "locks": [
+        "clientTransferProhibited",
+        "clientHold"
+      ],
+      "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+      "privacyEnabled": true,
+      "contacts": {
+        "admin": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "billing": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "registrant": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "tech": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        }
+      },
+      "nameservers": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "renewalPrice": 12.99
+    }
+  ],
+  "EnableAutorenew": [
+    {
+      "domainName": "example.com",
+      "createDate": "2023-01-15T14:30:00Z",
+      "expireDate": "2025-01-15T14:30:00Z",
+      "autorenewEnabled": true,
+      "locked": true,
+      "locks": [
+        "clientTransferProhibited",
+        "clientHold"
+      ],
+      "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+      "privacyEnabled": true,
+      "contacts": {
+        "admin": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "billing": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "registrant": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "tech": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        }
+      },
+      "nameservers": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "renewalPrice": 12.99
+    }
+  ],
+  "EnableWhoisPrivacy": [
+    {
+      "domainName": "example.com",
+      "createDate": "2023-01-15T14:30:00Z",
+      "expireDate": "2025-01-15T14:30:00Z",
+      "autorenewEnabled": true,
+      "locked": true,
+      "locks": [
+        "clientTransferProhibited",
+        "clientHold"
+      ],
+      "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+      "privacyEnabled": true,
+      "contacts": {
+        "admin": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "billing": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "registrant": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "tech": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        }
+      },
+      "nameservers": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "renewalPrice": 12.99
+    }
+  ],
+  "GetAuthCodeForDomain": [
+    {
+      "authCode": "text"
+    }
+  ],
+  "GetPricingForDomain": [
+    {
+      "premium": true,
+      "purchasePrice": 24.99,
+      "renewalPrice": 24.99,
+      "transferPrice": 24.99
+    }
+  ],
+  "LockDomain": [
+    {
+      "domainName": "example.com",
+      "createDate": "2023-01-15T14:30:00Z",
+      "expireDate": "2025-01-15T14:30:00Z",
+      "autorenewEnabled": true,
+      "locked": true,
+      "locks": [
+        "clientTransferProhibited",
+        "clientHold"
+      ],
+      "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+      "privacyEnabled": true,
+      "contacts": {
+        "admin": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "billing": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "registrant": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "tech": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        }
+      },
+      "nameservers": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "renewalPrice": 12.99
+    }
+  ],
+  "PurchasePrivacy": [
+    {
+      "domain": {
+        "domainName": "example.com",
+        "createDate": "2023-01-15T14:30:00Z",
+        "expireDate": "2025-01-15T14:30:00Z",
+        "autorenewEnabled": true,
+        "locked": true,
+        "locks": [
+          "clientTransferProhibited",
+          "clientHold"
+        ],
+        "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+        "privacyEnabled": true,
+        "contacts": {
+          "admin": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "billing": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "registrant": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "tech": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          }
+        },
+        "nameservers": [
+          "ns1.example.com",
+          "ns2.example.com"
+        ],
+        "renewalPrice": 12.99
+      },
+      "order": 1,
+      "totalPaid": 0
+    }
+  ],
+  "RenewDomain": [
+    {
+      "domain": {
+        "domainName": "example.com",
+        "createDate": "2023-01-15T14:30:00Z",
+        "expireDate": "2025-01-15T14:30:00Z",
+        "autorenewEnabled": true,
+        "locked": true,
+        "locks": [
+          "clientTransferProhibited",
+          "clientHold"
+        ],
+        "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+        "privacyEnabled": true,
+        "contacts": {
+          "admin": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "billing": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "registrant": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "tech": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          }
+        },
+        "nameservers": [
+          "ns1.example.com",
+          "ns2.example.com"
+        ],
+        "renewalPrice": 12.99
+      },
+      "order": 1,
+      "totalPaid": 5.95
+    }
+  ],
+  "SetContacts": [
+    {
+      "domainName": "example.com",
+      "createDate": "2023-01-15T14:30:00Z",
+      "expireDate": "2025-01-15T14:30:00Z",
+      "autorenewEnabled": true,
+      "locked": true,
+      "locks": [
+        "clientTransferProhibited",
+        "clientHold"
+      ],
+      "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+      "privacyEnabled": true,
+      "contacts": {
+        "admin": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "billing": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "registrant": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "tech": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        }
+      },
+      "nameservers": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "renewalPrice": 12.99
+    }
+  ],
+  "SetNameservers": [
+    {
+      "domainName": "example.com",
+      "createDate": "2023-01-15T14:30:00Z",
+      "expireDate": "2025-01-15T14:30:00Z",
+      "autorenewEnabled": true,
+      "locked": true,
+      "locks": [
+        "clientTransferProhibited",
+        "clientHold"
+      ],
+      "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+      "privacyEnabled": true,
+      "contacts": {
+        "admin": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "billing": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "registrant": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "tech": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        }
+      },
+      "nameservers": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "renewalPrice": 12.99
+    }
+  ],
+  "UnlockDomain": [
+    {
+      "domainName": "example.com",
+      "createDate": "2023-01-15T14:30:00Z",
+      "expireDate": "2025-01-15T14:30:00Z",
+      "autorenewEnabled": true,
+      "locked": true,
+      "locks": [
+        "clientTransferProhibited",
+        "clientHold"
+      ],
+      "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+      "privacyEnabled": true,
+      "contacts": {
+        "admin": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "billing": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "registrant": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "tech": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        }
+      },
+      "nameservers": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "renewalPrice": 12.99
+    }
+  ],
+  "CheckAvailability": [
+    {
+      "results": [
+        {
+          "domainName": "example.com",
+          "premium": true,
+          "purchasable": true,
+          "purchasePrice": 10.99,
+          "purchaseType": "registration",
+          "renewalPrice": 10.99,
+          "sld": "example",
+          "tld": "com",
+          "reason": "text"
+        }
+      ]
+    }
+  ],
+  "Search": [
+    {
+      "results": [
+        {
+          "domainName": "example.com",
+          "premium": true,
+          "purchasable": true,
+          "purchasePrice": 10.99,
+          "purchaseType": "registration",
+          "renewalPrice": 10.99,
+          "sld": "example",
+          "tld": "com",
+          "reason": "text"
+        }
+      ]
+    }
+  ],
+  "Hello": [
+    {
+      "motd": "text",
+      "serverName": "text",
+      "serverTime": "text",
+      "username": "text"
+    }
+  ],
+  "GetSubscribedNotifications": [
+    {
+      "subscriptions": [
+        {
+          "active": true,
+          "createDate": "text",
+          "eventName": "text",
+          "id": 1,
+          "updateDate": "text",
+          "url": "text"
+        }
+      ]
+    }
+  ],
+  "SubscribeToNotification": [
+    {
+      "subscription": {
+        "active": true,
+        "createDate": "text",
+        "eventName": "text",
+        "id": 1,
+        "updateDate": "text",
+        "url": "text"
+      }
+    }
+  ],
+  "ModifySubscription": [
+    {
+      "subscription": {
+        "active": true,
+        "createDate": "text",
+        "eventName": "text",
+        "id": 1,
+        "updateDate": "text",
+        "url": "text"
+      }
+    }
+  ],
+  "ListOrders": [
+    {
+      "lastPage": 1,
+      "nextPage": 1,
+      "totalCount": 1,
+      "from": 1,
+      "to": 1,
+      "orders": [
+        {
+          "authAmount": 1.5,
+          "createDate": "text",
+          "currency": "text",
+          "currencyRate": 1.5,
+          "finalAmount": 1.5,
+          "id": 1,
+          "orderItems": [
+            {
+              "duration": 1,
+              "id": 1,
+              "interval": "text",
+              "name": "text",
+              "originalPrice": 1.5,
+              "price": 1.5,
+              "priceNonUsd": 1.5,
+              "quantity": 1,
+              "status": "text",
+              "taxAmount": 1.5,
+              "tld": "text",
+              "type": "text",
+              "isRefundable": true
+            }
+          ],
+          "registrar": "text",
+          "status": "text",
+          "totalCapture": 10.95,
+          "totalRefund": 10.95
+        }
+      ],
+      "parentAccountId": 1
+    }
+  ],
+  "GetOrder": [
+    {
+      "authAmount": 1.5,
+      "createDate": "text",
+      "currency": "text",
+      "currencyRate": 1.5,
+      "finalAmount": 1.5,
+      "id": 1,
+      "orderItems": [
+        {
+          "duration": 1,
+          "id": 1,
+          "interval": "text",
+          "name": "text",
+          "originalPrice": 1.5,
+          "price": 1.5,
+          "priceNonUsd": 1.5,
+          "quantity": 1,
+          "status": "text",
+          "taxAmount": 1.5,
+          "tld": "text",
+          "type": "text",
+          "isRefundable": true
+        }
+      ],
+      "registrar": "text",
+      "status": "text",
+      "totalCapture": 10.95,
+      "totalRefund": 10.95
+    }
+  ],
+  "ProcessRefund": [
+    {
+      "results": [
+        {
+          "orderId": 123456,
+          "orderItemId": 987654,
+          "orderItemStatus": "refunded",
+          "refundAmount": 10.99,
+          "message": "Domain successfully deleted and refund processed."
+        }
+      ],
+      "totalRefundAmount": 10.99
+    },
+    {
+      "results": [
+        {
+          "orderId": 987654,
+          "orderItemId": 987654,
+          "orderItemStatus": "refunded",
+          "refundAmount": 10.99,
+          "message": "Domain successfully deleted and refund processed."
+        }
+      ],
+      "totalRefundAmount": 21.98
+    }
+  ],
+  "ListTransfers": [
+    {
+      "lastPage": 1,
+      "nextPage": 1,
+      "totalCount": 1,
+      "from": 1,
+      "to": 1,
+      "transfers": [
+        {
+          "domainName": "example.com",
+          "status": "pending_transfer"
+        }
+      ]
+    }
+  ],
+  "CreateTransfer": [
+    {
+      "order": 12345,
+      "totalPaid": 12.99,
+      "transfer": {
+        "domainName": "example.com",
+        "status": "pending_transfer"
+      },
+      "warnings": {
+        "message": "Domain has registry statuses that may prevent a successful transfer. Please ensure the domain is unlocked and eligible at the losing registrar.",
+        "statuses": [
+          "clientTransferProhibited",
+          "clientUpdateProhibited"
+        ]
+      }
+    }
+  ],
+  "GetTransfer": [
+    {
+      "domainName": "example.com",
+      "status": "pending_transfer"
+    }
+  ],
+  "CancelTransfer": [
+    {
+      "domainName": "example.com",
+      "status": "pending_transfer"
+    }
+  ],
+  "CancelOutboundTransfer": [
+    {
+      "domainName": "example.com",
+      "status": "canceled"
+    }
+  ],
+  "CreateInternalTransferIn": [
+    {
+      "domainName": "example.com",
+      "createDate": "2023-01-15T14:30:00Z",
+      "expireDate": "2025-01-15T14:30:00Z",
+      "autorenewEnabled": true,
+      "locked": true,
+      "locks": [
+        "clientTransferProhibited",
+        "clientHold"
+      ],
+      "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+      "privacyEnabled": true,
+      "contacts": {
+        "admin": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "billing": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "registrant": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        },
+        "tech": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "companyName": "Example Inc.",
+          "address1": "123 Main Street",
+          "address2": "Suite 400",
+          "city": "New York",
+          "state": "NY",
+          "zip": "10001",
+          "country": "US",
+          "email": "john.doe@example.com",
+          "phone": "+15551234567",
+          "fax": "+15557654321",
+          "isVerified": true,
+          "verificationId": 12345
+        }
+      },
+      "nameservers": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "renewalPrice": 12.99
+    }
+  ],
+  "GetTransferEligibility": [
+    {
+      "domainName": "example.com",
+      "atName": true,
+      "supportsInternalTransfer": true
+    },
+    {
+      "domainName": "example.com",
+      "atName": false,
+      "supportsInternalTransfer": true
+    }
+  ],
+  "GetRequirement": [
+    {
+      "tldInfo": {
+        "tld": "fr",
+        "ccTld": true,
+        "supportsTransferLock": true,
+        "supportsDnssec": true,
+        "supportsPremium": true,
+        "supportsPrivacy": true,
+        "supportsInternalTransfer": true,
+        "requiresPreDelegation": true,
+        "expirationGracePeriod": 3,
+        "idnLanguages": {},
+        "allowedRegistrationYears": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hsts": false,
+        "minDomainLength": 5,
+        "minIdnDomainLength": 5,
+        "registryOperator": "registryfr",
+        "claimsCheckRequired": [],
+        "requireIdnSld": false
+      },
+      "contacts": {
+        "description": "The contacts required to be submitted for registration",
+        "type": "string",
+        "required": true,
+        "label": "contacts",
+        "fields": {
+          "registrant": {
+            "description": "Registrant contact requirements",
+            "type": "string",
+            "required": true,
+            "fields": {
+              "firstName": {
+                "description": "First name of registrant contact",
+                "type": "string",
+                "required": true
+              },
+              "lastName": {
+                "description": "Last name of registrant contact",
+                "type": "string",
+                "required": true
+              },
+              "address1": {
+                "description": "First part of mailing address",
+                "type": "string",
+                "required": true
+              },
+              "address2": {
+                "description": "Second part of mailing address",
+                "type": "string",
+                "required": false
+              },
+              "companyName": {
+                "description": "Company name of registrant contact",
+                "type": "string",
+                "required": false
+              },
+              "phone": {
+                "description": "Phone number of registrant contact",
+                "type": "string",
+                "required": true
+              },
+              "fax": {
+                "description": "Fax number of registrant contact",
+                "type": "string",
+                "required": false
+              },
+              "email": {
+                "description": "Email address of registrant contact",
+                "type": "string",
+                "required": true,
+                "validation": "valid_email"
+              },
+              "city": {
+                "description": "City of registrant contact",
+                "type": "string",
+                "required": true
+              },
+              "state": {
+                "description": "State/Province of registrant. Only values from this list are allowed",
+                "type": "string",
+                "required": true
+              },
+              "zip": {
+                "description": "Postal code of registrant contact",
+                "type": "string",
+                "required": true
+              },
+              "country": {
+                "description": "Country of registrant, only options in this list are allowed",
+                "type": "enum",
+                "required": true,
+                "options": [
+                  {
+                    "value": "AT",
+                    "label": "Austria"
+                  },
+                  {
+                    "value": "AX",
+                    "label": "Åland Islands"
+                  },
+                  {
+                    "value": "BE",
+                    "label": "Belgium"
+                  },
+                  {
+                    "value": "BG",
+                    "label": "Bulgaria"
+                  },
+                  {
+                    "value": "CH",
+                    "label": "Switzerland"
+                  },
+                  {
+                    "value": "CY",
+                    "label": "Cyprus"
+                  },
+                  {
+                    "value": "CZ",
+                    "label": "Czech Republic"
+                  },
+                  {
+                    "value": "DE",
+                    "label": "Germany"
+                  },
+                  {
+                    "value": "DK",
+                    "label": "Denmark"
+                  },
+                  {
+                    "value": "EE",
+                    "label": "Estonia"
+                  },
+                  {
+                    "value": "ES",
+                    "label": "Spain"
+                  },
+                  {
+                    "value": "FI",
+                    "label": "Finland"
+                  },
+                  {
+                    "value": "FR",
+                    "label": "France"
+                  },
+                  {
+                    "value": "GF",
+                    "label": "Guiana"
+                  },
+                  {
+                    "value": "GP",
+                    "label": "Guadeloupe"
+                  },
+                  {
+                    "value": "GR",
+                    "label": "Greece"
+                  },
+                  {
+                    "value": "HU",
+                    "label": "Hungary"
+                  },
+                  {
+                    "value": "IE",
+                    "label": "Ireland"
+                  },
+                  {
+                    "value": "IS",
+                    "label": "Iceland"
+                  },
+                  {
+                    "value": "IT",
+                    "label": "Italy"
+                  },
+                  {
+                    "value": "LI",
+                    "label": "Liechtenstein"
+                  },
+                  {
+                    "value": "LT",
+                    "label": "Lithuania"
+                  },
+                  {
+                    "value": "LU",
+                    "label": "Luxembourg"
+                  },
+                  {
+                    "value": "LV",
+                    "label": "Latvia"
+                  },
+                  {
+                    "value": "MQ",
+                    "label": "Martinique"
+                  },
+                  {
+                    "value": "MT",
+                    "label": "Malta"
+                  },
+                  {
+                    "value": "NC",
+                    "label": "New Caledonia"
+                  },
+                  {
+                    "value": "NL",
+                    "label": "Netherlands"
+                  },
+                  {
+                    "value": "NO",
+                    "label": "Norway"
+                  },
+                  {
+                    "value": "PF",
+                    "label": "Polynesia (French)"
+                  },
+                  {
+                    "value": "PL",
+                    "label": "Poland"
+                  },
+                  {
+                    "value": "PM",
+                    "label": "St. Pierre & Miquelon"
+                  },
+                  {
+                    "value": "PT",
+                    "label": "Portugal"
+                  },
+                  {
+                    "value": "RE",
+                    "label": "Reunion"
+                  },
+                  {
+                    "value": "RO",
+                    "label": "Romania"
+                  },
+                  {
+                    "value": "SE",
+                    "label": "Sweden"
+                  },
+                  {
+                    "value": "SI",
+                    "label": "Slovenia"
+                  },
+                  {
+                    "value": "SK",
+                    "label": "Slovakia"
+                  },
+                  {
+                    "value": "TF",
+                    "label": "French Southern and Antarctic Lands"
+                  },
+                  {
+                    "value": "WF",
+                    "label": "Wallis & Futuna Is."
+                  },
+                  {
+                    "value": "YT",
+                    "label": "Mayotte"
+                  }
+                ]
+              }
+            }
+          },
+          "tech": {
+            "description": "Technical contact requirements",
+            "type": "string",
+            "required": true,
+            "fields": {
+              "firstName": {
+                "description": "First name of tech contact",
+                "type": "string",
+                "required": true
+              },
+              "lastName": {
+                "description": "Last name of tech contact",
+                "type": "string",
+                "required": true
+              },
+              "address1": {
+                "description": "First part of mailing address",
+                "type": "string",
+                "required": true
+              },
+              "address2": {
+                "description": "Second part of mailing address",
+                "type": "string",
+                "required": false
+              },
+              "companyName": {
+                "description": "Required company name of tech contact",
+                "type": "string",
+                "required": true
+              },
+              "phone": {
+                "description": "Phone number of tech contact",
+                "type": "string",
+                "required": true
+              },
+              "fax": {
+                "description": "Fax number of tech contact",
+                "type": "string",
+                "required": false
+              },
+              "email": {
+                "description": "Email address of tech contact",
+                "type": "string",
+                "required": true,
+                "validation": "valid_email"
+              },
+              "city": {
+                "description": "City of tech contact",
+                "type": "string",
+                "required": true
+              },
+              "state": {
+                "description": "State/Province of tech contact. Only values from this list are allowed",
+                "type": "string",
+                "required": true
+              },
+              "zip": {
+                "description": "Postal code of tech contact",
+                "type": "string",
+                "required": true
+              },
+              "country": {
+                "description": "Country of tech contact",
+                "type": "enum",
+                "required": true
+              }
+            }
+          }
+        }
+      },
+      "requirements": {
+        "description": "Registration requirements for .fr domains",
+        "fields": {
+          "firstName": {
+            "description": "First name of registrant",
+            "type": "string",
+            "required": true
+          },
+          "lastName": {
+            "description": "Last name of registrant",
+            "type": "string",
+            "required": true
+          },
+          "address1": {
+            "description": "First part of mailing address",
+            "type": "string",
+            "required": true
+          },
+          "address2": {
+            "description": "Second part of mailing address",
+            "type": "string",
+            "required": false
+          },
+          "companyName": {
+            "description": "Company name of registrant",
+            "type": "string",
+            "required": false
+          },
+          "phone": {
+            "description": "Phone number of registrant",
+            "type": "string",
+            "required": true
+          },
+          "fax": {
+            "description": "Fax number of registrant",
+            "type": "string",
+            "required": false
+          },
+          "email": {
+            "description": "Email address of registrant",
+            "type": "string",
+            "required": true,
+            "validation": "valid_email"
+          },
+          "city": {
+            "description": "City of registrant",
+            "type": "string",
+            "required": true
+          },
+          "state": {
+            "description": "State/Province of registrant",
+            "type": "string",
+            "required": true
+          },
+          "zip": {
+            "description": "Postal code of registrant",
+            "type": "string",
+            "required": true
+          },
+          "country": {
+            "description": "Country of registrant, only options in this list are allowed",
+            "type": "enum",
+            "required": true,
+            "options": [
+              {
+                "value": "AT",
+                "label": "Austria"
+              },
+              {
+                "value": "AX",
+                "label": "Åland Islands"
+              },
+              {
+                "value": "BE",
+                "label": "Belgium"
+              },
+              {
+                "value": "BG",
+                "label": "Bulgaria"
+              },
+              {
+                "value": "CH",
+                "label": "Switzerland"
+              },
+              {
+                "value": "CY",
+                "label": "Cyprus"
+              },
+              {
+                "value": "CZ",
+                "label": "Czech Republic"
+              },
+              {
+                "value": "DE",
+                "label": "Germany"
+              },
+              {
+                "value": "DK",
+                "label": "Denmark"
+              },
+              {
+                "value": "EE",
+                "label": "Estonia"
+              },
+              {
+                "value": "ES",
+                "label": "Spain"
+              },
+              {
+                "value": "FI",
+                "label": "Finland"
+              },
+              {
+                "value": "FR",
+                "label": "France"
+              },
+              {
+                "value": "GF",
+                "label": "Guiana"
+              },
+              {
+                "value": "GP",
+                "label": "Guadeloupe"
+              },
+              {
+                "value": "GR",
+                "label": "Greece"
+              },
+              {
+                "value": "HU",
+                "label": "Hungary"
+              },
+              {
+                "value": "IE",
+                "label": "Ireland"
+              },
+              {
+                "value": "IS",
+                "label": "Iceland"
+              },
+              {
+                "value": "IT",
+                "label": "Italy"
+              },
+              {
+                "value": "LI",
+                "label": "Liechtenstein"
+              },
+              {
+                "value": "LT",
+                "label": "Lithuania"
+              },
+              {
+                "value": "LU",
+                "label": "Luxembourg"
+              },
+              {
+                "value": "LV",
+                "label": "Latvia"
+              },
+              {
+                "value": "MQ",
+                "label": "Martinique"
+              },
+              {
+                "value": "MT",
+                "label": "Malta"
+              },
+              {
+                "value": "NC",
+                "label": "New Caledonia"
+              },
+              {
+                "value": "NL",
+                "label": "Netherlands"
+              },
+              {
+                "value": "NO",
+                "label": "Norway"
+              },
+              {
+                "value": "PF",
+                "label": "Polynesia (French)"
+              },
+              {
+                "value": "PL",
+                "label": "Poland"
+              },
+              {
+                "value": "PM",
+                "label": "St. Pierre & Miquelon"
+              },
+              {
+                "value": "PT",
+                "label": "Portugal"
+              },
+              {
+                "value": "RE",
+                "label": "Reunion"
+              },
+              {
+                "value": "RO",
+                "label": "Romania"
+              },
+              {
+                "value": "SE",
+                "label": "Sweden"
+              },
+              {
+                "value": "SI",
+                "label": "Slovenia"
+              },
+              {
+                "value": "SK",
+                "label": "Slovakia"
+              },
+              {
+                "value": "TF",
+                "label": "French Southern and Antarctic Lands"
+              },
+              {
+                "value": "WF",
+                "label": "Wallis & Futuna Is."
+              },
+              {
+                "value": "YT",
+                "label": "Mayotte"
+              }
+            ]
+          },
+          "business": {
+            "description": "",
+            "type": "enum",
+            "required": true,
+            "label": "business",
+            "options": [
+              {
+                "value": "no",
+                "label": "I am an individual",
+                "fields": {
+                  "X-FR-BIRTHDATE": {
+                    "description": "",
+                    "type": "string",
+                    "required": false,
+                    "label": "Date of Birth (YYYY-MM-DD)"
+                  },
+                  "X-FR-BIRTHPLACE": {
+                    "description": "",
+                    "type": "string",
+                    "required": true,
+                    "label": "Birth Country (2 Letter Code)",
+                    "fields": {
+                      "X-FR-BIRTHCITY": {
+                        "description": "",
+                        "type": "string",
+                        "required": false,
+                        "label": "Birth City",
+                        "required_when": "FR"
+                      },
+                      "X-FR-BIRTHPC": {
+                        "description": "",
+                        "type": "string",
+                        "required": false,
+                        "label": "Birth Postal Code",
+                        "required_when": "FR"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "value": "yes",
+                "label": "I am an organization",
+                "fields": {
+                  "X-FR-LOCAL": {
+                    "description": "Local company registration #, or tax ID",
+                    "type": "string",
+                    "required": false,
+                    "label": "Local company registration #, or tax ID"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tldInfo": {
+        "tld": "security",
+        "ccTld": false,
+        "supportsTransferLock": true,
+        "supportsDnssec": true,
+        "supportsPremium": true,
+        "supportsPrivacy": true,
+        "supportsInternalTransfer": true,
+        "requiresPreDelegation": true,
+        "expirationGracePeriod": 25,
+        "hsts": false,
+        "minDomainLength": 3,
+        "minIdnDomainLength": 4,
+        "idnLanguages": {
+          "AR": "Arabic",
+          "GREK": "Greek",
+          "HE": "Hebrew",
+          "JA": "Japanese",
+          "KO": "Korean",
+          "LATN": "Latin",
+          "LO": "Lao",
+          "RU": "Russian",
+          "TH": "Thai",
+          "ZH": "Chinese"
+        },
+        "allowedRegistrationYears": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "registryOperator": "centralnic",
+        "claimsCheckRequired": [],
+        "requireIdnSld": false
+      },
+      "contacts": {
+        "description": "The contacts required to be submitted for registration",
+        "type": "string",
+        "required": true,
+        "label": "contacts",
+        "fields": {}
+      },
+      "requirements": {
+        "description": "Registration requirements for .security domains",
+        "fields": {
+          "acknowledgement": {
+            "description": ".SECURITY domains will not resolve unless they have both DNSSEC and an SSL on the domain.",
+            "type": "acknowledgement",
+            "required": false,
+            "label": "I understand",
+            "value": "accepted"
+          }
+        }
+      }
+    },
+    {
+      "tldInfo": {
+        "tld": "at",
+        "ccTld": true,
+        "supportsTransferLock": false,
+        "supportsDnssec": true,
+        "supportsPremium": false,
+        "supportsPrivacy": false,
+        "supportsInternalTransfer": false,
+        "requiresPreDelegation": false,
+        "expirationGracePeriod": 3,
+        "hsts": true,
+        "minDomainLength": 3,
+        "minIdnDomainLength": null,
+        "idnLanguages": {},
+        "allowedRegistrationYears": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "registryOperator": "nicat",
+        "claimsCheckRequired": [],
+        "requireIdnSld": false
+      },
+      "contacts": {
+        "description": "The contacts required to be submitted for registration",
+        "type": "string",
+        "required": true,
+        "label": "contacts",
+        "fields": {}
+      },
+      "requirements": {
+        "description": "Registration requirements for .at domains",
+        "fields": {
+          "description": {
+            "description": "The .AT registry has special rules regarding the expiration and deletion of .AT domains. Customers who may choose not to renew .AT domains at their expiration should take note of these requirements. If you do not intend to renew your .AT domain when it comes up for renewal, you will need to complete the official NIC.AT cancellation form at least 28 days before it's expiration date and return it directly to the .AT registry. If an official cancellation form is not received by the .AT registry 28 days prior to the domain's expiration date, name.com will be required to withdraw the registration, which will result in NIC.AT billing you directly for the subsequent registration period at the NIC.AT standard rate.",
+            "type": "notice",
+            "required": false,
+            "label": ""
+          }
+        }
+      }
+    },
+    {
+      "tldInfo": {
+        "tld": ".fr",
+        "ccTld": true,
+        "supportsTransferLock": true,
+        "supportsDnssec": true,
+        "supportsPremium": true,
+        "supportsPrivacy": true,
+        "supportsInternalTransfer": true,
+        "requiresPreDelegation": true,
+        "expirationGracePeriod": 25,
+        "allowedRegistrationYears": [
+          1,
+          3,
+          5,
+          8,
+          10
+        ],
+        "idnLanguages": {
+          "DE": "German",
+          "DK": "Danish",
+          "ES": "Spanish",
+          "IT": "Italian",
+          "JP": "Japanese"
+        },
+        "hsts": true,
+        "minDomainLength": 3,
+        "minIdnDomainLength": 5,
+        "registryOperator": "verisign",
+        "claimsCheckRequired": [
+          "registration"
+        ],
+        "requireIdnSld": false
+      },
+      "contacts": {
+        "description": "The contacts required to be submitted for registration",
+        "type": "string",
+        "required": true,
+        "label": "contacts",
+        "fields": {}
+      },
+      "requirements": {
+        "description": "Required fields to register an .fr domain",
+        "fields": {}
+      }
+    }
+  ],
+  "CheckDomainClaims": [
+    {
+      "domain": "tiktok.page",
+      "claims": [],
+      "claimsProcessActive": true,
+      "claimId": "8c3027d30000000000382500785",
+      "notBefore": "2020-01-01T00:00:00Z",
+      "notAfter": "2030-01-01T00:00:00Z"
+    },
+    {
+      "domain": "mycompany.page",
+      "claims": [],
+      "claimsProcessActive": false,
+      "claimId": null,
+      "notBefore": null,
+      "notAfter": null
+    },
+    {
+      "domain": "tiktok.page",
+      "claims": [
+        {
+          "trademark": "TikTok",
+          "holder": "ByteDance Ltd.",
+          "jurisdiction": "US",
+          "registrationNumber": "US123456789",
+          "description": "Social media platform trademark",
+          "noticeHtml": "<div class='trademark-notice'>This domain may infringe on the TikTok trademark held by ByteDance Ltd.</div>",
+          "confidence": 0.95
+        }
+      ],
+      "claimsProcessActive": true,
+      "claimId": "8c3027d30000000000382500785",
+      "notBefore": "2024-01-15T10:30:00Z",
+      "notAfter": "2024-01-15T10:30:00Z",
+      "claimsNotice": "**This domain may infringe on a trademark claim. Proceeding with registration acknowledges that you have received notice of this claim.**"
+    }
+  ],
+  "TldPriceList": [
+    {
+      "lastPage": 1,
+      "nextPage": 1,
+      "totalCount": 1,
+      "from": 1,
+      "to": 1,
+      "pricing": [
+        {
+          "tld": "com",
+          "duration": 1,
+          "registrationPrice": 9.99,
+          "registrationRetailPrice": 10.99,
+          "registrationOriginalPrice": 11.99,
+          "renewalPrice": 9.99,
+          "renewalRetailPrice": 10.99,
+          "renewalOriginalPrice": 11.99,
+          "domainRestorationPrice": 120.99,
+          "domainRestorationRetailPrice": 130.99,
+          "domainRestorationOriginalPrice": 140.99,
+          "transferInPrice": 19.99,
+          "transferInRetailPrice": 20.99,
+          "transferInOriginalPrice": 21.99
+        }
+      ]
+    }
+  ],
+  "ZoneCheck": [
+    {
+      "results": [
+        {
+          "domainName": "example.com",
+          "available": true
+        }
+      ],
+      "total": 5,
+      "removed": 1
+    }
+  ],
+  "PremiumDomainLists": [
+    {
+      "downloadUrl": "https://name-ote-downloads/PremiumList_123456.zip",
+      "expireDate": "2025-09-04T16:45:00Z"
+    }
+  ],
+  "UnverifiedContactsList": [
+    {
+      "unverifiedContacts": [
+        {
+          "verificationId": 4897668,
+          "createDate": "2025-01-01T15:35:06Z",
+          "verifyBy": "2025-01-16T15:35:06Z",
+          "email": "admin@example.com",
+          "domains": [
+            "text"
+          ]
+        }
+      ],
+      "from": 1,
+      "to": 25,
+      "lastPage": 1,
+      "nextPage": 1,
+      "totalCount": 1
+    }
+  ],
+  "ResendContactVerificationEmail": [
+    {
+      "sent": true,
+      "verificationId": 98752463,
+      "nextEligibleAt": "2026-01-14T12:15:00Z"
+    },
+    {
+      "sent": false,
+      "verificationId": 98752463,
+      "nextEligibleAt": "2026-01-14T12:00:00Z"
+    }
+  ],
+  "GetTldRequirementsV2": [
+    {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "title": ".it Domain Registration Requirements Schema",
+      "description": "Registration requirements for .it domains",
+      "properties": {
+        "tldInfo": {
+          "tld": ".it",
+          "ccTld": true,
+          "supportsTransferLock": true,
+          "supportsDnssec": true,
+          "supportsPremium": false,
+          "supportsPrivacy": false,
+          "supportsInternalTransfer": true,
+          "requiresPreDelegation": false,
+          "expirationGracePeriod": 25,
+          "allowedRegistrationYears": [
+            1,
+            3,
+            5,
+            8,
+            10
+          ],
+          "idnLanguages": {
+            "IT": "Italian"
+          },
+          "hsts": false,
+          "minDomainLength": 3,
+          "minIdnDomainLength": 5,
+          "registryOperator": "nic.it",
+          "claimsCheckRequired": [],
+          "requireIdnSld": false,
+          "readOnly": true
+        },
+        "contacts": {
+          "type": "object",
+          "properties": {
+            "registrant": {
+              "type": "object",
+              "properties": {
+                "firstName": {
+                  "type": "string",
+                  "title": "First Name",
+                  "description": "First name of registrant contact"
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "title": "Email",
+                  "description": "Email address of registrant contact"
+                }
+              },
+              "required": [
+                "firstName",
+                "email"
+              ]
+            }
+          },
+          "required": [
+            "registrant"
+          ]
+        },
+        "tldRequirements": {
+          "type": "object",
+          "properties": {
+            "X-IT-ENTITY-TYPE": {
+              "type": "string",
+              "title": "Registrant Entity Type",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7"
+              ]
+            },
+            "X-IT-PIN": {
+              "type": "string",
+              "title": ".IT PIN number",
+              "description": "16 alphanumeric characters (tax code) for natural persons or 11 digits (VAT number) for organizations"
+            }
+          }
+        }
+      },
+      "required": [
+        "tldInfo",
+        "contacts",
+        "tldRequirements"
+      ]
+    }
+  ],
+  "webhook:accountCreditBalanceChange": [
+    {
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "eventName": "account.credit.balance_change",
+      "accountId": 1,
+      "balance": 1.5
+    }
+  ],
+  "webhook:accountDomainRemoval": [
+    {
+      "eventName": "account.domain.removal",
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "domainName": "example.com",
+      "reason": "expiration",
+      "expireDate": "2026-08-15T00:00:00Z"
+    },
+    {
+      "eventName": "account.domain.removal",
+      "eventId": "01JXK7M3QG3A6H8J0K2M4P5Q7S",
+      "domainName": "example.com",
+      "reason": "agp_refund",
+      "expireDate": "2027-07-01T00:00:00Z"
+    },
+    {
+      "eventName": "account.domain.removal",
+      "eventId": "01JXK7M3QH9B1C3D5E7F8G0H2J",
+      "domainName": "example.com",
+      "reason": "administrative",
+      "expireDate": "2026-08-15T00:00:00Z"
+    }
+  ],
+  "webhook:domainLockStatusChange": [
+    {
+      "eventName": "domain.lock.status_change",
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "domainName": "example.org",
+      "action": "added",
+      "lockType": "ClientHold",
+      "registryStatuses": [
+        "clientHold",
+        "clientTransferProhibited",
+        "clientUpdateProhibited"
+      ]
+    },
+    {
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "eventName": "domain.lock.status_change",
+      "domainName": "example.org",
+      "action": "added",
+      "lockType": "RegistrarLock",
+      "registryStatuses": [
+        "clientHold",
+        "clientTransferProhibited",
+        "clientUpdateProhibited"
+      ]
+    }
+  ],
+  "webhook:domainTransferStatusChange": [
+    {
+      "eventName": "domain.transfer.status_change",
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "domainName": "example.com",
+      "status": "completed"
+    },
+    {
+      "eventName": "domain.transfer.status_change",
+      "eventId": "01JXK7M3QJ4K6M8N0P2Q3R5S7T",
+      "domainName": "example.com",
+      "status": "completed",
+      "warning": "One or more submitted contacts could not be applied and were replaced with the account default contacts. Call Set Contacts to update them with the end-user contacts."
+    },
+    {
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "eventName": "domain.transfer.status_change",
+      "domainName": "example.com",
+      "status": "pending_transfer",
+      "warning": "One or more submitted contacts could not be applied and were replaced with the account default contacts. Call Set Contacts to update them with the end-user contacts."
+    }
+  ],
+  "webhook:domainTransferOutStatusChange": [
+    {
+      "eventName": "domain.transfer_out.status_change",
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "domainName": "example.com",
+      "status": "initiated",
+      "registryClientId": "NAMECOM-123"
+    },
+    {
+      "eventName": "domain.transfer_out.status_change",
+      "eventId": "01JXK7M3QK5V7W9X1Y3Z4A6B8C",
+      "domainName": "example.com",
+      "status": "completed",
+      "registryClientId": "NAMECOM-123"
+    },
+    {
+      "eventName": "domain.transfer_out.status_change",
+      "eventId": "01JXK7M3QM6D8E0F2G4H5J7K9M",
+      "domainName": "example.com",
+      "status": "canceled",
+      "registryClientId": "NAMECOM-123"
+    },
+    {
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "eventName": "domain.transfer_out.status_change",
+      "domainName": "example.com",
+      "status": "completed",
+      "registryClientId": "NAMECOM-123"
+    }
+  ],
+  "webhook:contactVerificationStatusChange": [
+    {
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "eventName": "contact.verification.status_change",
+      "domains": [
+        "text"
+      ],
+      "verificationId": 4897668,
+      "verification": {
+        "status": "verified"
+      }
+    }
+  ],
+  "webhook:domainTransferInternalInStatusChange": [
+    {
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "eventName": "domain.transfer.internal_in",
+      "sourceAccountId": 12345,
+      "destinationAccountId": 12345,
+      "status": "completed",
+      "occurredAt": "2023-04-01T12:00:00Z",
+      "domain": {
+        "domainName": "example.com",
+        "createDate": "2023-01-15T14:30:00Z",
+        "expireDate": "2025-01-15T14:30:00Z",
+        "autorenewEnabled": true,
+        "locked": true,
+        "locks": [
+          "clientTransferProhibited",
+          "clientHold"
+        ],
+        "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+        "privacyEnabled": true,
+        "contacts": {
+          "admin": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "billing": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "registrant": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "tech": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          }
+        },
+        "nameservers": [
+          "ns1.example.com",
+          "ns2.example.com"
+        ],
+        "renewalPrice": 12.99
+      }
+    }
+  ],
+  "webhook:domainTransferInternalOutStatusChange": [
+    {
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "eventName": "domain.transfer.internal_out",
+      "transferId": 67890,
+      "sourceAccountId": 12345,
+      "destinationAccountId": 54321,
+      "status": "completed",
+      "occurredAt": "2023-04-01T12:00:00Z",
+      "domain": {
+        "domainName": "example.com",
+        "createDate": "2023-01-15T14:30:00Z",
+        "expireDate": "2025-01-15T14:30:00Z",
+        "autorenewEnabled": true,
+        "locked": true,
+        "locks": [
+          "clientTransferProhibited",
+          "clientHold"
+        ],
+        "transferLockExpiresAt": "2023-03-16T14:30:00Z",
+        "privacyEnabled": true,
+        "contacts": {
+          "admin": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "billing": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "registrant": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          },
+          "tech": {
+            "firstName": "John",
+            "lastName": "Doe",
+            "companyName": "Example Inc.",
+            "address1": "123 Main Street",
+            "address2": "Suite 400",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US",
+            "email": "john.doe@example.com",
+            "phone": "+15551234567",
+            "fax": "+15557654321",
+            "isVerified": true,
+            "verificationId": 12345
+          }
+        },
+        "nameservers": [
+          "ns1.example.com",
+          "ns2.example.com"
+        ],
+        "renewalPrice": 12.99
+      }
+    }
+  ],
+  "webhook:domainRegistryRejection": [
+    {
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "eventName": "domain.registry.rejection",
+      "domainName": "example.com",
+      "orderId": 123456,
+      "orderItemId": 987654,
+      "occurredAt": "2023-04-01T12:00:00Z",
+      "reason": "Registry policy violation"
+    }
+  ],
+  "webhook:domainRegistryComplianceNotice": [
+    {
+      "eventName": "domain.registry.compliance_notice",
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "domainName": "example.new",
+      "policy": "new_resolves_within_100_days",
+      "policyName": ".NEW Domain Registration Policy",
+      "policyUrl": "https://www.registry.google/policies/registration/new/#!/",
+      "registryName": "Google Registry",
+      "registryEmail": "registry-poc-primary@google.com",
+      "originalMessageId": "<CA12345@mail.google.com>",
+      "issueDescription": "The registry determined that the domain does not resolve to an action within 100 days of registration.",
+      "remediationInstructions": "Configure the domain to launch an online creation or action-generation flow, and ensure the website is accessible using an active SSL certificate.",
+      "agreementReminder": "As a reminder, when you registered this domain, you agreed to the .NEW Domain Registration Policy, which includes this requirement.",
+      "noncomplianceConsequences": "If the website is still not compliant by the deadline, the registry may suspend or cancel the domain. Suspended domains do not resolve and cannot be transferred or deleted.",
+      "contactInstructions": "If you believe the domain is compliant or need to submit evidence, contact Google Registry.",
+      "complianceDeadline": "2026-10-25T15:30:00+00:00",
+      "remediationPeriodDays": 14
+    },
+    {
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "eventName": "domain.registry.compliance_notice",
+      "domainName": "example.new",
+      "policy": "new_resolves_within_100_days",
+      "policyName": ".NEW Domain Registration Policy",
+      "policyUrl": "https://www.registry.google/policies/registration/new/#!/",
+      "registryName": "Example Registry",
+      "registryEmail": "compliance@registry.example",
+      "originalMessageId": "<notice-12345@registry.example>",
+      "issueDescription": "The registry determined that the domain does not resolve to an action within 100 days of registration.",
+      "remediationInstructions": "Configure the domain to launch an online creation or action-generation flow, and ensure the website is accessible using an active SSL certificate.",
+      "agreementReminder": "As a reminder, when you registered this domain, you agreed to the .NEW Domain Registration Policy, which includes this requirement.",
+      "noncomplianceConsequences": "If the website is still not compliant by the deadline, the registry may suspend or cancel the domain. Suspended domains do not resolve and cannot be transferred or deleted.",
+      "contactInstructions": "If you believe the domain is compliant or need to submit evidence, contact the registry.",
+      "complianceDeadline": "2026-10-25T15:30:00+00:00",
+      "remediationPeriodDays": 45
+    }
+  ],
+  "webhook:domainExpiration": [
+    {
+      "eventName": "domain.expiration",
+      "eventId": "01JXK7M3QF8R2T9VWZ4B6N5C1D",
+      "domainName": "example.com",
+      "expirationDate": "2026-08-15T00:00:00Z"
+    }
+  ]
+}

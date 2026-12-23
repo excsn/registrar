@@ -1,0 +1,4091 @@
+{
+  "ping": [
+    {
+      "status": "SUCCESS",
+      "yourIp": "1.2.3.4",
+      "xForwardedFor": "1.2.3.4",
+      "credentialsValid": true,
+      "account": "text",
+      "scopes": [
+        "read",
+        "dns"
+      ],
+      "domains": [
+        "example.com"
+      ]
+    }
+  ],
+  "pingGet": [
+    {
+      "status": "SUCCESS",
+      "yourIp": "1.2.3.4",
+      "xForwardedFor": "1.2.3.4",
+      "credentialsValid": true,
+      "account": "text",
+      "scopes": [
+        "read",
+        "dns"
+      ]
+    }
+  ],
+  "ipPost": [
+    {
+      "status": "SUCCESS",
+      "yourIp": "1.2.3.4",
+      "xForwardedFor": "1.2.3.4"
+    }
+  ],
+  "getIp": [
+    {
+      "status": "SUCCESS",
+      "yourIp": "1.2.3.4",
+      "xForwardedFor": "1.2.3.4"
+    }
+  ],
+  "getPricing": [
+    {
+      "status": "SUCCESS",
+      "unsupported": [
+        "nope"
+      ],
+      "pricing": {}
+    }
+  ],
+  "getPricingGet": [
+    {
+      "status": "SUCCESS",
+      "unsupported": [
+        "nope"
+      ],
+      "pricing": {}
+    }
+  ],
+  "apikeyRequest": [
+    {
+      "status": "SUCCESS",
+      "requestToken": "text",
+      "authUrl": "https://porkbun.com/account/apiKeyApproval/abc123...",
+      "expiration": "2026-03-30 14:30:00",
+      "deliveryMode": "legacy",
+      "message": "text",
+      "domains": [
+        "example.com"
+      ]
+    }
+  ],
+  "apikeyRetrieve": [
+    {
+      "status": "SUCCESS",
+      "apikey": "text",
+      "secretapikey": "text",
+      "message": "text",
+      "code": "text",
+      "scopes": [
+        "read",
+        "dns"
+      ],
+      "domains": [
+        "example.com"
+      ]
+    }
+  ],
+  "domainCheckDomainBulk": [
+    {
+      "status": "SUCCESS",
+      "checked": 3,
+      "domains": {},
+      "unresolved": [
+        "text"
+      ],
+      "invalid": [
+        {}
+      ],
+      "limits": {}
+    }
+  ],
+  "domainCheckDomain": [
+    {
+      "status": "SUCCESS",
+      "response": {
+        "avail": "yes",
+        "type": "registration",
+        "price": "9.73",
+        "firstYearPromo": "yes",
+        "regularPrice": "9.73",
+        "premium": "yes",
+        "minDuration": 1,
+        "idnLanguages": [
+          {
+            "name": "French",
+            "code": "FRE"
+          }
+        ],
+        "inYourAccount": true,
+        "aftermarketSearch": "/aftermarket/search?query=coffee.com",
+        "note": "text",
+        "additional": {
+          "renewal": {
+            "type": "text",
+            "price": "text",
+            "regularPrice": "text"
+          },
+          "transfer": {
+            "type": "text",
+            "price": "text",
+            "regularPrice": "text"
+          }
+        }
+      },
+      "limits": {
+        "TTL": 1,
+        "limit": 1,
+        "used": 1,
+        "naturalLanguage": "1 out of 10 checks within 10 seconds used."
+      },
+      "ttlRemaining": 1
+    }
+  ],
+  "domainCreate": [
+    {
+      "status": "SUCCESS",
+      "domain": "example.com",
+      "cost": 973,
+      "orderId": 12345678,
+      "limits": {
+        "attempts": {
+          "TTL": 1,
+          "limit": 1,
+          "used": 1,
+          "naturalLanguage": "1 out of 1 create attempts within 1 seconds used."
+        },
+        "success": {
+          "TTL": 86400,
+          "limit": 50,
+          "used": 1,
+          "naturalLanguage": "1 out of 1000 successful creates within 86400 seconds used."
+        }
+      },
+      "balance": 4027,
+      "ttlRemaining": 86400,
+      "requestId": "019e04fa-258d-7d11-aa86-4d5795c3fe8f"
+    },
+    {
+      "status": "SUCCESS",
+      "dryRun": true,
+      "wouldSucceed": true,
+      "operation": "registration",
+      "domain": "example.com",
+      "tld": "com",
+      "available": "available",
+      "premium": false,
+      "duration": 1,
+      "cost": 973,
+      "costDisplay": "$9.73",
+      "balance": 5000,
+      "sufficientFunds": true,
+      "message": "Dry run: this registration would succeed and cost $9.73. No order was created and no charge was made.",
+      "requestId": "019e04fa-258d-7d11-aa86-4d5795c3fe8f"
+    }
+  ],
+  "domainRenew": [
+    {
+      "status": "SUCCESS",
+      "domain": "example.com",
+      "expirationDate": "2027-04-21",
+      "cost": 1099,
+      "orderId": 12345679,
+      "balance": 3928,
+      "ttlRemaining": 86400,
+      "requestId": "019e04fa-3c11-7a02-9bd2-1f7c0e4a8b55"
+    },
+    {
+      "status": "SUCCESS",
+      "dryRun": true,
+      "wouldSucceed": true,
+      "operation": "renewal",
+      "domain": "example.com",
+      "tld": "com",
+      "available": "unavailable",
+      "premium": false,
+      "duration": 1,
+      "cost": 1099,
+      "costDisplay": "$10.99",
+      "balance": 5000,
+      "sufficientFunds": true,
+      "message": "Dry run: this renewal would succeed and cost $10.99. No order was created and no charge was made.",
+      "requestId": "019e04fa-3c11-7a02-9bd2-1f7c0e4a8b55"
+    },
+    {
+      "status": "SUCCESS",
+      "domain": "example.com",
+      "expirationDate": "2027-04-21",
+      "cost": 1099,
+      "orderId": 12345679,
+      "limits": {
+        "attempts": {
+          "TTL": 1,
+          "limit": 1,
+          "used": 1,
+          "naturalLanguage": "1 out of 1 renewal attempts within 1 seconds used."
+        },
+        "success": {
+          "TTL": 86400,
+          "limit": 50,
+          "used": 1,
+          "naturalLanguage": "1 out of 1000 successful renewals within 86400 seconds used."
+        }
+      },
+      "balance": 3928,
+      "ttlRemaining": 86400,
+      "requestId": "019e04fa-3c11-7a02-9bd2-1f7c0e4a8b55"
+    }
+  ],
+  "transferDomain": [
+    {
+      "status": "SUCCESS",
+      "domain": "example.com",
+      "orderId": 12345680,
+      "transferId": 98765,
+      "message": "Transfer initiated. The domain transfer process has begun and typically takes 5-7 days to complete.",
+      "balance": 2829,
+      "ttlRemaining": 86400,
+      "requestId": "019e04fa-5f22-7c93-8a41-2e9d0b3f6c77"
+    },
+    {
+      "status": "SUCCESS",
+      "dryRun": true,
+      "wouldSucceed": true,
+      "operation": "transfer",
+      "domain": "example.com",
+      "tld": "com",
+      "available": "unavailable",
+      "premium": false,
+      "duration": 1,
+      "cost": 999,
+      "costDisplay": "$9.99",
+      "balance": 5000,
+      "sufficientFunds": true,
+      "message": "Dry run: this transfer would succeed and cost $9.99. No order was created and no charge was made.",
+      "requestId": "019e04fa-5f22-7c93-8a41-2e9d0b3f6c77"
+    },
+    {
+      "status": "SUCCESS",
+      "domain": "example.com",
+      "orderId": 12345680,
+      "transferId": 98765,
+      "message": "Transfer initiated. The domain transfer process has begun and typically takes 5-7 days to complete.",
+      "balance": 2829,
+      "ttlRemaining": 86400,
+      "limits": {
+        "attempts": {
+          "TTL": 1,
+          "limit": 1,
+          "used": 1,
+          "naturalLanguage": "1 out of 1 transfer attempts within 1 seconds used."
+        },
+        "success": {
+          "TTL": 86400,
+          "limit": 50,
+          "used": 1,
+          "naturalLanguage": "1 out of 1000 successful transfers within 86400 seconds used."
+        }
+      },
+      "requestId": "019e04fa-5f22-7c93-8a41-2e9d0b3f6c77"
+    }
+  ],
+  "domainGetTransferSetup": [
+    {
+      "status": "text",
+      "domain": "text",
+      "transfer": {},
+      "held": 1,
+      "zoneReady": 1,
+      "recordCount": 1,
+      "delegation": {},
+      "dnssec": 1,
+      "nextStep": {},
+      "porkbunNameservers": [
+        "text"
+      ]
+    }
+  ],
+  "domainPrepareTransfer": [
+    {
+      "status": "text",
+      "domain": "text",
+      "zoneReady": true,
+      "recordCount": 1,
+      "message": "text",
+      "porkbunNameservers": [
+        "text"
+      ]
+    }
+  ],
+  "domainStartTransfer": [
+    {
+      "status": "text",
+      "domain": "text",
+      "message": "text"
+    }
+  ],
+  "domainCancelTransfer": [
+    {
+      "status": "text",
+      "domain": "text",
+      "cancelled": true,
+      "previousStatus": "text",
+      "transferStatus": "text",
+      "withdrawnAtRegistry": true,
+      "registryResultCode": "text",
+      "registryCode": "text",
+      "refunded": true,
+      "refundAmount": 1,
+      "orderId": 1,
+      "message": "text"
+    }
+  ],
+  "domainUpdateTransferAuthCode": [
+    {
+      "status": "text",
+      "domain": "text",
+      "authCodeValid": true,
+      "previousStatus": "text",
+      "transferStatus": "text",
+      "message": "text"
+    }
+  ],
+  "getTransferGet": [
+    {
+      "status": "SUCCESS",
+      "transfer": {
+        "domain": "text",
+        "status": "NEW",
+        "statusDescription": "text",
+        "transferDate": "2026-01-01T00:00:00Z",
+        "orderId": 1
+      }
+    }
+  ],
+  "listTransfersGet": [
+    {
+      "status": "SUCCESS",
+      "transfers": [
+        {
+          "domain": "text",
+          "status": "NEW",
+          "statusDescription": "text",
+          "transferDate": "2026-01-01T00:00:00Z",
+          "orderId": 1
+        }
+      ]
+    }
+  ],
+  "listDomains": [
+    {
+      "status": "SUCCESS",
+      "count": 1,
+      "domains": [
+        {
+          "domain": "example.com",
+          "status": "ACTIVE",
+          "tld": "com",
+          "createDate": "2021-01-15 10:00:00",
+          "addedDate": "2026-10-16 07:06:17",
+          "expireDate": "2027-01-15 10:00:00",
+          "securityLock": 1,
+          "whoisPrivacy": 1,
+          "autoRenew": 1,
+          "apiAccess": 1,
+          "notLocal": 0,
+          "labels": [
+            {
+              "id": "text",
+              "title": "text",
+              "color": "text"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "getDomains": [
+    {
+      "status": "SUCCESS",
+      "count": 1,
+      "domains": [
+        {
+          "domain": "example.com",
+          "status": "ACTIVE",
+          "tld": "com",
+          "createDate": "2021-01-15 10:00:00",
+          "addedDate": "2026-10-16 07:06:17",
+          "expireDate": "2027-01-15 10:00:00",
+          "securityLock": 1,
+          "whoisPrivacy": 1,
+          "autoRenew": 1,
+          "apiAccess": 1,
+          "notLocal": 0,
+          "labels": [
+            {
+              "id": "text",
+              "title": "text",
+              "color": "text"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "getDomain": [
+    {
+      "status": "SUCCESS",
+      "domain": {
+        "domain": "example.com",
+        "status": "ACTIVE",
+        "tld": "com",
+        "createDate": "text",
+        "expireDate": "text",
+        "securityLock": 1,
+        "whoisPrivacy": 1,
+        "autoRenew": 1,
+        "apiAccess": 1,
+        "notLocal": 1
+      }
+    }
+  ],
+  "domainUpdateAutoRenew": [
+    {
+      "status": "SUCCESS",
+      "results": {}
+    }
+  ],
+  "domainGetNs": [
+    {
+      "status": "SUCCESS",
+      "ns": [
+        "ns1.porkbun.com",
+        "ns2.porkbun.com"
+      ]
+    }
+  ],
+  "getDomainNs": [
+    {
+      "status": "SUCCESS",
+      "ns": [
+        "ns1.porkbun.com",
+        "ns2.porkbun.com"
+      ]
+    }
+  ],
+  "domainUpdateNs": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "domainGetGlue": [
+    {
+      "status": "SUCCESS",
+      "hosts": [
+        [
+          "ns1.example.com",
+          {
+            "v4": [
+              "192.0.2.1"
+            ],
+            "v6": [
+              "2001:db8::1"
+            ]
+          }
+        ]
+      ],
+      "glue": [
+        {
+          "host": "ns1.example.com",
+          "v4": [
+            "192.0.2.1"
+          ],
+          "v6": [
+            "2001:db8::1"
+          ]
+        }
+      ]
+    }
+  ],
+  "getDomainGlue": [
+    {
+      "status": "SUCCESS",
+      "hosts": [
+        [
+          "ns1.example.com",
+          {
+            "v4": [
+              "192.0.2.1"
+            ],
+            "v6": [
+              "2001:db8::1"
+            ]
+          }
+        ]
+      ],
+      "glue": [
+        {
+          "host": "ns1.example.com",
+          "v4": [
+            "192.0.2.1"
+          ],
+          "v6": [
+            "2001:db8::1"
+          ]
+        }
+      ]
+    }
+  ],
+  "domainCreateGlue": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "domainUpdateGlue": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "domainDeleteGlue": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "domainGetUrlForwarding": [
+    {
+      "status": "SUCCESS",
+      "forwards": [
+        {
+          "id": "text",
+          "subdomain": "text",
+          "location": "text",
+          "type": "permanent",
+          "redirectType": "301",
+          "includePath": "yes",
+          "wildcard": "yes"
+        }
+      ]
+    }
+  ],
+  "getDomainUrlForwarding": [
+    {
+      "status": "SUCCESS",
+      "forwards": [
+        {
+          "id": "text",
+          "subdomain": "text",
+          "location": "text",
+          "type": "permanent",
+          "redirectType": "301",
+          "includePath": "yes",
+          "wildcard": "yes"
+        }
+      ]
+    }
+  ],
+  "domainAddUrlForward": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "domainDeleteUrlForward": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "domainGetContacts": [
+    {
+      "status": "SUCCESS",
+      "contacts": {
+        "registrant": {
+          "firstName": "Ada",
+          "lastName": "Lovelace",
+          "organization": "Analytical Engines",
+          "address1": "1 Countess Rd",
+          "address2": "text",
+          "address3": "text",
+          "city": "London",
+          "state": "",
+          "postalCode": "NW5 1AA",
+          "country": "GB",
+          "phone": "2071234567",
+          "phoneCountryCode": "44",
+          "fax": "text",
+          "email": "ada@example.com"
+        },
+        "admin": {
+          "firstName": "Ada",
+          "lastName": "Lovelace",
+          "organization": "Analytical Engines",
+          "address1": "1 Countess Rd",
+          "address2": "text",
+          "address3": "text",
+          "city": "London",
+          "state": "",
+          "postalCode": "NW5 1AA",
+          "country": "GB",
+          "phone": "2071234567",
+          "phoneCountryCode": "44",
+          "fax": "text",
+          "email": "ada@example.com"
+        },
+        "tech": {
+          "firstName": "Ada",
+          "lastName": "Lovelace",
+          "organization": "Analytical Engines",
+          "address1": "1 Countess Rd",
+          "address2": "text",
+          "address3": "text",
+          "city": "London",
+          "state": "",
+          "postalCode": "NW5 1AA",
+          "country": "GB",
+          "phone": "2071234567",
+          "phoneCountryCode": "44",
+          "fax": "text",
+          "email": "ada@example.com"
+        },
+        "billing": {
+          "firstName": "Ada",
+          "lastName": "Lovelace",
+          "organization": "Analytical Engines",
+          "address1": "1 Countess Rd",
+          "address2": "text",
+          "address3": "text",
+          "city": "London",
+          "state": "",
+          "postalCode": "NW5 1AA",
+          "country": "GB",
+          "phone": "2071234567",
+          "phoneCountryCode": "44",
+          "fax": "text",
+          "email": "ada@example.com"
+        }
+      }
+    }
+  ],
+  "domainUpdateContacts": [
+    {
+      "status": "SUCCESS",
+      "message": "text",
+      "registrantChanged": true
+    }
+  ],
+  "dnsRetrieve": [
+    {
+      "status": "SUCCESS",
+      "cloudflare": "enabled",
+      "records": [
+        {
+          "id": "text",
+          "name": "www.example.com",
+          "type": "A",
+          "content": "1.2.3.4",
+          "ttl": "600",
+          "prio": "10",
+          "notes": "text"
+        }
+      ]
+    }
+  ],
+  "getDnsRecords": [
+    {
+      "status": "SUCCESS",
+      "cloudflare": "enabled",
+      "records": [
+        {
+          "id": "text",
+          "name": "www.example.com",
+          "type": "A",
+          "content": "1.2.3.4",
+          "ttl": "600",
+          "prio": "10",
+          "notes": "text"
+        }
+      ]
+    }
+  ],
+  "dnsRetrieveById": [
+    {
+      "status": "SUCCESS",
+      "cloudflare": "enabled",
+      "records": [
+        {
+          "id": "text",
+          "name": "www.example.com",
+          "type": "A",
+          "content": "1.2.3.4",
+          "ttl": "600",
+          "prio": "10",
+          "notes": "text"
+        }
+      ]
+    }
+  ],
+  "getDnsRecordById": [
+    {
+      "status": "SUCCESS",
+      "cloudflare": "enabled",
+      "records": [
+        {
+          "id": "text",
+          "name": "www.example.com",
+          "type": "A",
+          "content": "1.2.3.4",
+          "ttl": "600",
+          "prio": "10",
+          "notes": "text"
+        }
+      ]
+    }
+  ],
+  "dnsRetrieveByNameType": [
+    {
+      "status": "SUCCESS",
+      "cloudflare": "enabled",
+      "records": [
+        {
+          "id": "text",
+          "name": "www.example.com",
+          "type": "A",
+          "content": "1.2.3.4",
+          "ttl": "600",
+          "prio": "10",
+          "notes": "text"
+        }
+      ]
+    }
+  ],
+  "getDnsRecordsByNameType": [
+    {
+      "status": "SUCCESS",
+      "cloudflare": "enabled",
+      "records": [
+        {
+          "id": "text",
+          "name": "www.example.com",
+          "type": "A",
+          "content": "1.2.3.4",
+          "ttl": "600",
+          "prio": "10",
+          "notes": "text"
+        }
+      ]
+    }
+  ],
+  "dnsCreate": [
+    {
+      "status": "SUCCESS",
+      "id": 123456789,
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ]
+    }
+  ],
+  "dnsEdit": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "dnsEditByNameType": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "dnsDelete": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "dnsDeleteByNameType": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "closeoutSearch": [
+    {
+      "status": "text",
+      "count": 1,
+      "totalAvailable": 1,
+      "start": 1,
+      "limit": 1,
+      "closeouts": [
+        {
+          "closeoutId": 1,
+          "domain": "text",
+          "tld": "text",
+          "price": 1,
+          "providerRenewalPrice": 1,
+          "renewalPrice": 1,
+          "totalPrice": 1,
+          "localDomain": true,
+          "age": 1,
+          "registrationDate": "text",
+          "endTime": "text",
+          "nameLength": 1,
+          "isIdn": true,
+          "estibotAppraisal": 1,
+          "monthlyVisitors": 1,
+          "inboundLinks": 1,
+          "expiredRevenue": 1,
+          "otherTldCount": 1
+        }
+      ]
+    }
+  ],
+  "closeoutGet": [
+    {
+      "status": "text",
+      "available": true,
+      "closeout": {
+        "closeoutId": 1,
+        "domain": "text",
+        "tld": "text",
+        "price": 1,
+        "providerRenewalPrice": 1,
+        "renewalPrice": 1,
+        "totalPrice": 1,
+        "localDomain": true,
+        "age": 1,
+        "registrationDate": "text",
+        "endTime": "text",
+        "nameLength": 1,
+        "isIdn": true,
+        "estibotAppraisal": 1,
+        "monthlyVisitors": 1,
+        "inboundLinks": 1,
+        "expiredRevenue": 1,
+        "otherTldCount": 1
+      }
+    }
+  ],
+  "closeoutBuy": [
+    {
+      "status": "text",
+      "domain": "text",
+      "orderId": 1,
+      "closeoutId": 1,
+      "closeoutPrice": 1,
+      "renewalPrice": 1,
+      "totalPrice": 1,
+      "message": "text"
+    }
+  ],
+  "aftermarketSearch": [
+    {
+      "status": "SUCCESS",
+      "query": "fun.now",
+      "exactMatch": {
+        "domain": "fun.now",
+        "tld": "now",
+        "price": 4988800,
+        "priceDisplay": "$49,888.00",
+        "priceMeaning": "buy_now_price",
+        "saleType": "buy_now",
+        "source": "sedo",
+        "fastTransfer": false,
+        "buyUrl": "https://porkbun.com/checkout/search?q=fun.now"
+      },
+      "listings": [
+        {
+          "domain": "fun.now",
+          "tld": "now",
+          "price": 4988800,
+          "priceDisplay": "$49,888.00",
+          "priceMeaning": "buy_now_price",
+          "saleType": "buy_now",
+          "source": "sedo",
+          "fastTransfer": false,
+          "buyUrl": "https://porkbun.com/checkout/search?q=fun.now"
+        }
+      ],
+      "count": 50,
+      "total": 200,
+      "sourcesUnavailable": [
+        "text"
+      ],
+      "note": "text"
+    }
+  ],
+  "dnsPreflight": [
+    {
+      "status": "SUCCESS",
+      "domain": "example.com",
+      "intent": "move-nameservers",
+      "safe": false,
+      "blockers": [
+        "text"
+      ],
+      "warnings": [
+        "text"
+      ],
+      "checks": [
+        {
+          "id": "dnssec-active",
+          "severity": "blocker",
+          "ok": true,
+          "title": "text",
+          "detail": "text",
+          "next_action": "text"
+        }
+      ]
+    }
+  ],
+  "dnsHistory": [
+    {
+      "status": "SUCCESS",
+      "domain": "example.com",
+      "restorePoints": [
+        {
+          "id": 1234,
+          "takenAt": "2026-09-16 22:14:19",
+          "reason": "before-edit",
+          "source": "auto",
+          "recordCount": 9,
+          "matchesLive": false
+        }
+      ]
+    }
+  ],
+  "dnsDiff": [
+    {
+      "status": "SUCCESS",
+      "domain": "example.com",
+      "snapshot": {
+        "id": 1234,
+        "takenAt": "2026-09-16 22:14:19",
+        "reason": "before-edit"
+      },
+      "missing": [
+        {
+          "name": "www.example.com",
+          "type": "A",
+          "content": "203.0.113.10",
+          "ttl": 600
+        }
+      ],
+      "extra": [
+        {
+          "name": "www.example.com",
+          "type": "A",
+          "content": "203.0.113.10",
+          "ttl": 600
+        }
+      ],
+      "inSync": false
+    }
+  ],
+  "dnsRestore": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "domain": "example.com",
+      "restoredFrom": 1234,
+      "previousStateSavedAs": 1240,
+      "restored": 2,
+      "removed": 0,
+      "failed": [
+        {
+          "name": "text",
+          "type": "text",
+          "reason": "text"
+        }
+      ]
+    }
+  ],
+  "dnsScan": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "recordCount": 1,
+      "records": [
+        {
+          "name": "www",
+          "type": "A",
+          "content": "203.0.113.10",
+          "ttl": 600,
+          "prio": 10
+        }
+      ]
+    }
+  ],
+  "dnsImport": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "created": 1,
+      "skipped": 1,
+      "failed": 1,
+      "failures": [
+        {}
+      ],
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ]
+    }
+  ],
+  "dnsGetDnssecRecords": [
+    {
+      "status": "SUCCESS",
+      "records": {}
+    }
+  ],
+  "getDnssecRecords": [
+    {
+      "status": "SUCCESS",
+      "records": {}
+    }
+  ],
+  "dnsCreateDnssecRecord": [
+    {
+      "warnings": [
+        "text"
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "dnsDeleteDnssecRecord": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "hostingPlans": [
+    {
+      "status": "text",
+      "plans": [
+        {
+          "product": "secureStaticHosting",
+          "plan": "monthly",
+          "sku": "text",
+          "interval": "text",
+          "price": 1,
+          "priceFormatted": "text",
+          "trialDays": 1,
+          "name": "text",
+          "features": {},
+          "productName": "Secure Static Hosting",
+          "displayName": "Secure Static Hosting - Monthly",
+          "bestFor": "text",
+          "featuresText": [
+            "text"
+          ]
+        }
+      ]
+    }
+  ],
+  "hostingCreate": [
+    {
+      "status": "SUCCESS",
+      "orderId": 1,
+      "hosting": {
+        "domain": "text",
+        "product": "text",
+        "plan": "text",
+        "server": "text",
+        "status": "ACTIVE",
+        "trial": true,
+        "trialEndsAt": "text",
+        "autoRenew": true,
+        "sku": "text"
+      },
+      "charged": 1,
+      "cost": {
+        "amount": 1,
+        "formatted": "text",
+        "interval": "text"
+      },
+      "message": "text"
+    }
+  ],
+  "hostingGet": [
+    {
+      "status": "text",
+      "hosting": {
+        "domain": "text",
+        "product": "text",
+        "status": "text",
+        "plan": "text",
+        "server": "text",
+        "isTrial": true,
+        "autoRenew": true,
+        "expireDate": "text",
+        "pendingRetire": true,
+        "cost": {},
+        "wordpress": {
+          "restUrl": "text",
+          "adminUrl": "text",
+          "site": {
+            "siteId": 1,
+            "phpVersion": "8.4",
+            "availablePhpVersions": [
+              "8.2",
+              "8.3",
+              "8.4",
+              "8.5"
+            ],
+            "wordPressVersion": "latest",
+            "ssl": {
+              "issued": true,
+              "expiresAt": "text"
+            },
+            "storage": {
+              "usedBytes": 1,
+              "quotaBytes": 1,
+              "percentUsed": 1.5,
+              "note": "text"
+            },
+            "searchVisibility": {
+              "visible": true,
+              "checkedAt": "text"
+            },
+            "staging": {
+              "url": "text",
+              "status": "text",
+              "operation": "text",
+              "operationState": "text"
+            },
+            "operations": [
+              {
+                "id": 1,
+                "type": "restore",
+                "target": "text",
+                "state": "queued",
+                "createdAt": "text",
+                "updatedAt": "text",
+                "error": "text"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "hostingDeploy": [
+    {
+      "status": "text",
+      "deployed": [
+        "text"
+      ],
+      "skipped": [
+        {
+          "path": "text",
+          "reason": "text"
+        }
+      ]
+    }
+  ],
+  "hostingFiles": [
+    {
+      "status": "text",
+      "path": "text",
+      "files": [
+        "text"
+      ]
+    }
+  ],
+  "hostingGetFile": [
+    {
+      "status": "SUCCESS",
+      "files": [
+        {
+          "path": "text",
+          "size": 1,
+          "text": "text",
+          "content": "text",
+          "error": "text"
+        }
+      ]
+    }
+  ],
+  "hostingDeleteFile": [
+    {
+      "status": "text",
+      "deleted": "text"
+    }
+  ],
+  "hostingDelete": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "sslRetrieve": [
+    {
+      "status": "SUCCESS",
+      "certificatechain": "text",
+      "privatekey": "text",
+      "publickey": "text"
+    }
+  ],
+  "getSslRetrieve": [
+    {
+      "status": "SUCCESS",
+      "certificatechain": "text",
+      "privatekey": "text",
+      "publickey": "text"
+    }
+  ],
+  "emailGetForwards": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "forwards": [
+        {
+          "address": "info@example.com",
+          "forwardTo": "me@example.net",
+          "created": "2026-10-07 17:46:11"
+        }
+      ],
+      "limits": {
+        "used": 2,
+        "max": 20
+      },
+      "dnsConfigured": true
+    }
+  ],
+  "getEmailForwards": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "forwards": [
+        {
+          "address": "info@example.com",
+          "forwardTo": "me@example.net",
+          "created": "2026-10-07 17:46:11"
+        }
+      ],
+      "limits": {
+        "used": 2,
+        "max": 20
+      },
+      "dnsConfigured": true
+    }
+  ],
+  "emailAddForward": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "address": "text",
+      "forwardTo": "text",
+      "dnsChanges": {
+        "mxRecordsRemoved": [
+          {
+            "id": "text",
+            "content": "text",
+            "prio": "text"
+          }
+        ],
+        "spf": "set",
+        "spfBefore": "text",
+        "spfAfter": "text"
+      },
+      "limits": {
+        "used": 2,
+        "max": 20
+      }
+    }
+  ],
+  "emailDeleteForward": [
+    {
+      "status": "SUCCESS",
+      "address": "text",
+      "forwardTo": "text",
+      "dnsRecordsRemoved": true
+    }
+  ],
+  "emailGetMailboxes": [
+    {
+      "status": "text",
+      "mailboxes": [
+        {
+          "id": 8095474,
+          "address": "me@example.com",
+          "status": "PENDINGSETUP",
+          "trial": true,
+          "expires": "2027-10-08 12:00:00",
+          "quota": "10G",
+          "autoRenews": true,
+          "renewalPrice": 1
+        }
+      ],
+      "price": {
+        "amount": 3600,
+        "formatted": "text",
+        "interval": "year"
+      },
+      "clientSettings": {}
+    }
+  ],
+  "getEmailMailboxes": [
+    {
+      "status": "text",
+      "mailboxes": [
+        {
+          "id": 8095474,
+          "address": "me@example.com",
+          "status": "PENDINGSETUP",
+          "trial": true,
+          "expires": "2027-10-08 12:00:00",
+          "quota": "10G",
+          "autoRenews": true,
+          "renewalPrice": 1
+        }
+      ],
+      "price": {
+        "amount": 3600,
+        "formatted": "text",
+        "interval": "year"
+      },
+      "clientSettings": {}
+    }
+  ],
+  "emailSetupMailbox": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "mailbox": {
+        "id": 8095474,
+        "address": "me@example.com",
+        "status": "PENDINGSETUP",
+        "trial": true,
+        "expires": "2027-10-08 12:00:00",
+        "quota": "10G",
+        "autoRenews": true,
+        "renewalPrice": 1
+      },
+      "password": "text",
+      "passwordGenerated": true,
+      "dnsChanges": {},
+      "clientSettings": {},
+      "orderId": 1,
+      "charged": 1,
+      "message": "text"
+    }
+  ],
+  "emailCreateMailbox": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "mailbox": {
+        "id": 8095474,
+        "address": "me@example.com",
+        "status": "PENDINGSETUP",
+        "trial": true,
+        "expires": "2027-10-08 12:00:00",
+        "quota": "10G",
+        "autoRenews": true,
+        "renewalPrice": 1
+      },
+      "password": "text",
+      "passwordGenerated": true,
+      "dnsChanges": {},
+      "clientSettings": {},
+      "orderId": 1,
+      "charged": 1,
+      "message": "text"
+    }
+  ],
+  "emailRenewMailbox": [
+    {
+      "status": "text",
+      "mailbox": {},
+      "orderId": 1,
+      "charged": 1,
+      "message": "text"
+    }
+  ],
+  "emailSetPassword": [
+    {
+      "warnings": [
+        "example.com is delegated to nameservers we do not operate (ns1.example-dns.net), so this change was saved to your Porkbun DNS zone but does NOT affect what resolves. Make the same change wherever those nameservers are managed, or point the domain back at ours (maceio.ns.porkbun.com, curitiba.ns.porkbun.com, salvador.ns.porkbun.com, fortaleza.ns.porkbun.com) with POST /domain/updateNs/example.com -- the zone you just edited is what we would start serving."
+      ],
+      "status": "SUCCESS",
+      "message": "text",
+      "code": "text"
+    }
+  ],
+  "listMarketplaceListingsGet": [
+    {
+      "status": "SUCCESS",
+      "count": 1,
+      "filtered": true,
+      "domains": [
+        {
+          "create_date": "text",
+          "domain": "text",
+          "tld": "text",
+          "sld_length": 1,
+          "price": 1.5
+        }
+      ]
+    }
+  ],
+  "listMarketplaceListings": [
+    {
+      "status": "SUCCESS",
+      "count": 1,
+      "filtered": true,
+      "domains": [
+        {
+          "create_date": "text",
+          "domain": "text",
+          "tld": "text",
+          "sld_length": 1,
+          "price": 1.5
+        }
+      ]
+    }
+  ],
+  "getAutoTopup": [
+    {
+      "status": "SUCCESS",
+      "enabled": true,
+      "threshold": 2000,
+      "amount": 5000,
+      "effectiveAmount": 5000,
+      "defaultAmount": 5000,
+      "paymentMethodOnFile": true,
+      "cards": [
+        {
+          "role": "primary",
+          "type": "card",
+          "brand": "visa",
+          "last4": "4242",
+          "expMonth": 1,
+          "expYear": 2030,
+          "nickname": "text",
+          "status": "active",
+          "lastDeclineCode": "insufficient_funds",
+          "retryAfter": "text",
+          "usedForTopups": true
+        }
+      ],
+      "balance": 1,
+      "chargesToday": 1,
+      "chargesThisMonth": 1,
+      "maxChargesPerDay": 1,
+      "maxChargesPerMonth": 1,
+      "warnings": [
+        "text"
+      ]
+    }
+  ],
+  "setAutoTopup": [
+    {
+      "status": "SUCCESS",
+      "enabled": true,
+      "threshold": 2000,
+      "amount": 5000,
+      "effectiveAmount": 5000,
+      "defaultAmount": 5000,
+      "paymentMethodOnFile": true,
+      "cards": [
+        {
+          "role": "primary",
+          "type": "card",
+          "brand": "visa",
+          "last4": "4242",
+          "expMonth": 1,
+          "expYear": 2030,
+          "nickname": "text",
+          "status": "active",
+          "lastDeclineCode": "insufficient_funds",
+          "retryAfter": "text",
+          "usedForTopups": true
+        }
+      ],
+      "balance": 1,
+      "chargesToday": 1,
+      "chargesThisMonth": 1,
+      "maxChargesPerDay": 1,
+      "maxChargesPerMonth": 1,
+      "warnings": [
+        "text"
+      ]
+    }
+  ],
+  "topupAccountCredit": [
+    {
+      "status": "SUCCESS",
+      "charged": 5000,
+      "chargedDisplay": "$50.00",
+      "balance": 5000,
+      "balanceDisplay": "$50.00",
+      "orderId": 1,
+      "usedDefaultAmount": true,
+      "chargesToday": 1,
+      "chargesThisMonth": 1,
+      "simulated": true,
+      "message": "text",
+      "card": {
+        "type": "card",
+        "brand": "visa",
+        "last4": "4242",
+        "expMonth": 1,
+        "expYear": 2030,
+        "nickname": "text",
+        "usedBackup": true
+      },
+      "usedBackup": true,
+      "declinedFirst": [
+        {
+          "type": "card",
+          "brand": "visa",
+          "last4": "4242",
+          "expMonth": 1,
+          "expYear": 2030,
+          "nickname": "text",
+          "declineCode": "insufficient_funds"
+        }
+      ]
+    }
+  ],
+  "createAccountInvite": [
+    {
+      "status": "SUCCESS",
+      "inviteToken": "a3f8c2...",
+      "inviteUrl": "https://porkbun.com/account/create?invite=a3f8c2...",
+      "expires": "2024-01-16 14:30:00"
+    }
+  ],
+  "getAccountInviteStatus": [
+    {
+      "status": "SUCCESS",
+      "inviteStatus": "PENDING",
+      "newAccountId": 12345
+    }
+  ],
+  "getBalance": [
+    {
+      "status": "SUCCESS",
+      "balance": 1,
+      "display": "text"
+    }
+  ],
+  "listInvoices": [
+    {
+      "status": "text",
+      "invoices": [
+        {
+          "id": 1,
+          "date": "2026-09-30",
+          "state": "PAID",
+          "total_cents": 1108,
+          "total": "$11.08",
+          "itemCount": 1,
+          "domains": [
+            "text"
+          ],
+          "url": "text"
+        }
+      ],
+      "total": 1,
+      "start": 1,
+      "limit": 1,
+      "years": [
+        1
+      ]
+    }
+  ],
+  "getInvoice": [
+    {
+      "status": "text",
+      "invoice": {
+        "id": 1,
+        "date": "text",
+        "state": "PAID",
+        "billTo": {
+          "company": "text",
+          "name": "text",
+          "address": "text",
+          "vat": "text"
+        },
+        "paymentMethods": [
+          "Visa ending in 4242"
+        ],
+        "items": [
+          {
+            "domain": "text",
+            "product": "Domain Registration",
+            "type": "text",
+            "years": 1,
+            "expires": "text",
+            "status": "SUCCESS",
+            "price_cents": 1,
+            "discount_cents": 1,
+            "tags": [
+              "PREMIUM"
+            ]
+          }
+        ],
+        "gross_cents": 1,
+        "refunded_cents": 1,
+        "total_cents": 1,
+        "total": "text",
+        "currency": "USD",
+        "url": "text",
+        "pdfUrl": "text",
+        "downloadUrl": "text",
+        "downloadExpires": "text"
+      }
+    }
+  ],
+  "getInvoicePdf": [
+    {
+      "status": "text",
+      "filename": "porkbun-invoice-9913779.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 1,
+      "contentBase64": "text",
+      "downloadUrl": "text",
+      "downloadExpires": "text"
+    }
+  ],
+  "topupCrypto": [
+    {
+      "status": "text",
+      "checkoutId": "text",
+      "amount_cents": 1,
+      "estimatedFee_cents": 1,
+      "estimatedCredit_cents": 1,
+      "currency": "USDC",
+      "network": "base",
+      "payUrl": "text",
+      "x402Url": "text",
+      "expiresAt": "text",
+      "message": "text"
+    }
+  ],
+  "topupCryptoStatus": [
+    {
+      "status": "text",
+      "checkoutId": "text",
+      "state": "ACTIVE",
+      "credited": true,
+      "balance_cents": 1,
+      "balance": "text"
+    }
+  ],
+  "accountVerifyPhoneSend": [
+    {
+      "status": "text",
+      "sent": true,
+      "codeAlreadySent": true,
+      "alreadyVerified": true,
+      "channel": "text",
+      "sentTo": "text",
+      "expiresInMinutes": 1,
+      "retryAfterSeconds": 1,
+      "message": "text"
+    }
+  ],
+  "accountVerifyPhoneConfirm": [
+    {
+      "status": "text",
+      "verified": true,
+      "alreadyVerified": true,
+      "emailVerified": true,
+      "message": "text"
+    }
+  ],
+  "accountVerifyEmailSend": [
+    {
+      "status": "text",
+      "sent": true,
+      "codeAlreadySent": true,
+      "alreadyVerified": true,
+      "sentTo": "text",
+      "expiresInMinutes": 1,
+      "retryAfterSeconds": 1,
+      "message": "text",
+      "phoneVerified": true
+    }
+  ],
+  "accountVerifyEmailConfirm": [
+    {
+      "status": "text",
+      "verified": true,
+      "alreadyVerified": true,
+      "message": "text",
+      "phoneVerified": true
+    }
+  ],
+  "topupMpp": [
+    {
+      "status": "text",
+      "amount_cents": 1,
+      "payUrl": "text",
+      "expiresAt": "text",
+      "protocol": "mpp",
+      "methods": [
+        "text"
+      ],
+      "message": "text"
+    }
+  ],
+  "getApiSettings": [
+    {
+      "status": "SUCCESS",
+      "settings": {
+        "monthlySpendLimit": 1,
+        "lowBalanceAlert": 1,
+        "autoTopup": true,
+        "topupThreshold": 1,
+        "topupAmount": 1
+      },
+      "monthlySpend": 1,
+      "spendLimit": {
+        "limit": 1,
+        "source": "account",
+        "spent": 1,
+        "remaining": 1
+      },
+      "topupLimit": {
+        "limit": 1,
+        "source": "account",
+        "added": 1
+      }
+    }
+  ],
+  "webhookEventTypes": [
+    {
+      "status": "SUCCESS",
+      "eventTypes": [
+        "domain.registered",
+        "domain.renewed",
+        "domain.transfer.completed",
+        "domain.transfer.failed",
+        "domain.expiring",
+        "dns.record.created",
+        "dns.record.updated",
+        "dns.record.deleted",
+        "cloudflare.connect.completed",
+        "cloudflare.connect.failed",
+        "account.verification.code_sent",
+        "account.verification.completed"
+      ]
+    }
+  ],
+  "webhookList": [
+    {
+      "status": "SUCCESS",
+      "endpoints": [
+        {
+          "id": 42,
+          "url": "https://example.com/porkbun/webhook",
+          "secret": "9f86d081...",
+          "events": [
+            "domain.registered",
+            "dns.*"
+          ],
+          "status": "ACTIVE",
+          "consecutiveFailures": 0,
+          "lastSuccessDate": "2026-06-17 18:30:00",
+          "lastFailureDate": "text",
+          "lastError": "text",
+          "createDate": "2026-06-17 12:00:00"
+        }
+      ]
+    }
+  ],
+  "webhookGet": [
+    {
+      "status": "SUCCESS",
+      "endpoint": {
+        "id": 42,
+        "url": "https://example.com/porkbun/webhook",
+        "secret": "9f86d081...",
+        "events": [
+          "domain.registered",
+          "dns.*"
+        ],
+        "status": "ACTIVE",
+        "consecutiveFailures": 0,
+        "lastSuccessDate": "2026-06-17 18:30:00",
+        "lastFailureDate": "text",
+        "lastError": "text",
+        "createDate": "2026-06-17 12:00:00"
+      }
+    }
+  ],
+  "webhookCreate": [
+    {
+      "status": "SUCCESS",
+      "endpoint": {
+        "id": 42,
+        "url": "https://example.com/porkbun/webhook",
+        "secret": "9f86d081...",
+        "events": [
+          "domain.registered",
+          "dns.*"
+        ],
+        "status": "ACTIVE",
+        "consecutiveFailures": 0,
+        "lastSuccessDate": "2026-06-17 18:30:00",
+        "lastFailureDate": "text",
+        "lastError": "text",
+        "createDate": "2026-06-17 12:00:00"
+      }
+    }
+  ],
+  "webhookUpdate": [
+    {
+      "status": "SUCCESS",
+      "endpoint": {
+        "id": 42,
+        "url": "https://example.com/porkbun/webhook",
+        "secret": "9f86d081...",
+        "events": [
+          "domain.registered",
+          "dns.*"
+        ],
+        "status": "ACTIVE",
+        "consecutiveFailures": 0,
+        "lastSuccessDate": "2026-06-17 18:30:00",
+        "lastFailureDate": "text",
+        "lastError": "text",
+        "createDate": "2026-06-17 12:00:00"
+      }
+    }
+  ],
+  "webhookRotateSecret": [
+    {
+      "status": "SUCCESS",
+      "endpoint": {
+        "id": 42,
+        "url": "https://example.com/porkbun/webhook",
+        "secret": "9f86d081...",
+        "events": [
+          "domain.registered",
+          "dns.*"
+        ],
+        "status": "ACTIVE",
+        "consecutiveFailures": 0,
+        "lastSuccessDate": "2026-06-17 18:30:00",
+        "lastFailureDate": "text",
+        "lastError": "text",
+        "createDate": "2026-06-17 12:00:00"
+      }
+    }
+  ],
+  "webhookTest": [
+    {
+      "status": "SUCCESS",
+      "eventId": "018f9c2a-7b3e-7c41-9b8a-2f1e6d4c5a90",
+      "message": "Test event queued. It will be delivered to your endpoint within about a minute."
+    }
+  ],
+  "webhookDelete": [
+    {
+      "status": "SUCCESS",
+      "message": "Webhook endpoint deleted."
+    }
+  ],
+  "webhookDeliveries": [
+    {
+      "status": "SUCCESS",
+      "deliveries": [
+        {
+          "id": 9001,
+          "endpointId": 42,
+          "eventType": "domain.renewed",
+          "eventId": "018f9c2a-7b3e-7c41-9b8a-2f1e6d4c5a90",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "maxAttempts": 6,
+          "httpStatus": 200,
+          "lastError": "text",
+          "nextAttemptAt": "2026-06-17 18:31:00",
+          "createDate": "2026-06-17 18:30:00",
+          "deliveredDate": "text",
+          "payload": {}
+        }
+      ],
+      "total": 128,
+      "start": 0,
+      "limit": 50,
+      "message": "Delivery history is retained for about 30 days."
+    }
+  ],
+  "webhookDelivery": [
+    {
+      "status": "SUCCESS",
+      "delivery": {
+        "id": 9001,
+        "endpointId": 42,
+        "eventType": "domain.renewed",
+        "eventId": "018f9c2a-7b3e-7c41-9b8a-2f1e6d4c5a90",
+        "status": "DELIVERED",
+        "attempts": 1,
+        "maxAttempts": 6,
+        "httpStatus": 200,
+        "lastError": "text",
+        "nextAttemptAt": "2026-06-17 18:31:00",
+        "createDate": "2026-06-17 18:30:00",
+        "deliveredDate": "text",
+        "payload": {}
+      }
+    }
+  ],
+  "webhookResend": [
+    {
+      "status": "SUCCESS",
+      "delivery": {
+        "id": 9001,
+        "endpointId": 42,
+        "eventType": "domain.renewed",
+        "eventId": "018f9c2a-7b3e-7c41-9b8a-2f1e6d4c5a90",
+        "status": "DELIVERED",
+        "attempts": 1,
+        "maxAttempts": 6,
+        "httpStatus": 200,
+        "lastError": "text",
+        "nextAttemptAt": "2026-06-17 18:31:00",
+        "createDate": "2026-06-17 18:30:00",
+        "deliveredDate": "text",
+        "payload": {}
+      },
+      "message": "Delivery re-queued. It will be re-sent within about a minute, reusing the original event id."
+    }
+  ],
+  "domainGetRegistrationRequirements": [
+    {
+      "status": "SUCCESS",
+      "tld": "us",
+      "apiRegisterable": false,
+      "registrationDurationYears": 1,
+      "maxRegistrationYears": 1,
+      "whoisPrivacySupported": true,
+      "requiresValidatedAddress": true,
+      "registrantOnly": false,
+      "requestSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "domain/create request for .com",
+        "type": "object",
+        "required": [
+          "apikey",
+          "secretapikey",
+          "cost",
+          "agreeToTerms"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "apikey": {
+            "type": "string",
+            "description": "Public API key (pk1_...). Omit if using the X-API-Key header."
+          },
+          "secretapikey": {
+            "type": "string",
+            "description": "Secret API key (sk1_...). Omit if using the X-Secret-API-Key header."
+          },
+          "cost": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total price in US cents; must match the quote from /domain/checkDomain."
+          },
+          "agreeToTerms": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "1"
+            ],
+            "description": "Must be \"yes\" to accept the registration agreement and terms."
+          },
+          "whoisPrivacy": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "description": "Optional WHOIS privacy override; defaults to enabled where supported."
+          }
+        }
+      },
+      "registryRequirements": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Registry eligibility data for .us",
+        "description": "Extra registrant data the registry requires for this TLD. These fields are not accepted by /domain/create today (such TLDs are website-only); this schema documents the requirements.",
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "title": "Purpose",
+            "x-appliesTo": "registrant contact",
+            "enum": [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5"
+            ],
+            "x-enumDescriptions": {
+              "P1": "Business use for profit.",
+              "P2": "Non-profit organization.",
+              "P3": "Personal use.",
+              "P4": "Education purposes.",
+              "P5": "Government purposes."
+            }
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "x-appliesTo": "registrant contact",
+            "enum": [
+              "C11",
+              "C12",
+              "C21",
+              "C31",
+              "C32"
+            ],
+            "x-enumDescriptions": {
+              "C11": "A US citizen.",
+              "C12": "A permanent resident of the US.",
+              "C21": "A US-based organization or company.",
+              "C31": "A foreign entity with a bona fide US presence.",
+              "C32": "An entity with a US office or facility."
+            }
+          }
+        },
+        "x-policyNote": "To register a .us domain you must accurately complete the Purpose and Category fields; inaccurate information can lead to seizure without refund."
+      },
+      "notApiRegisterableReason": "text"
+    }
+  ],
+  "hostingMakeDir": [
+    {
+      "status": "text",
+      "created": "text"
+    }
+  ],
+  "sandboxTopup": [
+    {
+      "status": "text",
+      "granted": 1,
+      "balance": 1,
+      "display": "text",
+      "sandbox": true
+    }
+  ],
+  "sandboxReset": [
+    {
+      "status": "text",
+      "message": "text",
+      "domainsCleared": 1,
+      "balance": 1,
+      "sandbox": true
+    }
+  ],
+  "sandboxTriggerWebhook": [
+    {
+      "status": "text",
+      "event": "text",
+      "data": {},
+      "endpointsRegistered": 1,
+      "message": "text",
+      "sandbox": true
+    }
+  ],
+  "mockDirectory": [
+    {
+      "status": "text",
+      "mock": true,
+      "count": 1,
+      "endpoints": [
+        {
+          "method": "text",
+          "path": "text",
+          "summary": "text",
+          "mockUrl": "text"
+        }
+      ]
+    }
+  ],
+  "mockEndpoint": [
+    {}
+  ],
+  "hostingWpRequest": [
+    {
+      "status": "SUCCESS",
+      "httpStatus": 200,
+      "actsAs": "text",
+      "total": 1,
+      "totalPages": 1,
+      "code": "text",
+      "message": "text"
+    }
+  ],
+  "hostingWpUploadMedia": [
+    {
+      "status": "SUCCESS",
+      "media": {
+        "id": 1,
+        "url": "text",
+        "mimeType": "text",
+        "title": "text",
+        "altText": "text"
+      },
+      "actsAs": "text",
+      "message": "text"
+    }
+  ],
+  "hostingCreateWpCredentials": [
+    {
+      "status": "text",
+      "credentials": {
+        "username": "porkbun-agent",
+        "applicationPassword": "abcd EFGH ijkl MNOP qrst UVWX",
+        "role": "editor",
+        "name": "Porkbun-API",
+        "restUrl": "https://example.com/wp-json/",
+        "authorization": "text"
+      },
+      "message": "text"
+    }
+  ],
+  "hostingGetWpCredentials": [
+    {
+      "status": "text",
+      "wpUser": "text",
+      "credentials": [
+        {}
+      ]
+    }
+  ],
+  "hostingDeleteWpCredentials": [
+    {
+      "status": "text",
+      "revoked": "text",
+      "message": "text"
+    }
+  ],
+  "cloudflareGetConnection": [
+    {}
+  ],
+  "cloudflareInventory": [
+    {}
+  ],
+  "cloudflareConnect": [
+    {}
+  ],
+  "cloudflareGetQueue": [
+    {}
+  ],
+  "cloudflareGet": [
+    {}
+  ],
+  "cloudflareRetry": [
+    {}
+  ],
+  "cloudflareRollback": [
+    {}
+  ],
+  "cloudflareDisconnect": [
+    {}
+  ],
+  "cloudflareSetProxy": [
+    {}
+  ],
+  "cloudflareGetRecords": [
+    {}
+  ],
+  "cloudflarePreview": [
+    {}
+  ],
+  "cloudflareGetZone": [
+    {}
+  ],
+  "cloudflareGetZoneSettings": [
+    {}
+  ],
+  "cloudflareSetZoneSettings": [
+    {}
+  ],
+  "cloudflareCreateRecord": [
+    {}
+  ],
+  "cloudflareEditRecord": [
+    {}
+  ],
+  "cloudflareDeleteRecord": [
+    {}
+  ],
+  "linkInBioGet": [
+    {
+      "status": "SUCCESS",
+      "linkInBio": {
+        "domain": "example.com",
+        "url": "https://example.com",
+        "delivery": "domain",
+        "plan": {
+          "sku": "text",
+          "name": "text",
+          "free": true,
+          "price": 1,
+          "interval": "text"
+        },
+        "status": "ACTIVE",
+        "isTrial": true,
+        "expireDate": "text",
+        "features": {
+          "maxLinks": 1,
+          "scheduling": true,
+          "animation": true,
+          "passcodeProtection": true,
+          "analyticsIds": true,
+          "utmParameters": true,
+          "mailingList": true
+        },
+        "linkCount": 1,
+        "profile": {
+          "title": "text",
+          "bio": "text",
+          "avatarUrl": "text"
+        },
+        "links": [
+          {
+            "id": 1292105,
+            "type": "link",
+            "title": "Shop my store",
+            "url": "https://example.com/shop",
+            "enabled": true,
+            "position": 1,
+            "startDate": "2026-01-01T00:00:00Z",
+            "endDate": "2026-01-01T00:00:00Z",
+            "animation": "pulse",
+            "protection": {
+              "type": "code",
+              "value": "text",
+              "explanation": "text"
+            },
+            "imageUrl": "text"
+          }
+        ],
+        "socials": {
+          "location": "top",
+          "email": "text",
+          "instagram": "text",
+          "facebook": "text",
+          "tiktok": "text",
+          "youtube": "text",
+          "twitter": "text",
+          "linkedin": "text"
+        },
+        "appearance": {
+          "preset": "text",
+          "fontFamily": "text",
+          "buttonStyle": "text",
+          "radius": 1,
+          "pageBackgroundMode": "text",
+          "textAlign": "text",
+          "pageBackgroundColor": "text",
+          "pageBackgroundColor2": "text",
+          "pageColor": "text",
+          "boxBackgroundColor": "text",
+          "borderColor": "text"
+        },
+        "settings": {
+          "sensitiveContent": "text",
+          "analytics": {
+            "googleAnalyticsId": "text",
+            "facebookPixelId": "text",
+            "twitterPixelId": "text",
+            "tikTokPixelId": "text",
+            "utmSource": "text",
+            "utmMedium": "text"
+          },
+          "mailingList": {
+            "enabled": true,
+            "provider": "text"
+          }
+        },
+        "editorUrl": "text"
+      }
+    }
+  ],
+  "linkInBioGetPost": [
+    {
+      "status": "SUCCESS",
+      "linkInBio": {
+        "domain": "example.com",
+        "url": "https://example.com",
+        "delivery": "domain",
+        "plan": {
+          "sku": "text",
+          "name": "text",
+          "free": true,
+          "price": 1,
+          "interval": "text"
+        },
+        "status": "ACTIVE",
+        "isTrial": true,
+        "expireDate": "text",
+        "features": {
+          "maxLinks": 1,
+          "scheduling": true,
+          "animation": true,
+          "passcodeProtection": true,
+          "analyticsIds": true,
+          "utmParameters": true,
+          "mailingList": true
+        },
+        "linkCount": 1,
+        "profile": {
+          "title": "text",
+          "bio": "text",
+          "avatarUrl": "text"
+        },
+        "links": [
+          {
+            "id": 1292105,
+            "type": "link",
+            "title": "Shop my store",
+            "url": "https://example.com/shop",
+            "enabled": true,
+            "position": 1,
+            "startDate": "2026-01-01T00:00:00Z",
+            "endDate": "2026-01-01T00:00:00Z",
+            "animation": "pulse",
+            "protection": {
+              "type": "code",
+              "value": "text",
+              "explanation": "text"
+            },
+            "imageUrl": "text"
+          }
+        ],
+        "socials": {
+          "location": "top",
+          "email": "text",
+          "instagram": "text",
+          "facebook": "text",
+          "tiktok": "text",
+          "youtube": "text",
+          "twitter": "text",
+          "linkedin": "text"
+        },
+        "appearance": {
+          "preset": "text",
+          "fontFamily": "text",
+          "buttonStyle": "text",
+          "radius": 1,
+          "pageBackgroundMode": "text",
+          "textAlign": "text",
+          "pageBackgroundColor": "text",
+          "pageBackgroundColor2": "text",
+          "pageColor": "text",
+          "boxBackgroundColor": "text",
+          "borderColor": "text"
+        },
+        "settings": {
+          "sensitiveContent": "text",
+          "analytics": {
+            "googleAnalyticsId": "text",
+            "facebookPixelId": "text",
+            "twitterPixelId": "text",
+            "tikTokPixelId": "text",
+            "utmSource": "text",
+            "utmMedium": "text"
+          },
+          "mailingList": {
+            "enabled": true,
+            "provider": "text"
+          }
+        },
+        "editorUrl": "text"
+      }
+    }
+  ],
+  "linkInBioCreate": [
+    {
+      "status": "SUCCESS",
+      "linkInBio": {
+        "domain": "example.com",
+        "url": "https://example.com",
+        "delivery": "domain",
+        "plan": {
+          "sku": "text",
+          "name": "text",
+          "free": true,
+          "price": 1,
+          "interval": "text"
+        },
+        "status": "ACTIVE",
+        "isTrial": true,
+        "expireDate": "text",
+        "features": {
+          "maxLinks": 1,
+          "scheduling": true,
+          "animation": true,
+          "passcodeProtection": true,
+          "analyticsIds": true,
+          "utmParameters": true,
+          "mailingList": true
+        },
+        "linkCount": 1,
+        "profile": {
+          "title": "text",
+          "bio": "text",
+          "avatarUrl": "text"
+        },
+        "links": [
+          {
+            "id": 1292105,
+            "type": "link",
+            "title": "Shop my store",
+            "url": "https://example.com/shop",
+            "enabled": true,
+            "position": 1,
+            "startDate": "2026-01-01T00:00:00Z",
+            "endDate": "2026-01-01T00:00:00Z",
+            "animation": "pulse",
+            "protection": {
+              "type": "code",
+              "value": "text",
+              "explanation": "text"
+            },
+            "imageUrl": "text"
+          }
+        ],
+        "socials": {
+          "location": "top",
+          "email": "text",
+          "instagram": "text",
+          "facebook": "text",
+          "tiktok": "text",
+          "youtube": "text",
+          "twitter": "text",
+          "linkedin": "text"
+        },
+        "appearance": {
+          "preset": "text",
+          "fontFamily": "text",
+          "buttonStyle": "text",
+          "radius": 1,
+          "pageBackgroundMode": "text",
+          "textAlign": "text",
+          "pageBackgroundColor": "text",
+          "pageBackgroundColor2": "text",
+          "pageColor": "text",
+          "boxBackgroundColor": "text",
+          "borderColor": "text"
+        },
+        "settings": {
+          "sensitiveContent": "text",
+          "analytics": {
+            "googleAnalyticsId": "text",
+            "facebookPixelId": "text",
+            "twitterPixelId": "text",
+            "tikTokPixelId": "text",
+            "utmSource": "text",
+            "utmMedium": "text"
+          },
+          "mailingList": {
+            "enabled": true,
+            "provider": "text"
+          }
+        },
+        "editorUrl": "text"
+      }
+    }
+  ],
+  "linkInBioUpdateProfile": [
+    {
+      "status": "SUCCESS",
+      "linkInBio": {
+        "domain": "example.com",
+        "url": "https://example.com",
+        "delivery": "domain",
+        "plan": {
+          "sku": "text",
+          "name": "text",
+          "free": true,
+          "price": 1,
+          "interval": "text"
+        },
+        "status": "ACTIVE",
+        "isTrial": true,
+        "expireDate": "text",
+        "features": {
+          "maxLinks": 1,
+          "scheduling": true,
+          "animation": true,
+          "passcodeProtection": true,
+          "analyticsIds": true,
+          "utmParameters": true,
+          "mailingList": true
+        },
+        "linkCount": 1,
+        "profile": {
+          "title": "text",
+          "bio": "text",
+          "avatarUrl": "text"
+        },
+        "links": [
+          {
+            "id": 1292105,
+            "type": "link",
+            "title": "Shop my store",
+            "url": "https://example.com/shop",
+            "enabled": true,
+            "position": 1,
+            "startDate": "2026-01-01T00:00:00Z",
+            "endDate": "2026-01-01T00:00:00Z",
+            "animation": "pulse",
+            "protection": {
+              "type": "code",
+              "value": "text",
+              "explanation": "text"
+            },
+            "imageUrl": "text"
+          }
+        ],
+        "socials": {
+          "location": "top",
+          "email": "text",
+          "instagram": "text",
+          "facebook": "text",
+          "tiktok": "text",
+          "youtube": "text",
+          "twitter": "text",
+          "linkedin": "text"
+        },
+        "appearance": {
+          "preset": "text",
+          "fontFamily": "text",
+          "buttonStyle": "text",
+          "radius": 1,
+          "pageBackgroundMode": "text",
+          "textAlign": "text",
+          "pageBackgroundColor": "text",
+          "pageBackgroundColor2": "text",
+          "pageColor": "text",
+          "boxBackgroundColor": "text",
+          "borderColor": "text"
+        },
+        "settings": {
+          "sensitiveContent": "text",
+          "analytics": {
+            "googleAnalyticsId": "text",
+            "facebookPixelId": "text",
+            "twitterPixelId": "text",
+            "tikTokPixelId": "text",
+            "utmSource": "text",
+            "utmMedium": "text"
+          },
+          "mailingList": {
+            "enabled": true,
+            "provider": "text"
+          }
+        },
+        "editorUrl": "text"
+      }
+    }
+  ],
+  "linkInBioAddLink": [
+    {
+      "status": "SUCCESS",
+      "link": {
+        "id": 1292105,
+        "type": "link",
+        "title": "Shop my store",
+        "url": "https://example.com/shop",
+        "enabled": true,
+        "position": 1,
+        "startDate": "2026-01-01T00:00:00Z",
+        "endDate": "2026-01-01T00:00:00Z",
+        "animation": "pulse",
+        "protection": {
+          "type": "code",
+          "value": "text",
+          "explanation": "text"
+        },
+        "imageUrl": "text"
+      },
+      "linkInBio": {
+        "domain": "example.com",
+        "url": "https://example.com",
+        "delivery": "domain",
+        "plan": {
+          "sku": "text",
+          "name": "text",
+          "free": true,
+          "price": 1,
+          "interval": "text"
+        },
+        "status": "ACTIVE",
+        "isTrial": true,
+        "expireDate": "text",
+        "features": {
+          "maxLinks": 1,
+          "scheduling": true,
+          "animation": true,
+          "passcodeProtection": true,
+          "analyticsIds": true,
+          "utmParameters": true,
+          "mailingList": true
+        },
+        "linkCount": 1,
+        "profile": {
+          "title": "text",
+          "bio": "text",
+          "avatarUrl": "text"
+        },
+        "links": [
+          {
+            "id": 1292105,
+            "type": "link",
+            "title": "Shop my store",
+            "url": "https://example.com/shop",
+            "enabled": true,
+            "position": 1,
+            "startDate": "2026-01-01T00:00:00Z",
+            "endDate": "2026-01-01T00:00:00Z",
+            "animation": "pulse",
+            "protection": {
+              "type": "code",
+              "value": "text",
+              "explanation": "text"
+            },
+            "imageUrl": "text"
+          }
+        ],
+        "socials": {
+          "location": "top",
+          "email": "text",
+          "instagram": "text",
+          "facebook": "text",
+          "tiktok": "text",
+          "youtube": "text",
+          "twitter": "text",
+          "linkedin": "text"
+        },
+        "appearance": {
+          "preset": "text",
+          "fontFamily": "text",
+          "buttonStyle": "text",
+          "radius": 1,
+          "pageBackgroundMode": "text",
+          "textAlign": "text",
+          "pageBackgroundColor": "text",
+          "pageBackgroundColor2": "text",
+          "pageColor": "text",
+          "boxBackgroundColor": "text",
+          "borderColor": "text"
+        },
+        "settings": {
+          "sensitiveContent": "text",
+          "analytics": {
+            "googleAnalyticsId": "text",
+            "facebookPixelId": "text",
+            "twitterPixelId": "text",
+            "tikTokPixelId": "text",
+            "utmSource": "text",
+            "utmMedium": "text"
+          },
+          "mailingList": {
+            "enabled": true,
+            "provider": "text"
+          }
+        },
+        "editorUrl": "text"
+      }
+    }
+  ],
+  "linkInBioEditLink": [
+    {
+      "status": "SUCCESS",
+      "link": {
+        "id": 1292105,
+        "type": "link",
+        "title": "Shop my store",
+        "url": "https://example.com/shop",
+        "enabled": true,
+        "position": 1,
+        "startDate": "2026-01-01T00:00:00Z",
+        "endDate": "2026-01-01T00:00:00Z",
+        "animation": "pulse",
+        "protection": {
+          "type": "code",
+          "value": "text",
+          "explanation": "text"
+        },
+        "imageUrl": "text"
+      },
+      "linkInBio": {
+        "domain": "example.com",
+        "url": "https://example.com",
+        "delivery": "domain",
+        "plan": {
+          "sku": "text",
+          "name": "text",
+          "free": true,
+          "price": 1,
+          "interval": "text"
+        },
+        "status": "ACTIVE",
+        "isTrial": true,
+        "expireDate": "text",
+        "features": {
+          "maxLinks": 1,
+          "scheduling": true,
+          "animation": true,
+          "passcodeProtection": true,
+          "analyticsIds": true,
+          "utmParameters": true,
+          "mailingList": true
+        },
+        "linkCount": 1,
+        "profile": {
+          "title": "text",
+          "bio": "text",
+          "avatarUrl": "text"
+        },
+        "links": [
+          {
+            "id": 1292105,
+            "type": "link",
+            "title": "Shop my store",
+            "url": "https://example.com/shop",
+            "enabled": true,
+            "position": 1,
+            "startDate": "2026-01-01T00:00:00Z",
+            "endDate": "2026-01-01T00:00:00Z",
+            "animation": "pulse",
+            "protection": {
+              "type": "code",
+              "value": "text",
+              "explanation": "text"
+            },
+            "imageUrl": "text"
+          }
+        ],
+        "socials": {
+          "location": "top",
+          "email": "text",
+          "instagram": "text",
+          "facebook": "text",
+          "tiktok": "text",
+          "youtube": "text",
+          "twitter": "text",
+          "linkedin": "text"
+        },
+        "appearance": {
+          "preset": "text",
+          "fontFamily": "text",
+          "buttonStyle": "text",
+          "radius": 1,
+          "pageBackgroundMode": "text",
+          "textAlign": "text",
+          "pageBackgroundColor": "text",
+          "pageBackgroundColor2": "text",
+          "pageColor": "text",
+          "boxBackgroundColor": "text",
+          "borderColor": "text"
+        },
+        "settings": {
+          "sensitiveContent": "text",
+          "analytics": {
+            "googleAnalyticsId": "text",
+            "facebookPixelId": "text",
+            "twitterPixelId": "text",
+            "tikTokPixelId": "text",
+            "utmSource": "text",
+            "utmMedium": "text"
+          },
+          "mailingList": {
+            "enabled": true,
+            "provider": "text"
+          }
+        },
+        "editorUrl": "text"
+      }
+    }
+  ],
+  "linkInBioDeleteLink": [
+    {
+      "status": "SUCCESS",
+      "linkInBio": {
+        "domain": "example.com",
+        "url": "https://example.com",
+        "delivery": "domain",
+        "plan": {
+          "sku": "text",
+          "name": "text",
+          "free": true,
+          "price": 1,
+          "interval": "text"
+        },
+        "status": "ACTIVE",
+        "isTrial": true,
+        "expireDate": "text",
+        "features": {
+          "maxLinks": 1,
+          "scheduling": true,
+          "animation": true,
+          "passcodeProtection": true,
+          "analyticsIds": true,
+          "utmParameters": true,
+          "mailingList": true
+        },
+        "linkCount": 1,
+        "profile": {
+          "title": "text",
+          "bio": "text",
+          "avatarUrl": "text"
+        },
+        "links": [
+          {
+            "id": 1292105,
+            "type": "link",
+            "title": "Shop my store",
+            "url": "https://example.com/shop",
+            "enabled": true,
+            "position": 1,
+            "startDate": "2026-01-01T00:00:00Z",
+            "endDate": "2026-01-01T00:00:00Z",
+            "animation": "pulse",
+            "protection": {
+              "type": "code",
+              "value": "text",
+              "explanation": "text"
+            },
+            "imageUrl": "text"
+          }
+        ],
+        "socials": {
+          "location": "top",
+          "email": "text",
+          "instagram": "text",
+          "facebook": "text",
+          "tiktok": "text",
+          "youtube": "text",
+          "twitter": "text",
+          "linkedin": "text"
+        },
+        "appearance": {
+          "preset": "text",
+          "fontFamily": "text",
+          "buttonStyle": "text",
+          "radius": 1,
+          "pageBackgroundMode": "text",
+          "textAlign": "text",
+          "pageBackgroundColor": "text",
+          "pageBackgroundColor2": "text",
+          "pageColor": "text",
+          "boxBackgroundColor": "text",
+          "borderColor": "text"
+        },
+        "settings": {
+          "sensitiveContent": "text",
+          "analytics": {
+            "googleAnalyticsId": "text",
+            "facebookPixelId": "text",
+            "twitterPixelId": "text",
+            "tikTokPixelId": "text",
+            "utmSource": "text",
+            "utmMedium": "text"
+          },
+          "mailingList": {
+            "enabled": true,
+            "provider": "text"
+          }
+        },
+        "editorUrl": "text"
+      }
+    }
+  ],
+  "linkInBioReorderLinks": [
+    {
+      "status": "SUCCESS",
+      "linkInBio": {
+        "domain": "example.com",
+        "url": "https://example.com",
+        "delivery": "domain",
+        "plan": {
+          "sku": "text",
+          "name": "text",
+          "free": true,
+          "price": 1,
+          "interval": "text"
+        },
+        "status": "ACTIVE",
+        "isTrial": true,
+        "expireDate": "text",
+        "features": {
+          "maxLinks": 1,
+          "scheduling": true,
+          "animation": true,
+          "passcodeProtection": true,
+          "analyticsIds": true,
+          "utmParameters": true,
+          "mailingList": true
+        },
+        "linkCount": 1,
+        "profile": {
+          "title": "text",
+          "bio": "text",
+          "avatarUrl": "text"
+        },
+        "links": [
+          {
+            "id": 1292105,
+            "type": "link",
+            "title": "Shop my store",
+            "url": "https://example.com/shop",
+            "enabled": true,
+            "position": 1,
+            "startDate": "2026-01-01T00:00:00Z",
+            "endDate": "2026-01-01T00:00:00Z",
+            "animation": "pulse",
+            "protection": {
+              "type": "code",
+              "value": "text",
+              "explanation": "text"
+            },
+            "imageUrl": "text"
+          }
+        ],
+        "socials": {
+          "location": "top",
+          "email": "text",
+          "instagram": "text",
+          "facebook": "text",
+          "tiktok": "text",
+          "youtube": "text",
+          "twitter": "text",
+          "linkedin": "text"
+        },
+        "appearance": {
+          "preset": "text",
+          "fontFamily": "text",
+          "buttonStyle": "text",
+          "radius": 1,
+          "pageBackgroundMode": "text",
+          "textAlign": "text",
+          "pageBackgroundColor": "text",
+          "pageBackgroundColor2": "text",
+          "pageColor": "text",
+          "boxBackgroundColor": "text",
+          "borderColor": "text"
+        },
+        "settings": {
+          "sensitiveContent": "text",
+          "analytics": {
+            "googleAnalyticsId": "text",
+            "facebookPixelId": "text",
+            "twitterPixelId": "text",
+            "tikTokPixelId": "text",
+            "utmSource": "text",
+            "utmMedium": "text"
+          },
+          "mailingList": {
+            "enabled": true,
+            "provider": "text"
+          }
+        },
+        "editorUrl": "text"
+      }
+    }
+  ],
+  "linkInBioUpdateSocials": [
+    {
+      "status": "SUCCESS",
+      "linkInBio": {
+        "domain": "example.com",
+        "url": "https://example.com",
+        "delivery": "domain",
+        "plan": {
+          "sku": "text",
+          "name": "text",
+          "free": true,
+          "price": 1,
+          "interval": "text"
+        },
+        "status": "ACTIVE",
+        "isTrial": true,
+        "expireDate": "text",
+        "features": {
+          "maxLinks": 1,
+          "scheduling": true,
+          "animation": true,
+          "passcodeProtection": true,
+          "analyticsIds": true,
+          "utmParameters": true,
+          "mailingList": true
+        },
+        "linkCount": 1,
+        "profile": {
+          "title": "text",
+          "bio": "text",
+          "avatarUrl": "text"
+        },
+        "links": [
+          {
+            "id": 1292105,
+            "type": "link",
+            "title": "Shop my store",
+            "url": "https://example.com/shop",
+            "enabled": true,
+            "position": 1,
+            "startDate": "2026-01-01T00:00:00Z",
+            "endDate": "2026-01-01T00:00:00Z",
+            "animation": "pulse",
+            "protection": {
+              "type": "code",
+              "value": "text",
+              "explanation": "text"
+            },
+            "imageUrl": "text"
+          }
+        ],
+        "socials": {
+          "location": "top",
+          "email": "text",
+          "instagram": "text",
+          "facebook": "text",
+          "tiktok": "text",
+          "youtube": "text",
+          "twitter": "text",
+          "linkedin": "text"
+        },
+        "appearance": {
+          "preset": "text",
+          "fontFamily": "text",
+          "buttonStyle": "text",
+          "radius": 1,
+          "pageBackgroundMode": "text",
+          "textAlign": "text",
+          "pageBackgroundColor": "text",
+          "pageBackgroundColor2": "text",
+          "pageColor": "text",
+          "boxBackgroundColor": "text",
+          "borderColor": "text"
+        },
+        "settings": {
+          "sensitiveContent": "text",
+          "analytics": {
+            "googleAnalyticsId": "text",
+            "facebookPixelId": "text",
+            "twitterPixelId": "text",
+            "tikTokPixelId": "text",
+            "utmSource": "text",
+            "utmMedium": "text"
+          },
+          "mailingList": {
+            "enabled": true,
+            "provider": "text"
+          }
+        },
+        "editorUrl": "text"
+      }
+    }
+  ],
+  "linkInBioUpdateAppearance": [
+    {
+      "status": "SUCCESS",
+      "linkInBio": {
+        "domain": "example.com",
+        "url": "https://example.com",
+        "delivery": "domain",
+        "plan": {
+          "sku": "text",
+          "name": "text",
+          "free": true,
+          "price": 1,
+          "interval": "text"
+        },
+        "status": "ACTIVE",
+        "isTrial": true,
+        "expireDate": "text",
+        "features": {
+          "maxLinks": 1,
+          "scheduling": true,
+          "animation": true,
+          "passcodeProtection": true,
+          "analyticsIds": true,
+          "utmParameters": true,
+          "mailingList": true
+        },
+        "linkCount": 1,
+        "profile": {
+          "title": "text",
+          "bio": "text",
+          "avatarUrl": "text"
+        },
+        "links": [
+          {
+            "id": 1292105,
+            "type": "link",
+            "title": "Shop my store",
+            "url": "https://example.com/shop",
+            "enabled": true,
+            "position": 1,
+            "startDate": "2026-01-01T00:00:00Z",
+            "endDate": "2026-01-01T00:00:00Z",
+            "animation": "pulse",
+            "protection": {
+              "type": "code",
+              "value": "text",
+              "explanation": "text"
+            },
+            "imageUrl": "text"
+          }
+        ],
+        "socials": {
+          "location": "top",
+          "email": "text",
+          "instagram": "text",
+          "facebook": "text",
+          "tiktok": "text",
+          "youtube": "text",
+          "twitter": "text",
+          "linkedin": "text"
+        },
+        "appearance": {
+          "preset": "text",
+          "fontFamily": "text",
+          "buttonStyle": "text",
+          "radius": 1,
+          "pageBackgroundMode": "text",
+          "textAlign": "text",
+          "pageBackgroundColor": "text",
+          "pageBackgroundColor2": "text",
+          "pageColor": "text",
+          "boxBackgroundColor": "text",
+          "borderColor": "text"
+        },
+        "settings": {
+          "sensitiveContent": "text",
+          "analytics": {
+            "googleAnalyticsId": "text",
+            "facebookPixelId": "text",
+            "twitterPixelId": "text",
+            "tikTokPixelId": "text",
+            "utmSource": "text",
+            "utmMedium": "text"
+          },
+          "mailingList": {
+            "enabled": true,
+            "provider": "text"
+          }
+        },
+        "editorUrl": "text"
+      }
+    }
+  ],
+  "linkInBioUpdateSettings": [
+    {
+      "status": "SUCCESS",
+      "linkInBio": {
+        "domain": "example.com",
+        "url": "https://example.com",
+        "delivery": "domain",
+        "plan": {
+          "sku": "text",
+          "name": "text",
+          "free": true,
+          "price": 1,
+          "interval": "text"
+        },
+        "status": "ACTIVE",
+        "isTrial": true,
+        "expireDate": "text",
+        "features": {
+          "maxLinks": 1,
+          "scheduling": true,
+          "animation": true,
+          "passcodeProtection": true,
+          "analyticsIds": true,
+          "utmParameters": true,
+          "mailingList": true
+        },
+        "linkCount": 1,
+        "profile": {
+          "title": "text",
+          "bio": "text",
+          "avatarUrl": "text"
+        },
+        "links": [
+          {
+            "id": 1292105,
+            "type": "link",
+            "title": "Shop my store",
+            "url": "https://example.com/shop",
+            "enabled": true,
+            "position": 1,
+            "startDate": "2026-01-01T00:00:00Z",
+            "endDate": "2026-01-01T00:00:00Z",
+            "animation": "pulse",
+            "protection": {
+              "type": "code",
+              "value": "text",
+              "explanation": "text"
+            },
+            "imageUrl": "text"
+          }
+        ],
+        "socials": {
+          "location": "top",
+          "email": "text",
+          "instagram": "text",
+          "facebook": "text",
+          "tiktok": "text",
+          "youtube": "text",
+          "twitter": "text",
+          "linkedin": "text"
+        },
+        "appearance": {
+          "preset": "text",
+          "fontFamily": "text",
+          "buttonStyle": "text",
+          "radius": 1,
+          "pageBackgroundMode": "text",
+          "textAlign": "text",
+          "pageBackgroundColor": "text",
+          "pageBackgroundColor2": "text",
+          "pageColor": "text",
+          "boxBackgroundColor": "text",
+          "borderColor": "text"
+        },
+        "settings": {
+          "sensitiveContent": "text",
+          "analytics": {
+            "googleAnalyticsId": "text",
+            "facebookPixelId": "text",
+            "twitterPixelId": "text",
+            "tikTokPixelId": "text",
+            "utmSource": "text",
+            "utmMedium": "text"
+          },
+          "mailingList": {
+            "enabled": true,
+            "provider": "text"
+          }
+        },
+        "editorUrl": "text"
+      }
+    }
+  ],
+  "hostingUpdateAutoRenew": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "product": "managedLinks",
+      "autoRenew": true,
+      "isTrial": true,
+      "expireDate": "text",
+      "cost": {
+        "amount": 1,
+        "formatted": "text",
+        "interval": "text"
+      },
+      "message": "text"
+    }
+  ],
+  "hostingSetPhpVersion": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "message": "text"
+    }
+  ],
+  "hostingSetWordPressVersion": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "message": "text"
+    }
+  ],
+  "hostingReissueSsl": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "message": "text"
+    }
+  ],
+  "hostingSetSearchVisibility": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "message": "text"
+    }
+  ],
+  "hostingBackupsGet": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "target": "live",
+      "backups": [
+        {
+          "id": "text",
+          "type": "files",
+          "onDemand": true,
+          "createdAt": "text",
+          "bytes": 1
+        }
+      ],
+      "count": 1,
+      "total": 1,
+      "retention": "text",
+      "message": "text"
+    }
+  ],
+  "hostingBackups": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "target": "live",
+      "backups": [
+        {
+          "id": "text",
+          "type": "files",
+          "onDemand": true,
+          "createdAt": "text",
+          "bytes": 1
+        }
+      ],
+      "count": 1,
+      "total": 1,
+      "retention": "text",
+      "message": "text"
+    }
+  ],
+  "hostingCreateBackup": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "message": "text"
+    }
+  ],
+  "hostingDeleteBackup": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "message": "text"
+    }
+  ],
+  "hostingRestoreBackup": [
+    {
+      "status": "text",
+      "domain": "text",
+      "target": "text",
+      "operation": {
+        "id": 1,
+        "type": "text",
+        "state": "text"
+      },
+      "message": "text"
+    }
+  ],
+  "hostingGetStagingGet": [
+    {
+      "status": "text",
+      "domain": "text",
+      "staging": {
+        "url": "https://example-ab12cd34.stagebun.com",
+        "status": "text",
+        "operation": "text",
+        "operationState": "text",
+        "builtFromBackup": {
+          "files": "text",
+          "database": "text"
+        },
+        "passwordProtection": {
+          "enabled": true,
+          "password": "text"
+        },
+        "outbound": {
+          "guardInstalled": true,
+          "blockEmail": true,
+          "blockApiRequests": true
+        },
+        "environment": "text",
+        "ssl": {
+          "issued": true
+        },
+        "createdAt": "text"
+      }
+    }
+  ],
+  "hostingGetStaging": [
+    {
+      "status": "text",
+      "domain": "text",
+      "staging": {
+        "url": "https://example-ab12cd34.stagebun.com",
+        "status": "text",
+        "operation": "text",
+        "operationState": "text",
+        "builtFromBackup": {
+          "files": "text",
+          "database": "text"
+        },
+        "passwordProtection": {
+          "enabled": true,
+          "password": "text"
+        },
+        "outbound": {
+          "guardInstalled": true,
+          "blockEmail": true,
+          "blockApiRequests": true
+        },
+        "environment": "text",
+        "ssl": {
+          "issued": true
+        },
+        "createdAt": "text"
+      }
+    }
+  ],
+  "hostingCreateStaging": [
+    {
+      "status": "text",
+      "domain": "text",
+      "staging": {
+        "url": "https://example-ab12cd34.stagebun.com",
+        "status": "text",
+        "operation": "text",
+        "operationState": "text",
+        "builtFromBackup": {
+          "files": "text",
+          "database": "text"
+        },
+        "passwordProtection": {
+          "enabled": true,
+          "password": "text"
+        },
+        "outbound": {
+          "guardInstalled": true,
+          "blockEmail": true,
+          "blockApiRequests": true
+        },
+        "environment": "text",
+        "ssl": {
+          "issued": true
+        },
+        "createdAt": "text"
+      },
+      "message": "text"
+    }
+  ],
+  "hostingResetStaging": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "operation": {
+        "type": "text",
+        "state": "text"
+      },
+      "message": "text"
+    }
+  ],
+  "hostingPublishStaging": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "operation": {
+        "type": "text",
+        "state": "text"
+      },
+      "message": "text"
+    }
+  ],
+  "hostingDeleteStaging": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "operation": {
+        "type": "text",
+        "state": "text"
+      },
+      "message": "text"
+    }
+  ],
+  "hostingSetStagingGate": [
+    {
+      "status": "text",
+      "domain": "text",
+      "passwordProtection": {
+        "enabled": true,
+        "password": "text"
+      },
+      "message": "text"
+    }
+  ],
+  "hostingSetStagingGuard": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "operation": {
+        "type": "text",
+        "state": "text"
+      },
+      "message": "text"
+    }
+  ],
+  "hostingSetStagingEnvironment": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "operation": {
+        "type": "text",
+        "state": "text"
+      },
+      "message": "text"
+    }
+  ],
+  "apikeyRevoke": [
+    {
+      "status": "SUCCESS",
+      "revoked": {
+        "title": "text",
+        "apikey": "text",
+        "connectedApp": true
+      },
+      "message": "text"
+    }
+  ],
+  "apikeyShare": [
+    {
+      "status": "SUCCESS",
+      "shareId": 1,
+      "domain": "text",
+      "sharedWith": "text",
+      "approveUrl": "text",
+      "expires": "text",
+      "message": "text",
+      "accessHours": 1
+    }
+  ],
+  "apikeySharesGet": [
+    {
+      "status": "SUCCESS",
+      "shares": [
+        {
+          "id": 1,
+          "domain": "text",
+          "sharedWith": "text",
+          "permissions": "site",
+          "status": "PENDING",
+          "created": "text",
+          "expires": "text",
+          "approved": "text",
+          "claimed": "text",
+          "claimedVia": "text",
+          "shareUrl": "text",
+          "shareUrlNote": "text",
+          "qrCodeUrl": "text",
+          "shareCode": "text",
+          "handoffPrompt": "text",
+          "accessHours": 1,
+          "accessUntil": "text"
+        }
+      ]
+    }
+  ],
+  "apikeyShares": [
+    {
+      "status": "SUCCESS",
+      "shares": [
+        {
+          "id": 1,
+          "domain": "text",
+          "sharedWith": "text",
+          "permissions": "site",
+          "status": "PENDING",
+          "created": "text",
+          "expires": "text",
+          "approved": "text",
+          "claimed": "text",
+          "claimedVia": "text",
+          "shareUrl": "text",
+          "shareUrlNote": "text",
+          "qrCodeUrl": "text",
+          "shareCode": "text",
+          "handoffPrompt": "text",
+          "accessHours": 1,
+          "accessUntil": "text"
+        }
+      ]
+    }
+  ],
+  "apikeyRevokeShare": [
+    {
+      "status": "SUCCESS",
+      "id": 1,
+      "message": "text"
+    }
+  ],
+  "apikeyClaim": [
+    {
+      "status": "SUCCESS",
+      "apikey": "text",
+      "secretapikey": "text",
+      "domain": "text",
+      "permissions": "site",
+      "product": "text",
+      "message": "text",
+      "accessUntil": "text"
+    }
+  ],
+  "ansRegister": [
+    {
+      "status": "SUCCESS",
+      "agentStatus": "PENDING_VALIDATION",
+      "agentId": "text",
+      "ansName": "text",
+      "dnsResults": [
+        {
+          "name": "text",
+          "type": "text",
+          "value": "text",
+          "published": true,
+          "message": "text"
+        }
+      ]
+    }
+  ],
+  "ansAdvance": [
+    {
+      "status": "SUCCESS",
+      "agentStatus": "ACTIVE",
+      "dnsResults": [
+        {
+          "name": "text",
+          "type": "text",
+          "value": "text",
+          "published": true,
+          "message": "text"
+        }
+      ]
+    }
+  ],
+  "ansListAllGet": [
+    {
+      "status": "SUCCESS",
+      "agents": [
+        {
+          "agentId": "text",
+          "ansName": "ans://v1.0.0.myagent.example.com",
+          "host": "text",
+          "version": "text",
+          "status": "PENDING_VALIDATION",
+          "certExpires": "2026-01-01T00:00:00Z",
+          "createdAt": "2026-01-01T00:00:00Z"
+        }
+      ]
+    }
+  ],
+  "ansListAll": [
+    {
+      "status": "SUCCESS",
+      "agents": [
+        {
+          "agentId": "text",
+          "ansName": "ans://v1.0.0.myagent.example.com",
+          "host": "text",
+          "version": "text",
+          "status": "PENDING_VALIDATION",
+          "certExpires": "2026-01-01T00:00:00Z",
+          "createdAt": "2026-01-01T00:00:00Z"
+        }
+      ]
+    }
+  ],
+  "ansGetGet": [
+    {
+      "status": "SUCCESS",
+      "agent": {
+        "agentId": "text",
+        "ansName": "ans://v1.0.0.myagent.example.com",
+        "host": "text",
+        "version": "text",
+        "status": "PENDING_VALIDATION",
+        "certExpires": "2026-01-01T00:00:00Z",
+        "createdAt": "2026-01-01T00:00:00Z"
+      }
+    }
+  ],
+  "ansGet": [
+    {
+      "status": "SUCCESS",
+      "agent": {
+        "agentId": "text",
+        "ansName": "ans://v1.0.0.myagent.example.com",
+        "host": "text",
+        "version": "text",
+        "status": "PENDING_VALIDATION",
+        "certExpires": "2026-01-01T00:00:00Z",
+        "createdAt": "2026-01-01T00:00:00Z"
+      }
+    }
+  ],
+  "ansCheckGet": [
+    {
+      "status": "SUCCESS",
+      "verdict": "PASS",
+      "proofs": {
+        "identity": "pass",
+        "liveness": "pass",
+        "possession": "pass"
+      },
+      "log": {
+        "host": "tl.ans.porkbun.com",
+        "registry": "Porkbun"
+      },
+      "checks": [
+        {
+          "id": "server_cert",
+          "label": "text",
+          "result": "pass",
+          "severity": "verdict",
+          "detail": "text"
+        }
+      ],
+      "warnings": [
+        "text"
+      ],
+      "dnssecOffer": "text"
+    }
+  ],
+  "ansCheck": [
+    {
+      "status": "SUCCESS",
+      "verdict": "PASS",
+      "proofs": {
+        "identity": "pass",
+        "liveness": "pass",
+        "possession": "pass"
+      },
+      "log": {
+        "host": "tl.ans.porkbun.com",
+        "registry": "Porkbun"
+      },
+      "checks": [
+        {
+          "id": "server_cert",
+          "label": "text",
+          "result": "pass",
+          "severity": "verdict",
+          "detail": "text"
+        }
+      ],
+      "warnings": [
+        "text"
+      ],
+      "dnssecOffer": "text"
+    }
+  ],
+  "ansRevoke": [
+    {
+      "status": "SUCCESS",
+      "agentStatus": "REVOKED",
+      "manualDnsCleanup": [
+        "text"
+      ],
+      "alreadyRevoked": true
+    }
+  ],
+  "ansEnableDnssec": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "message": "text"
+    }
+  ],
+  "ansSearch": [
+    {
+      "status": "SUCCESS",
+      "results": [
+        {
+          "ansName": "text",
+          "displayName": "text",
+          "description": "text",
+          "version": "text",
+          "type": "text",
+          "agentUrl": "text",
+          "capabilities": [],
+          "tags": [
+            "text"
+          ],
+          "updatedAt": "text",
+          "score": 1
+        }
+      ],
+      "pageToken": "text"
+    }
+  ],
+  "ansVerifyHost": [
+    {
+      "status": "SUCCESS",
+      "host": "myagent.example.com",
+      "verdict": "PASS",
+      "proofs": {
+        "identity": "pass",
+        "liveness": "pass",
+        "possession": "pass"
+      },
+      "log": {
+        "host": "tl.ans.porkbun.com",
+        "registry": "Porkbun"
+      },
+      "ansName": "ans://v1.0.0.myagent.example.com",
+      "agentId": "dd31b44e-2546-4a7c-af0d-313a8c8e8bb1",
+      "agentStatus": "ACTIVE",
+      "agentUrl": "text",
+      "endpoints": [
+        {
+          "profile": "ANS_TXT",
+          "protocol": "text",
+          "url": "text",
+          "port": 1,
+          "metadataUrl": "text"
+        }
+      ],
+      "expiresAt": "text",
+      "identityCerts": [
+        {
+          "fingerprint": "text",
+          "notAfter": "text",
+          "type": "X509-OV-CLIENT"
+        }
+      ],
+      "checks": [
+        {
+          "id": "server_cert",
+          "label": "text",
+          "result": "pass",
+          "severity": "verdict",
+          "detail": "text"
+        }
+      ],
+      "warnings": [
+        "text"
+      ],
+      "checkedAt": "2026-11-16 19:30:00 UTC",
+      "publicData": true,
+      "cached": true
+    }
+  ],
+  "ansRotateIdentity": [
+    {
+      "status": "SUCCESS",
+      "agentId": "text",
+      "ansName": "text",
+      "csrStatus": "SIGNED",
+      "identityCertificates": [
+        {
+          "fingerprint": "text",
+          "validTo": "text",
+          "keyType": "EC prime256v1"
+        }
+      ],
+      "note": "text"
+    }
+  ],
+  "ansCertificates": [
+    {
+      "status": "SUCCESS",
+      "agentId": "text",
+      "ansName": "text",
+      "identityRootUrl": "https://tl.ans.porkbun.com/ca/identity-root.pem",
+      "identityCertificates": [
+        {
+          "fingerprint": "text",
+          "certificatePEM": "text",
+          "chainPEM": "text",
+          "x5c": "text",
+          "keyType": "EC prime256v1",
+          "signsWith": "ES256",
+          "validFrom": "text",
+          "validTo": "text",
+          "serialNumber": "text",
+          "issuer": "text",
+          "newest": true
+        }
+      ],
+      "note": "text"
+    }
+  ],
+  "ansVerifyManifest": [
+    {
+      "status": "SUCCESS",
+      "authentic": true,
+      "inconclusive": true,
+      "manifestSha256": "text",
+      "manifestBytes": 1,
+      "artifactsOk": true,
+      "pendingPublish": true,
+      "superseded": true,
+      "signedBy": {
+        "ansName": "text",
+        "fingerprint": "text"
+      },
+      "agent": {
+        "host": "text",
+        "ansName": "text",
+        "agentId": "text"
+      },
+      "agentLive": true,
+      "agentStatus": "text",
+      "agentVerdict": "PASS",
+      "checks": [
+        {
+          "id": "text",
+          "label": "text",
+          "result": "pass",
+          "detail": "text"
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "text",
+          "href": "text",
+          "expected": "text",
+          "actual": "text",
+          "result": "pass",
+          "detail": "text"
+        }
+      ],
+      "warnings": [
+        "text"
+      ],
+      "checkedAt": "text",
+      "publicData": true,
+      "cached": true
+    }
+  ],
+  "hostingManifest": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "ansName": "text",
+      "manifestId": "text",
+      "manifest": {},
+      "manifestPath": ".well-known/apm.json",
+      "signingInput": "text",
+      "signWith": {
+        "alg": "text",
+        "keyType": "text",
+        "fingerprint": "text",
+        "validTo": "text"
+      },
+      "howToSign": "text",
+      "note": "text",
+      "markedArtifacts": [
+        "text"
+      ],
+      "unmarkedArtifacts": [
+        {
+          "path": "text",
+          "reason": "text"
+        }
+      ]
+    }
+  ],
+  "hostingPublishManifest": [
+    {
+      "status": "SUCCESS",
+      "domain": "text",
+      "ansName": "text",
+      "manifestUrl": "text",
+      "verifyUrl": "text",
+      "collections": [
+        {}
+      ],
+      "note": "text",
+      "manifestSha256": "text"
+    }
+  ],
+  "ansVerifyArtifact": [
+    {
+      "status": "SUCCESS",
+      "url": "text",
+      "provenance": "verified",
+      "discoveredVia": "marker",
+      "manifestUrl": "text",
+      "sha256": "text",
+      "expectedSha256": "text",
+      "signedBy": {},
+      "manifestSignedBy": {},
+      "identicalTo": "text",
+      "superseded": true,
+      "pendingPublish": true,
+      "agent": {},
+      "manifest": {},
+      "warnings": [
+        "text"
+      ],
+      "checkedAt": "text",
+      "publicData": true,
+      "cached": true
+    }
+  ]
+}

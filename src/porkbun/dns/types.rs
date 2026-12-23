@@ -1,18 +1,24 @@
 //! Contains all serde structs for the Porkbun DNS and DNSSEC API endpoints.
 
+use crate::porkbun::lenient;
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 
 // --- DNS Record Types ---
 
 /// Represents a single DNS record returned by the API.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct DnsRecord {
+  #[serde(deserialize_with = "lenient::text")]
   pub id: String,
   pub name: String,
   #[serde(rename = "type")]
   pub r#type: String,
   pub content: String,
+  #[serde(default, deserialize_with = "lenient::text")]
   pub ttl: String,
+  /// Empty when the record has no priority.
+  #[serde(default, deserialize_with = "lenient::text")]
   pub prio: String,
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub notes: Option<String>,
@@ -22,18 +28,21 @@ pub struct DnsRecord {
 #[derive(Deserialize, Debug, Clone)]
 pub struct DnsRecordListResponse {
   pub status: String,
+  /// "enabled" or "disabled".
+  pub cloudflare: Option<String>,
   pub records: Vec<DnsRecord>,
 }
 
 /// The public-facing options for creating a new DNS record.
 /// This struct is provided by the user to the `create_record` method.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct DnsRecordCreateOptions<'a> {
   pub name: Option<&'a str>, // The subdomain
   pub r#type: &'a str,
   pub content: &'a str,
   pub ttl: Option<&'a str>,
   pub prio: Option<&'a str>,
+  pub notes: Option<&'a str>,
 }
 
 /// Options for creating a new DNS record.
@@ -51,6 +60,8 @@ pub(crate) struct DnsRecordCreateRequest<'a> {
   pub ttl: Option<&'a str>,
   #[serde(skip_serializing_if = "Option::is_none")]
   pub prio: Option<&'a str>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub notes: Option<&'a str>,
 }
 
 /// The response after successfully creating a DNS record.
@@ -58,6 +69,8 @@ pub(crate) struct DnsRecordCreateRequest<'a> {
 pub struct DnsRecordCreateResponse {
   pub status: String,
   pub id: u64,
+  #[serde(default)]
+  pub warnings: Vec<String>,
 }
 
 /// Options for editing a DNS record.
@@ -71,6 +84,7 @@ pub struct DnsRecordEditOptions<'a> {
   pub content: Option<&'a str>,
   pub ttl: Option<&'a str>,
   pub prio: Option<&'a str>,
+  pub notes: Option<&'a str>,
 }
 
 /// Options for editing a DNS record by its ID.
@@ -90,6 +104,20 @@ pub(crate) struct DnsRecordEditRequest<'a> {
   pub ttl: Option<&'a str>,
   #[serde(skip_serializing_if = "Option::is_none")]
   pub prio: Option<&'a str>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub notes: Option<&'a str>,
+}
+
+/// Options for editing every record of one type and subdomain.
+#[derive(Serialize, Debug, Clone, Default)]
+pub struct DnsRecordBulkEditOptions<'a> {
+  pub content: &'a str,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub ttl: Option<&'a str>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub prio: Option<&'a str>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub notes: Option<&'a str>,
 }
 
 // --- DNSSEC Record Types ---
@@ -110,7 +138,7 @@ pub struct DnssecRecord {
   pub key_data_protocol: Option<String>,
   #[serde(skip_serializing_if = "Option::is_none")]
   pub key_data_algo: Option<String>,
-  #[serde(skip_serializing_if = "Option::is_none")]
+  #[serde(alias = "pubKey", skip_serializing_if = "Option::is_none")]
   pub key_data_pub_key: Option<String>,
 }
 
@@ -129,5 +157,139 @@ pub(crate) struct DnssecCreateRequest<'a> {
 #[derive(Deserialize, Debug, Clone)]
 pub struct DnssecRecordListResponse {
   pub status: String,
+  #[serde(default, deserialize_with = "lenient::map")]
   pub records: std::collections::HashMap<String, DnssecRecord>,
+}
+
+// --- Zone History, Scan and Import Types ---
+
+/// A DNS record as history, scans and imports hold it.
+#[derive(Serialize, Deserialize, Debug, Clone, Default)]
+pub struct ZoneRecord {
+  /// The full name, such as "www.example.com".
+  pub name: String,
+  #[serde(rename = "type")]
+  pub r#type: String,
+  pub content: String,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub ttl: Option<i64>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub prio: Option<i64>,
+}
+
+/// One check of a preflight.
+#[derive(Deserialize, Debug, Clone)]
+pub struct PreflightCheck {
+  pub id: Option<String>,
+  /// "blocker", "warning" or "info".
+  pub severity: Option<String>,
+  pub ok: Option<bool>,
+  pub title: Option<String>,
+  pub detail: Option<String>,
+  pub next_action: Option<String>,
+}
+
+/// Whether a DNS change is safe to make.
+#[derive(Deserialize, Debug, Clone)]
+pub struct DnsPreflight {
+  pub intent: Option<String>,
+  pub safe: bool,
+  #[serde(default)]
+  pub blockers: Vec<String>,
+  #[serde(default)]
+  pub warnings: Vec<String>,
+  #[serde(default)]
+  pub checks: Vec<PreflightCheck>,
+}
+
+/// A saved state of the zone.
+#[derive(Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct RestorePoint {
+  pub id: i64,
+  pub taken_at: Option<String>,
+  pub reason: Option<String>,
+  pub source: Option<String>,
+  pub record_count: Option<u64>,
+  pub matches_live: Option<bool>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct DnsHistoryResponse {
+  #[serde(default)]
+  pub restore_points: Vec<RestorePoint>,
+}
+
+/// How the zone differs from a saved state.
+#[derive(Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct DnsDiff {
+  pub snapshot: Option<RestorePoint>,
+  /// Records the saved state has and the zone does not.
+  #[serde(default)]
+  pub missing: Vec<ZoneRecord>,
+  /// Records the zone has and the saved state does not.
+  #[serde(default)]
+  pub extra: Vec<ZoneRecord>,
+  pub in_sync: Option<bool>,
+}
+
+/// Options for restoring a saved state.
+#[derive(Serialize, Debug, Clone, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct DnsRestoreOptions {
+  pub snapshot_id: i64,
+  /// Deletes records the saved state does not have.
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub prune: Option<bool>,
+}
+
+/// A record that could not be restored.
+#[derive(Deserialize, Debug, Clone)]
+pub struct RestoreFailure {
+  pub name: Option<String>,
+  #[serde(rename = "type")]
+  pub r#type: Option<String>,
+  pub reason: Option<String>,
+}
+
+/// The response after restoring a saved state.
+#[derive(Deserialize, Debug, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct DnsRestoreResponse {
+  pub restored_from: Option<i64>,
+  /// The restore point holding the zone as it was before.
+  pub previous_state_saved_as: Option<i64>,
+  pub restored: Option<u64>,
+  pub removed: Option<u64>,
+  #[serde(default)]
+  pub failed: Vec<RestoreFailure>,
+  #[serde(default)]
+  pub warnings: Vec<String>,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct DnsScanResponse {
+  #[serde(default)]
+  pub records: Vec<ZoneRecord>,
+}
+
+#[derive(Serialize)]
+pub(crate) struct DnsImportBody<'a> {
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub records: Option<&'a [ZoneRecord]>,
+}
+
+/// The response after importing records.
+#[derive(Deserialize, Debug, Clone)]
+pub struct DnsImportResponse {
+  pub created: Option<u64>,
+  pub skipped: Option<u64>,
+  pub failed: Option<u64>,
+  /// Porkbun does not document the shape of an entry.
+  #[serde(default)]
+  pub failures: Vec<Value>,
+  #[serde(default)]
+  pub warnings: Vec<String>,
 }

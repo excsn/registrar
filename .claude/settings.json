@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./tests/config/local.yaml)",
+      "Edit(./tests/config/local.yaml)"
+    ]
+  }
+}

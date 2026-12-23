@@ -4,7 +4,11 @@ use self::types::{
   DnsRecord, DnsRecordCreateRequest, DnsRecordCreateResponse, DnsRecordEditRequest, DnsRecordListResponse,
   DnssecCreateRequest, DnssecRecord, DnssecRecordListResponse,
 };
-use super::{client::Porkbun, endpoints, types::StatusResponse};
+use super::{
+  client::Porkbun,
+  endpoints,
+  types::{Empty, StatusResponse},
+};
 use crate::{porkbun::dns::types::{DnsRecordCreateOptions, DnsRecordEditOptions}, Result};
 
 // Re-export the public types for this module to be used in `porkbun/mod.rs`
@@ -38,8 +42,9 @@ impl<'a> Dns<'a> {
       content: options.content,
       ttl: options.ttl,
       prio: options.prio,
+      notes: options.notes,
     };
-    self.client.post(&path, &body).await
+    self.client.send_write(&path, &body, true).await
   }
 
   /// Edits a specific DNS record by its ID.
@@ -57,8 +62,9 @@ impl<'a> Dns<'a> {
       content: options.content,
       ttl: options.ttl,
       prio: options.prio,
+      notes: options.notes,
     };
-    self.client.post(&path, &body).await
+    self.client.send_write(&path, &body, true).await
   }
 
   /// Deletes a specific DNS record by its ID.
@@ -67,7 +73,7 @@ impl<'a> Dns<'a> {
   /// * `record_id` - The numeric ID of the record to delete.
   pub async fn delete_record_by_id(&self, record_id: u64) -> Result<StatusResponse> {
     let path = format!("{}{}/{}", endpoints::DNS_DELETE_BY_ID, self.domain, record_id);
-    self.client.post(&path, &self.client.auth).await
+    self.client.write(&path, &Empty {}).await
   }
 
   /// Retrieves all DNS records for the domain.
@@ -121,7 +127,7 @@ impl<'a> Dns<'a> {
       auth: self.client.auth.clone(),
       record,
     };
-    self.client.post(&path, &body).await
+    self.client.send_write(&path, &body, false).await
   }
 
   /// Retrieves all DNSSEC records for the domain from the registry.
@@ -137,6 +143,87 @@ impl<'a> Dns<'a> {
   /// * `key_tag` - The key tag of the record to delete.
   pub async fn delete_dnssec_record(&self, key_tag: &str) -> Result<StatusResponse> {
     let path = format!("{}{}/{}", endpoints::DNSSEC_DELETE, self.domain, key_tag);
-    self.client.post(&path, &self.client.auth).await
+    self.client.write_only(&path, &Empty {}).await
+  }
+
+  /// Edits every record of one type and subdomain.
+  ///
+  /// # Arguments
+  /// * `subdomain` - The host part or `""` for the domain itself.
+  pub async fn edit_records_by_name_type(
+    &self,
+    record_type: &str,
+    subdomain: &str,
+    options: &types::DnsRecordBulkEditOptions<'_>,
+  ) -> Result<StatusResponse> {
+    let path = self.name_type_path(endpoints::DNS_EDIT_BY_NAME_TYPE, record_type, subdomain);
+    self.client.write(&path, options).await
+  }
+
+  /// Deletes every record of one type and subdomain.
+  ///
+  /// # Arguments
+  /// * `subdomain` - The host part or `""` for the domain itself.
+  pub async fn delete_records_by_name_type(&self, record_type: &str, subdomain: &str) -> Result<StatusResponse> {
+    let path = self.name_type_path(endpoints::DNS_DELETE_BY_NAME_TYPE, record_type, subdomain);
+    self.client.write(&path, &Empty {}).await
+  }
+
+  fn name_type_path(&self, prefix: &str, record_type: &str, subdomain: &str) -> String {
+    let path = format!("{prefix}{}/{record_type}", self.domain);
+    if subdomain.is_empty() {
+      path
+    } else {
+      format!("{path}/{subdomain}")
+    }
+  }
+
+  /// Checks whether a DNS change is safe to make.
+  ///
+  /// # Arguments
+  /// * `intent` - "general", "move-nameservers", "transfer-out" or "enable-dnssec".
+  pub async fn preflight(&self, intent: Option<&str>) -> Result<types::DnsPreflight> {
+    let query: Vec<_> = intent.iter().map(|intent| ("intent", intent.to_string())).collect();
+    self.client.get(&format!("/dns/preflight/{}", self.domain), &query).await
+  }
+
+  /// Retrieves the saved states of the zone.
+  pub async fn history(&self) -> Result<Vec<types::RestorePoint>> {
+    let response: types::DnsHistoryResponse = self
+      .client
+      .get(&format!("/dns/history/{}", self.domain), &[])
+      .await?;
+    Ok(response.restore_points)
+  }
+
+  /// Compares the zone with a saved state.
+  pub async fn diff(&self, snapshot_id: i64) -> Result<types::DnsDiff> {
+    self
+      .client
+      .get(&format!("/dns/diff/{}/{}", self.domain, snapshot_id), &[])
+      .await
+  }
+
+  /// Restores a saved state of the zone.
+  pub async fn restore(&self, options: &types::DnsRestoreOptions) -> Result<types::DnsRestoreResponse> {
+    self
+      .client
+      .write(&format!("/dns/restore/{}", self.domain), options)
+      .await
+  }
+
+  /// Looks up the records the domain publishes now. It cannot find every record.
+  pub async fn scan(&self) -> Result<Vec<types::ZoneRecord>> {
+    let response: types::DnsScanResponse = self.client.get(&format!("/dns/scan/{}", self.domain), &[]).await?;
+    Ok(response.records)
+  }
+
+  /// Adds at most 500 records to the zone or the ones `scan` finds when `records` is `None`.
+  /// Records the zone already has are skipped.
+  pub async fn import(&self, records: Option<&[types::ZoneRecord]>) -> Result<types::DnsImportResponse> {
+    self
+      .client
+      .write(&format!("/dns/import/{}", self.domain), &types::DnsImportBody { records })
+      .await
   }
 }

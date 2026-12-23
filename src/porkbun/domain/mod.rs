@@ -1,14 +1,14 @@
 //! The Domain sub-client and its methods.
 
-use self::types::{
-  DomainCheckResponse, DomainInfo, DomainListRequest, DomainListResponse, GlueRecordIps, GlueRecordListResponse,
-  GlueRecordRequest, NameserverListResponse, NameserverUpdateRequest, UrlForwardCreateRequest, UrlForwardListResponse,
-  UrlForwardRecord,
-};
+use self::types::*;
 use super::{
   client::Porkbun,
   endpoints,
-  types::{Auth, StatusResponse},
+  domains::{
+    on_off,
+    types::{AutoRenewBody, AutoRenewResponse, Transfer},
+  },
+  types::{Agreed, DryRun, Empty, StatusResponse},
 };
 use crate::Result;
 use std::net::IpAddr;
@@ -40,7 +40,7 @@ impl<'a> Domain<'a> {
       auth: self.client.auth.clone(),
       ns: nameservers,
     };
-    self.client.post(&path, &body).await
+    self.client.send_write(&path, &body, true).await
   }
 
   /// Retrieves the authoritative nameservers for the domain.
@@ -90,10 +90,11 @@ impl<'a> Domain<'a> {
       },
       location: &options.location,
       r#type: &options.r#type,
+      redirect_type: options.redirect_type.as_deref(),
       include_path: &options.include_path,
       wildcard: &options.wildcard,
     };
-    self.client.post(&path, &body).await
+    self.client.send_write(&path, &body, false).await
   }
 
   /// Retrieves all URL forwarding records for the domain.
@@ -109,7 +110,7 @@ impl<'a> Domain<'a> {
   /// * `record_id` - The numeric ID of the URL forward record to delete.
   pub async fn delete_url_forward(&self, record_id: u64) -> Result<StatusResponse> {
     let path = format!("{}{}/{}", endpoints::DOMAIN_DELETE_URL_FORWARD, self.domain, record_id);
-    self.client.post(&path, &self.client.auth).await
+    self.client.write_only(&path, &Empty {}).await
   }
 
   /// Checks the availability of the domain.
@@ -129,7 +130,7 @@ impl<'a> Domain<'a> {
       auth: self.client.auth.clone(),
       ips: ips.to_vec(),
     };
-    self.client.post(&path, &body).await
+    self.client.send_write(&path, &body, false).await
   }
 
   /// Updates an existing glue record, replacing its IP addresses.
@@ -143,7 +144,7 @@ impl<'a> Domain<'a> {
       auth: self.client.auth.clone(),
       ips: ips.to_vec(),
     };
-    self.client.post(&path, &body).await
+    self.client.send_write(&path, &body, false).await
   }
 
   /// Deletes a glue record.
@@ -152,7 +153,7 @@ impl<'a> Domain<'a> {
   /// * `subdomain` - The host part of the glue record to delete.
   pub async fn delete_glue_record(&self, subdomain: &str) -> Result<StatusResponse> {
     let path = format!("{}{}/{}", endpoints::DOMAIN_DELETE_GLUE, self.domain, subdomain);
-    self.client.post(&path, &self.client.auth).await
+    self.client.write_only(&path, &Empty {}).await
   }
 
   /// Retrieves all glue records for the domain.
@@ -160,5 +161,142 @@ impl<'a> Domain<'a> {
     let path = format!("{}{}", endpoints::DOMAIN_GET_GLUE, self.domain);
     let response: GlueRecordListResponse = self.client.post(&path, &self.client.auth).await?;
     Ok(response.hosts)
+  }
+
+  /// Retrieves the details of the domain.
+  pub async fn get(&self) -> Result<DomainInfo> {
+    let query = [("includeLabels", "yes".to_string())];
+    let response: DomainResponse = self.client.get(&format!("/domain/get/{}", self.domain), &query).await?;
+    Ok(response.domain)
+  }
+
+  /// Registers the domain. This agrees to Porkbun's terms and spends money.
+  pub async fn register(&self, options: &RegisterOptions<'_>) -> Result<DomainOrder> {
+    self
+      .client
+      .write_agreed(&format!("/domain/create/{}", self.domain), options)
+      .await
+  }
+
+  /// Checks what `register` would do and cost, without registering the domain.
+  pub async fn preview_register(&self, options: &RegisterOptions<'_>) -> Result<OrderPreview> {
+    let body = Agreed {
+      agree_to_terms: "yes",
+      body: options,
+    };
+    self.preview("create", &body).await
+  }
+
+  /// Renews the domain. This spends money.
+  pub async fn renew(&self, options: &RenewOptions<'_>) -> Result<DomainOrder> {
+    self
+      .client
+      .write(&format!("/domain/renew/{}", self.domain), options)
+      .await
+  }
+
+  /// Checks what `renew` would do and cost, without renewing the domain.
+  pub async fn preview_renew(&self, options: &RenewOptions<'_>) -> Result<OrderPreview> {
+    self.preview("renew", options).await
+  }
+
+  /// Transfers the domain in from another registrar. This spends money.
+  pub async fn transfer(&self, options: &TransferOptions<'_>) -> Result<DomainOrder> {
+    self
+      .client
+      .write(&format!("/domain/transfer/{}", self.domain), options)
+      .await
+  }
+
+  /// Checks what `transfer` would do and cost, without starting a transfer.
+  pub async fn preview_transfer(&self, options: &TransferOptions<'_>) -> Result<OrderPreview> {
+    self.preview("transfer", options).await
+  }
+
+  async fn preview<B: serde::Serialize>(&self, operation: &str, body: &B) -> Result<OrderPreview> {
+    let body = DryRun { dry_run: true, body };
+    self
+      .client
+      .post_authed(&format!("/domain/{operation}/{}", self.domain), &body)
+      .await
+  }
+
+  /// Retrieves the state of the domain's transfer.
+  pub async fn transfer_status(&self) -> Result<Transfer> {
+    let response: TransferResponse = self
+      .client
+      .get(&format!("/domain/getTransfer/{}", self.domain), &[])
+      .await?;
+    Ok(response.transfer)
+  }
+
+  /// Retrieves the DNS setup of a held transfer.
+  pub async fn transfer_setup(&self) -> Result<TransferSetup> {
+    self
+      .client
+      .get(&format!("/domain/getTransferSetup/{}", self.domain), &[])
+      .await
+  }
+
+  /// Creates an empty DNS zone for a held transfer. Fill it with `Dns::import`, then call `start_transfer`.
+  pub async fn prepare_transfer(&self) -> Result<TransferPreparation> {
+    self
+      .client
+      .write(&format!("/domain/prepareTransfer/{}", self.domain), &Empty {})
+      .await
+  }
+
+  /// Starts a held transfer.
+  ///
+  /// # Arguments
+  /// * `force` - Starts even when the zone has no records, which leaves the domain without DNS.
+  pub async fn start_transfer(&self, force: bool) -> Result<StatusResponse> {
+    self
+      .client
+      .write(&format!("/domain/startTransfer/{}", self.domain), &StartTransferBody { force })
+      .await
+  }
+
+  /// Cancels the domain's transfer.
+  pub async fn cancel_transfer(&self) -> Result<TransferCancellation> {
+    self
+      .client
+      .write(&format!("/domain/cancelTransfer/{}", self.domain), &Empty {})
+      .await
+  }
+
+  /// Replaces the auth code of the domain's transfer.
+  pub async fn update_transfer_auth_code(&self, auth_code: &str) -> Result<TransferAuthCodeUpdate> {
+    let path = format!("/domain/updateTransferAuthCode/{}", self.domain);
+    self.client.write(&path, &AuthCodeBody { auth_code }).await
+  }
+
+  /// Turns automatic renewal on or off.
+  pub async fn set_auto_renew(&self, on: bool) -> Result<AutoRenewResponse> {
+    let body = AutoRenewBody {
+      status: on_off(on),
+      domains: None,
+    };
+    self
+      .client
+      .write_only(&format!("/domain/updateAutoRenew/{}", self.domain), &body)
+      .await
+  }
+
+  /// Retrieves the domain's contacts.
+  pub async fn contacts(&self) -> Result<Contacts> {
+    let response: ContactsResponse = self
+      .client
+      .get(&format!("/domain/getContacts/{}", self.domain), &[])
+      .await?;
+    Ok(response.contacts)
+  }
+
+  /// Changes the domain's contacts.
+  pub async fn update_contacts(&self, options: &UpdateContactsOptions<'_>) -> Result<UpdateContactsResponse> {
+    self
+      .client
+      .write(&format!("/domain/updateContacts/{}", self.domain), options)
+      .await
   }
 }

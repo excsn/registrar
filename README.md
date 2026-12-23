@@ -10,8 +10,8 @@ A unified, asynchronous, and strongly-typed client for domain registrar APIs. Th
 
 ### Multi-Provider Support
 Interact with multiple domain registrars through a single, consistent library. Each registrar is enabled via a Cargo feature flag, ensuring you only compile the code you need.
-- `porkbun`: Full support for the Porkbun v3 API.
-- `name-com`: Full support for the Name.com Core API.
+- `porkbun`: The Porkbun v3 API: domains, DNS, transfers, contacts, SSL, email, hosting, WordPress, Cloudflare moves, Link in Bio, agent names, account, API keys, webhooks and marketplaces.
+- `name-com`: The Name.com Core API, including webhook payload types.
 
 ### Strongly-Typed & Asynchronous
 All API requests and responses are mapped to robust Rust structs, providing compile-time safety and leveraging `serde` for reliable serialization and deserialization. The entire library is built on `async/await`, making it non-blocking and suitable for high-performance applications.

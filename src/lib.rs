@@ -14,6 +14,9 @@
 
 use thiserror::Error;
 
+#[cfg(any(feature = "porkbun", feature = "name-com"))]
+mod redact;
+
 /// A universal error type for all registrar operations.
 ///
 /// This enum consolidates errors from the underlying HTTP client, JSON
@@ -24,16 +27,21 @@ pub enum Error {
   /// An error occurred during the HTTP request. This could be a network issue,
   /// a DNS problem, or an invalid certificate.
   #[error("HTTP request failed: {0}")]
-  Http(#[from] reqwest::Error),
+  Http(#[from] fibre_http::Error),
 
   /// An error occurred while serializing a request to JSON or deserializing
   /// a response from JSON.
   #[error("Failed to parse JSON: {0}")]
   Json(#[from] serde_json::Error),
 
-  /// The registrar's API returned a specific error message (e.g., "Invalid API Key").
+  /// The registrar's API returned an error message (e.g., "Invalid API Key"), with any HTTP status.
   #[error("API Error: {0}")]
   Api(String),
+
+  /// A call inside `porkbun::Porkbun::dry_run` has no dry run, so it was not sent. Holds its path.
+  #[cfg(feature = "porkbun")]
+  #[error("No dry run available: {0}")]
+  NoDryRun(String),
 }
 
 /// A specialized `Result` type for registrar operations.

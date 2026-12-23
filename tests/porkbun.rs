@@ -29,6 +29,7 @@ async fn can_create_and_get_dns_record() {
     content: &unique_value,
     ttl: Some("300"),
     prio: None,
+    ..Default::default()
   };
 
   let create_result = dns_client
@@ -68,6 +69,7 @@ async fn can_create_and_get_url_forward() {
     r#type: "temporary".to_string(),
     include_path: "yes".to_string(),
     wildcard: "no".to_string(),
+    redirect_type: None,
   };
 
   domain_client

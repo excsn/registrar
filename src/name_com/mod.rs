@@ -15,10 +15,18 @@
 //! let client = NameDotCom::new(username, token);
 //! ```
 
+pub mod account;
 pub mod client;
+pub mod contact_verification;
 pub mod dns;
 pub mod domain;
+pub mod domain_info;
+pub mod email_forwarding;
 pub mod endpoints;
+pub mod notifications;
+pub mod orders;
+pub mod pricing;
+pub mod transfers;
 pub mod types;
 pub mod url_forwarding;
 pub mod vanity_ns;

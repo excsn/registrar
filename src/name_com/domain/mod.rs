@@ -3,8 +3,10 @@
 //! The Domain sub-client and its methods for the Name.com Core API.
 
 use self::types::{
-  AvailabilityResult, CheckAvailabilityRequest, CheckAvailabilityResponse, CreateDomainRequest, CreateDomainResponse,
-  Domain, DomainCreatePayload, GetAuthCodeResponse, ListDomainsResponse, SetNameserversRequest, UpdateDomainPayload,
+  AvailabilityResult, CheckAvailabilityRequest, CheckAvailabilityResponse, Contacts, CreateDomainRequest,
+  CreateDomainResponse, Domain, DomainCreatePayload, DomainPricing, GetAuthCodeResponse, ListDomainsOptions,
+  ListDomainsResponse, PurchasePayload, PurchaseResponse, SearchPayload, SetContactsRequest, SetNameserversRequest,
+  UpdateDomainPayload, ZoneCheckRequest, ZoneCheckResponse,
 };
 use super::{client::NameDotCom, endpoints};
 use crate::Result;
@@ -24,24 +26,29 @@ impl<'a> DomainsClient<'a> {
 
   /// Retrieves a list of all domains in your account.
   pub async fn list(&self) -> Result<Vec<Domain>> {
-    let mut all_domains = Vec::new();
-    let mut page = 1;
-    loop {
-      let path = format!("{}?page={}", endpoints::CORE_V1_DOMAINS_PREFIX, page);
-      let response: ListDomainsResponse = self.client.get(&path).await?;
+    self.list_with(&ListDomainsOptions::default()).await
+  }
 
-      all_domains.extend(response.domains);
-
-      if response.next_page.is_none() {
-        break;
-      }
-      page = response.next_page.unwrap();
-    }
-    Ok(all_domains)
+  /// Retrieves every domain that matches `options`.
+  /// This method handles pagination internally.
+  pub async fn list_with(&self, options: &ListDomainsOptions<'_>) -> Result<Vec<Domain>> {
+    self
+      .client
+      .get_all::<ListDomainsResponse>(endpoints::CORE_V1_DOMAINS_PREFIX, &options.query())
+      .await
   }
 
   /// Checks the availability of a list of domain names.
   pub async fn check_availability(&self, domain_names: &[&str]) -> Result<Vec<AvailabilityResult>> {
+    self.check_availability_for(domain_names, None).await
+  }
+
+  /// Checks the availability of at most 50 domain names for one purchase type, such as "registration" or "backorder".
+  pub async fn check_availability_for(
+    &self,
+    domain_names: &[&str],
+    purchase_type: Option<&str>,
+  ) -> Result<Vec<AvailabilityResult>> {
     let path = format!(
       "{}{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
@@ -49,17 +56,53 @@ impl<'a> DomainsClient<'a> {
     );
     let body = CheckAvailabilityRequest {
       domain_names: domain_names.iter().map(|s| s.to_string()).collect(),
+      purchase_type,
     };
     let response: CheckAvailabilityResponse = self.client.post(&path, body).await?;
     Ok(response.results)
   }
 
+  /// Searches for domain suggestions from a keyword.
+  pub async fn search(&self, payload: &SearchPayload<'_>) -> Result<Vec<AvailabilityResult>> {
+    let path = format!("{}{}", endpoints::CORE_V1_DOMAINS_PREFIX, endpoints::CORE_V1_ACTION_SEARCH);
+    let response: CheckAvailabilityResponse = self.client.post(&path, payload).await?;
+    Ok(response.results)
+  }
+
+  /// Checks names against cached zone files. It is faster than `check_availability` and less certain.
+  pub async fn zone_check(&self, domain_names: &[&str]) -> Result<ZoneCheckResponse> {
+    self
+      .client
+      .post(endpoints::CORE_V1_ZONE_CHECK, ZoneCheckRequest { domain_names })
+      .await
+  }
+
   /// Registers a new domain.
   /// NOTE: In the dev environment, this only simulates the registration.
   pub async fn create(&self, domain_name: &str) -> Result<CreateDomainResponse> {
-    let payload = DomainCreatePayload { domain_name };
-    let body = CreateDomainRequest { domain: payload };
-    self.client.post(endpoints::CORE_V1_DOMAINS_PREFIX, body).await
+    let request = CreateDomainRequest {
+      domain: DomainCreatePayload {
+        domain_name,
+        ..Default::default()
+      },
+      ..Default::default()
+    };
+    self.create_with(&request, None).await
+  }
+
+  /// Registers a new domain with contacts, a term, TLD requirements or a premium price.
+  ///
+  /// # Arguments
+  /// * `idempotency_key` - A unique string. A retry with the same key does not buy the domain twice.
+  pub async fn create_with(
+    &self,
+    request: &CreateDomainRequest<'_>,
+    idempotency_key: Option<&str>,
+  ) -> Result<CreateDomainResponse> {
+    self
+      .client
+      .post_idempotent(endpoints::CORE_V1_DOMAINS_PREFIX, request, idempotency_key)
+      .await
   }
 
   /// Returns a client for operating on a single, specific domain.
@@ -78,8 +121,41 @@ pub struct DomainClient<'a> {
 }
 
 impl<'a> DomainClient<'a> {
-  pub(super) fn new(client: &'a NameDotCom, domain_name: &'a str) -> Self {
-    Self { client, domain_name }
+  fn action(&self, action: &str) -> String {
+    format!("{}/{}{}", endpoints::CORE_V1_DOMAINS_PREFIX, self.domain_name, action)
+  }
+
+  /// Retrieves the prices of the domain for a term of `years`.
+  pub async fn pricing(&self, years: Option<i32>) -> Result<DomainPricing> {
+    let query: Vec<_> = years.iter().map(|years| ("years", years.to_string())).collect();
+    self
+      .client
+      .get_query(&self.action(endpoints::CORE_V1_ACTION_GET_PRICING), &query)
+      .await
+  }
+
+  /// Renews the domain.
+  pub async fn renew(&self, payload: &PurchasePayload) -> Result<PurchaseResponse> {
+    self
+      .client
+      .post(&self.action(endpoints::CORE_V1_ACTION_RENEW), payload)
+      .await
+  }
+
+  /// Buys or renews WHOIS privacy.
+  pub async fn purchase_privacy(
+    &self,
+    payload: &PurchasePayload,
+    idempotency_key: Option<&str>,
+  ) -> Result<PurchaseResponse> {
+    let path = self.action(endpoints::CORE_V1_ACTION_PURCHASE_PRIVACY);
+    self.client.post_idempotent(&path, payload, idempotency_key).await
+  }
+
+  /// Replaces the domain's contacts.
+  pub async fn set_contacts(&self, contacts: &Contacts) -> Result<Domain> {
+    let path = self.action(endpoints::CORE_V1_ACTION_SET_CONTACTS);
+    self.client.post(&path, SetContactsRequest { contacts }).await
   }
 
   /// Retrieves the details for this specific domain.

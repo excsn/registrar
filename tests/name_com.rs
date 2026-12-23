@@ -17,8 +17,8 @@ async fn hello_succeeds() {
   );
   let response = result.unwrap();
   println!(
-    "Name.com 'hello' successful. Logged in as: {}. Server: {}",
-    response.username, response.server_name
+    "Name.com 'hello' successful. Server: {}",
+    response.server_name
   );
 }
 

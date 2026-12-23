@@ -1,7 +1,8 @@
 //! The UrlForwarding sub-client and its methods for the Name.com Core API.
 
 use self::types::{
-  ListUrlForwardingResponse, UrlForwardingCreatePayload, UrlForwardingRecord, UrlForwardingUpdatePayload,
+  ListUrlForwardingResponse, UrlForwardingCreatePayload, UrlForwardingPatchPayload, UrlForwardingRecord,
+  UrlForwardingUpdatePayload,
 };
 use super::{client::NameDotCom, endpoints};
 use crate::Result;
@@ -103,5 +104,40 @@ impl<'a> UrlForwardingClient<'a> {
       host
     );
     self.client.delete(&path).await
+  }
+
+  fn by_id_path(&self, id: i32) -> String {
+    format!(
+      "{}/{}/{}",
+      endpoints::CORE_V1_URL_FORWARDING_BY_DOMAIN_PREFIX,
+      self.domain_name,
+      id
+    )
+  }
+
+  /// Retrieves every record with its ID, from the endpoint that replaces the one `list` uses.
+  /// This method handles pagination internally.
+  pub async fn list_by_domain(&self) -> Result<Vec<UrlForwardingRecord>> {
+    let path = format!(
+      "{}/{}",
+      endpoints::CORE_V1_URL_FORWARDING_BY_DOMAIN_PREFIX,
+      self.domain_name
+    );
+    self.client.get_all::<ListUrlForwardingResponse>(&path, &[]).await
+  }
+
+  /// Retrieves a record by its ID.
+  pub async fn get_by_id(&self, id: i32) -> Result<UrlForwardingRecord> {
+    self.client.get(&self.by_id_path(id)).await
+  }
+
+  /// Updates a record by its ID.
+  pub async fn update_by_id(&self, id: i32, payload: UrlForwardingPatchPayload<'_>) -> Result<UrlForwardingRecord> {
+    self.client.patch(&self.by_id_path(id), payload).await
+  }
+
+  /// Deletes a record by its ID.
+  pub async fn delete_by_id(&self, id: i32) -> Result<()> {
+    self.client.delete(&self.by_id_path(id)).await
   }
 }

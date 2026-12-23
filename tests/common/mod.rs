@@ -17,7 +17,7 @@ use tokio::sync::mpsc;
 // --- Configuration Structs ---
 // These structs map directly to the YAML configuration files.
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TestConfig {
   pub porkbun: PorkbunConfig,
@@ -25,28 +25,28 @@ pub struct TestConfig {
   pub name_com: NameComConfig,
 }
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PorkbunConfig {
   pub domain: String,
   pub credentials: PorkbunCredentials,
 }
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PorkbunCredentials {
   pub apikey: String,
   pub secretapikey: String,
 }
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct NameComConfig {
   pub domain: String,
   pub credentials: NameComCredentials,
 }
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct NameComCredentials {
   pub username: String,
