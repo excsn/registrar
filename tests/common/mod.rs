@@ -8,7 +8,10 @@ use std::thread::{self, JoinHandle};
 use c5store::{C5Store, C5StoreOptions, create_c5store};
 use ctor::{ctor, dtor};
 use once_cell::sync::{Lazy, OnceCell};
-use registrar::{name_com::NameDotCom, porkbun::Porkbun};
+use registrar::{
+  name_com::NameDotCom,
+  porkbun::{Porkbun, domain::types::RegisterOptions},
+};
 use serde::Deserialize;
 use std::path::PathBuf;
 use tokio::runtime::Handle;
@@ -28,7 +31,6 @@ pub struct TestConfig {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PorkbunConfig {
-  pub domain: String,
   pub credentials: PorkbunCredentials,
 }
 
@@ -90,13 +92,42 @@ pub fn expand_random_token(template: &str, token: &str) -> String {
   template.replace("<random>", token)
 }
 
-/// Creates a Porkbun client pre-configured from the loaded test settings.
+/// Creates a Porkbun client from the loaded test settings. Panics unless the keys are sandbox keys.
 pub fn porkbun_client() -> Porkbun {
-  let config = get_config();
-  Porkbun::new(
-    config.porkbun.credentials.apikey,
-    config.porkbun.credentials.secretapikey,
-  )
+  let credentials = get_config().porkbun.credentials;
+  assert!(
+    credentials.apikey.starts_with("pk1_sb_") && credentials.secretapikey.starts_with("sk1_sb_"),
+    "porkbun.credentials in tests/config/local.yaml must be sandbox keys (pk1_sb_ and sk1_sb_)"
+  );
+  Porkbun::new(credentials.apikey, credentials.secretapikey)
+}
+
+/// Held by each test, since Porkbun answers 503 to requests that arrive together.
+pub static PORKBUN_TURN: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+static PORKBUN_DOMAIN: tokio::sync::OnceCell<String> = tokio::sync::OnceCell::const_new();
+
+/// Registers one sandbox domain per run and returns its name.
+pub async fn porkbun_domain() -> &'static str {
+  PORKBUN_DOMAIN
+    .get_or_init(|| async {
+      let client = porkbun_client();
+      let name = format!("registrar-test-{}.com", *RUN_TOKEN);
+      let price = client.domain(&name).check().await.expect("SETUP FAILED: Could not price the domain.").response.price;
+      let options = RegisterOptions {
+        cost: cents(&price),
+        ..Default::default()
+      };
+      client.sandbox().topup(Some(10_000)).await.expect("SETUP FAILED: Could not add sandbox credit.");
+      client.domain(&name).register(&options).await.expect("SETUP FAILED: Could not register the domain.");
+      println!("[Setup] Registered {name} in the Porkbun sandbox");
+      name
+    })
+    .await
+}
+
+pub fn cents(price: &str) -> i64 {
+  (price.replace(',', "").parse::<f64>().expect("a price in dollars") * 100.0).round() as i64
 }
 
 /// Creates a Name.com client pre-configured for the DEV environment

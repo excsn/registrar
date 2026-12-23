@@ -3,11 +3,10 @@
 # Copy this file to 'local.yaml' for local testing with plaintext credentials.
 # 'local.yaml' is ignored by git and should NEVER be committed.
 porkbun:
-  # A real domain you own and have designated exclusively for testing.
-  domain: "your-porkbun-test-domain.com"
+  # Sandbox keys from https://porkbun.com/account/api. The tests refuse any other key.
   credentials:
-    apikey: "pk1_your_porkbun_api_key_here"
-    secretapikey: "sk1_your_porkbun_secret_key_here"
+    apikey: "pk1_sb_your_porkbun_sandbox_key_here"
+    secretapikey: "sk1_sb_your_porkbun_sandbox_secret_here"
 
 name_com:
   # A domain name to use for testing within the dev environment.
