@@ -191,3 +191,143 @@ fn random_token_in_domain_is_replaced() {
 fn configured_domain_is_stable_within_a_run() {
   assert_eq!(common::get_config().name_com.domain, common::get_config().name_com.domain);
 }
+
+/// Records a failed call and goes on, so one run shows every call the sandbox refuses.
+macro_rules! call {
+  ($failed:ident, $name:literal, $call:expr) => {
+    match $call.await {
+      Ok(value) => {
+        println!("[Test] {} ok", $name);
+        Some(value)
+      }
+      Err(error) => {
+        $failed.push(format!("{}: {error:?}", $name));
+        None
+      }
+    }
+  };
+}
+
+#[tokio::test]
+async fn account_wide_calls_are_read() {
+  use registrar::name_com::{domain::types::SearchPayload, orders::types::ListOrdersOptions};
+  let client = common::namecom_dev_client();
+  let mut failed = Vec::new();
+
+  call!(failed, "domains.list", client.domains().list());
+  let search = SearchPayload { keyword: "registrar", timeout: None, tld_filter: Some(vec!["com", "net"]), purchase_type: None };
+  call!(failed, "domains.search", client.domains().search(&search));
+  call!(failed, "domains.zone_check", client.domains().zone_check(&["example.com"]));
+  call!(failed, "account.balance", client.account().balance());
+  call!(failed, "contact_verification.list_unverified", client.contact_verification().list_unverified());
+  call!(failed, "domain_info.requirements", client.domain_info().requirements("us"));
+  call!(failed, "domain_info.requirements_schema", client.domain_info().requirements_schema("us"));
+  call!(failed, "domain_info.claims", client.domain_info().claims("example.com", None));
+  call!(failed, "notifications.list", client.notifications().list());
+  call!(failed, "pricing.tlds", client.pricing().tlds(&["com", "net"], None));
+  match client.pricing().premium_domains().await {
+    Err(registrar::Error::Api(error)) if error.status == 403 => println!("[Test] pricing.premium_domains SKIPPED: this account may not call it"),
+    Err(error) => failed.push(format!("pricing.premium_domains: {error:?}")),
+    Ok(_) => println!("[Test] pricing.premium_domains ok"),
+  }
+  call!(failed, "transfers.list", client.transfers().list());
+  let orders = call!(failed, "orders.list", client.orders().list(&ListOrdersOptions::default()));
+  if let Some(id) = orders.and_then(|orders| orders.first().and_then(|order| order.id)) {
+    call!(failed, "orders.get", client.orders().get(id));
+  }
+  assert!(failed.is_empty(), "{failed:#?}");
+}
+
+#[tokio::test]
+async fn one_domain_can_be_managed() {
+  use registrar::name_com::{
+    domain::types::{PurchasePayload, UpdateDomainPayload},
+    url_forwarding::types::UrlForwardingPatchPayload,
+  };
+  let client = common::namecom_dev_client();
+  let domain_name = format!("registrar-test-{}.net", &Uuid::new_v4().to_string()[..8]);
+  client.domains().create(&domain_name).await.expect("SETUP FAILED: Could not register the domain.");
+  let domains = client.domains();
+  let domain = domains.domain(&domain_name);
+  let mut failed = Vec::new();
+
+  call!(failed, "domain.pricing", domain.pricing(Some(1)));
+  call!(failed, "domain.update", domain.update(UpdateDomainPayload { autorenew_enabled: Some(false), locked: None, privacy_enabled: None }));
+  call!(failed, "domain.set_nameservers", domain.set_nameservers(&["ns1.name.com", "ns2.name.com"]));
+  call!(failed, "domain.renew", domain.renew(&PurchasePayload { years: Some(1), ..Default::default() }));
+  if let Some(details) = call!(failed, "domain.get", domain.get()) {
+    call!(failed, "domain.set_contacts", domain.set_contacts(&details.contacts));
+  }
+  call!(failed, "transfers.eligibility", client.transfers().eligibility(&domain_name));
+
+  let email = client.email_forwarding(&domain_name);
+  call!(failed, "email.create", email.create("info", "first@example.com"));
+  if let Some(rule) = call!(failed, "email.update", email.update("info", "second@example.com")) {
+    assert_eq!(rule.email_to, "second@example.com");
+  }
+  call!(failed, "email.get", email.get("info"));
+  call!(failed, "email.list", email.list());
+  call!(failed, "email.delete", email.delete("info"));
+
+  let forwards = client.url_forwarding(&domain_name);
+  let payload = UrlForwardingCreatePayload {
+    domain_name: &domain_name,
+    host: "go",
+    forwards_to: "https://example.com",
+    r#type: "redirect",
+    title: None,
+    meta: None,
+  };
+  call!(failed, "url.create", forwards.create(payload));
+  if let Some(id) = call!(failed, "url.list_by_domain", forwards.list_by_domain()).and_then(|list| list.first().and_then(|record| record.id)) {
+    let patch = UrlForwardingPatchPayload { forwards_to: Some("https://example.org"), ..Default::default() };
+    call!(failed, "url.get_by_id", forwards.get_by_id(id));
+    call!(failed, "url.update_by_id", forwards.update_by_id(id, patch));
+    call!(failed, "url.delete_by_id", forwards.delete_by_id(id));
+  } else {
+    failed.push("url.list_by_domain: no record with an ID".to_string());
+  }
+
+  let dns = client.dns(&domain_name);
+  call!(failed, "dns.list_records", dns.list_records());
+  call!(failed, "dns.list_dnssec", dns.list_dnssec());
+  assert!(failed.is_empty(), "{failed:#?}");
+}
+
+#[tokio::test]
+async fn webhook_subscription_can_be_changed_and_deleted() {
+  use registrar::name_com::notifications::types::SubscriptionUpdatePayload;
+  let client = common::namecom_dev_client();
+  let notifications = client.notifications();
+  let url = format!("https://example.com/{}", Uuid::new_v4());
+  let subscription = notifications.subscribe("domain.transfer.status_change", &url, false).await.expect("Failed to subscribe.");
+  let updated = notifications.update(subscription.id, SubscriptionUpdatePayload { active: Some(false), url: None }).await;
+  let deleted = notifications.delete(subscription.id).await;
+  assert_eq!(updated.expect("Failed to update.").url, url);
+  deleted.expect("Failed to delete.");
+}
+
+#[tokio::test]
+async fn registration_with_an_idempotency_key_can_be_repeated_and_refunded() {
+  use registrar::name_com::domain::types::{CreateDomainRequest, DomainCreatePayload, PurchasePayload};
+  let client = common::namecom_dev_client();
+  let domains = client.domains();
+  let key = Uuid::new_v4().to_string();
+  let domain_name = format!("registrar-test-{}.net", &key[..8]);
+  let request = CreateDomainRequest {
+    domain: DomainCreatePayload { domain_name: &domain_name, privacy_enabled: Some(false), ..Default::default() },
+    ..Default::default()
+  };
+  let first = domains.create_with(&request, Some(&key)).await.expect("Failed to register.");
+  let second = domains.create_with(&request, Some(&key)).await.expect("Failed to repeat the registration.");
+  assert_eq!(first.order, second.order);
+
+  let mut failed = Vec::new();
+  call!(failed, "domain.purchase_privacy", domains.domain(&domain_name).purchase_privacy(&PurchasePayload { years: Some(1), ..Default::default() }, None));
+  let order = client.orders().get(first.order).await.expect("Failed to read the order.");
+  let items: Vec<i32> = order.order_items.iter().map(|item| item.id).collect();
+  if let Some(refund) = call!(failed, "orders.refund", client.orders().refund(first.order, &items, None)) {
+    println!("[Test] refund results: {:?}", refund.results);
+  }
+  assert!(failed.is_empty(), "{failed:#?}");
+}
