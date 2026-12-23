@@ -5,7 +5,7 @@ use super::{
   client::Porkbun,
   types::{Empty, push_query},
 };
-use crate::Result;
+use crate::{Result, http::segment};
 
 pub mod types;
 
@@ -28,7 +28,7 @@ impl<'a> Agents<'a> {
 
   /// Runs one round of validation. Repeat it until `agent_status` is "ACTIVE".
   pub async fn advance(&self, agent_id: &str) -> Result<AgentProgress> {
-    self.client.write(&format!("/ans/advance/{agent_id}"), &Empty {}).await
+    self.client.write(&format!("/ans/advance/{}", segment(agent_id)), &Empty {}).await
   }
 
   /// Retrieves every agent of the account, newest first.
@@ -39,13 +39,13 @@ impl<'a> Agents<'a> {
 
   /// Retrieves one agent.
   pub async fn get(&self, agent_id: &str) -> Result<Agent> {
-    let response: AgentResponse = self.client.get(&format!("/ans/get/{agent_id}"), &[]).await?;
+    let response: AgentResponse = self.client.get(&format!("/ans/get/{}", segment(agent_id)), &[]).await?;
     Ok(response.agent)
   }
 
   /// Checks one agent from public data.
   pub async fn check(&self, agent_id: &str) -> Result<AgentCheck> {
-    self.client.get(&format!("/ans/check/{agent_id}"), &[]).await
+    self.client.get(&format!("/ans/check/{}", segment(agent_id)), &[]).await
   }
 
   /// Revokes an agent. The revocation is public and permanent.
@@ -54,14 +54,14 @@ impl<'a> Agents<'a> {
       confirm: "revoke",
       options,
     };
-    self.client.write(&format!("/ans/revoke/{agent_id}"), &body).await
+    self.client.write(&format!("/ans/revoke/{}", segment(agent_id)), &body).await
   }
 
   /// Turns on DNSSEC for the agent's domain.
   pub async fn enable_dnssec(&self, agent_id: &str) -> Result<AgentDnssec> {
     self
       .client
-      .write(&format!("/ans/enableDnssec/{agent_id}"), &Empty {})
+      .write(&format!("/ans/enableDnssec/{}", segment(agent_id)), &Empty {})
       .await
   }
 
@@ -78,20 +78,20 @@ impl<'a> Agents<'a> {
     let body = RotateBody { identity_csr_pem };
     self
       .client
-      .write(&format!("/ans/rotateIdentity/{agent_id}"), &body)
+      .write(&format!("/ans/rotateIdentity/{}", segment(agent_id)), &body)
       .await
   }
 
   /// Retrieves the agent's identity certificates.
   pub async fn certificates(&self, agent_id: &str) -> Result<AgentCertificates> {
-    self.client.get(&format!("/ans/certificates/{agent_id}"), &[]).await
+    self.client.get(&format!("/ans/certificates/{}", segment(agent_id)), &[]).await
   }
 
   /// Checks the agent of any host from public data. This endpoint does not use the client's keys.
   pub async fn verify_host(&self, host: &str, version: Option<&str>) -> Result<HostCheck> {
     let mut query = Vec::new();
     push_query(&mut query, "version", version);
-    self.client.get_public(&format!("/ans/verifyHost/{host}"), &query).await
+    self.client.get_public(&format!("/ans/verifyHost/{}", segment(host)), &query).await
   }
 
   /// Checks that the agent a manifest names signed it. This endpoint does not use the client's keys.

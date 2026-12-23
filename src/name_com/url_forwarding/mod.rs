@@ -5,7 +5,7 @@ use self::types::{
   UrlForwardingUpdatePayload,
 };
 use super::{client::NameDotCom, endpoints};
-use crate::Result;
+use crate::{Result, http::segment};
 
 // Re-export the public types for this module.
 pub mod types;
@@ -27,26 +27,13 @@ impl<'a> UrlForwardingClient<'a> {
   /// Retrieves a list of all URL forwarding records for the domain.
   /// This method handles pagination internally.
   pub async fn list(&self) -> Result<Vec<UrlForwardingRecord>> {
-    let mut all_records = Vec::new();
-    let mut page = 1;
-    loop {
-      let path = format!(
-        "{}/{}{}?page={}",
-        endpoints::CORE_V1_DOMAINS_PREFIX,
-        self.domain_name,
-        endpoints::CORE_V1_URL_FORWARDING_SUFFIX,
-        page
-      );
-      let response: ListUrlForwardingResponse = self.client.get(&path).await?;
-
-      all_records.extend(response.forwards);
-
-      if response.next_page.is_none() {
-        break;
-      }
-      page = response.next_page.unwrap();
-    }
-    Ok(all_records)
+    let path = format!(
+      "{}/{}{}",
+      endpoints::CORE_V1_DOMAINS_PREFIX,
+      segment(self.domain_name),
+      endpoints::CORE_V1_URL_FORWARDING_SUFFIX
+    );
+    self.client.get_all::<ListUrlForwardingResponse>(&path, &[]).await
   }
 
   /// Retrieves a single URL forwarding record by its host.
@@ -57,9 +44,9 @@ impl<'a> UrlForwardingClient<'a> {
     let path = format!(
       "{}/{}{}/{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_URL_FORWARDING_SUFFIX,
-      host
+      segment(host)
     );
     self.client.get(&path).await
   }
@@ -69,7 +56,7 @@ impl<'a> UrlForwardingClient<'a> {
     let path = format!(
       "{}/{}{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_URL_FORWARDING_SUFFIX
     );
     self.client.post(&path, payload).await
@@ -84,9 +71,9 @@ impl<'a> UrlForwardingClient<'a> {
     let path = format!(
       "{}/{}{}/{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_URL_FORWARDING_SUFFIX,
-      host
+      segment(host)
     );
     self.client.put(&path, payload).await
   }
@@ -99,9 +86,9 @@ impl<'a> UrlForwardingClient<'a> {
     let path = format!(
       "{}/{}{}/{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_URL_FORWARDING_SUFFIX,
-      host
+      segment(host)
     );
     self.client.delete(&path).await
   }
@@ -110,7 +97,7 @@ impl<'a> UrlForwardingClient<'a> {
     format!(
       "{}/{}/{}",
       endpoints::CORE_V1_URL_FORWARDING_BY_DOMAIN_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       id
     )
   }
@@ -121,7 +108,7 @@ impl<'a> UrlForwardingClient<'a> {
     let path = format!(
       "{}/{}",
       endpoints::CORE_V1_URL_FORWARDING_BY_DOMAIN_PREFIX,
-      self.domain_name
+      segment(self.domain_name)
     );
     self.client.get_all::<ListUrlForwardingResponse>(&path, &[]).await
   }

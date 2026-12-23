@@ -4,7 +4,7 @@ use self::types::{
   DnsRecord, DnsRecordPayload, DnssecCreatePayload, DnssecRecord, ListDnsRecordsResponse, ListDnssecResponse,
 };
 use super::{client::NameDotCom, endpoints};
-use crate::Result;
+use crate::{Result, http::segment};
 
 // Re-export the public types for this module.
 pub mod types;
@@ -28,26 +28,13 @@ impl<'a> DnsClient<'a> {
   /// Retrieves a list of all DNS records for the domain.
   /// This method handles pagination internally.
   pub async fn list_records(&self) -> Result<Vec<DnsRecord>> {
-    let mut all_records = Vec::new();
-    let mut page = 1;
-    loop {
-      let path = format!(
-        "{}/{}{}?page={}",
-        endpoints::CORE_V1_DOMAINS_PREFIX,
-        self.domain_name,
-        endpoints::CORE_V1_RECORDS_SUFFIX,
-        page
-      );
-      let response: ListDnsRecordsResponse = self.client.get(&path).await?;
-
-      all_records.extend(response.records);
-
-      if response.next_page.is_none() {
-        break;
-      }
-      page = response.next_page.unwrap();
-    }
-    Ok(all_records)
+    let path = format!(
+      "{}/{}{}",
+      endpoints::CORE_V1_DOMAINS_PREFIX,
+      segment(self.domain_name),
+      endpoints::CORE_V1_RECORDS_SUFFIX
+    );
+    self.client.get_all::<ListDnsRecordsResponse>(&path, &[]).await
   }
 
   /// Retrieves a single DNS record by its ID.
@@ -55,7 +42,7 @@ impl<'a> DnsClient<'a> {
     let path = format!(
       "{}/{}{}/{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_RECORDS_SUFFIX,
       record_id
     );
@@ -67,7 +54,7 @@ impl<'a> DnsClient<'a> {
     let path = format!(
       "{}/{}{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_RECORDS_SUFFIX,
     );
     self.client.post(&path, payload).await
@@ -78,7 +65,7 @@ impl<'a> DnsClient<'a> {
     let path = format!(
       "{}/{}{}/{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_RECORDS_SUFFIX,
       record_id
     );
@@ -90,7 +77,7 @@ impl<'a> DnsClient<'a> {
     let path = format!(
       "{}/{}{}/{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_RECORDS_SUFFIX,
       record_id
     );
@@ -104,7 +91,7 @@ impl<'a> DnsClient<'a> {
     let path = format!(
       "{}/{}{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_DNSSEC_SUFFIX
     );
     let response: ListDnssecResponse = self.client.get(&path).await?;
@@ -116,9 +103,9 @@ impl<'a> DnsClient<'a> {
     let path = format!(
       "{}/{}{}/{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_DNSSEC_SUFFIX,
-      digest
+      segment(digest)
     );
     self.client.get(&path).await
   }
@@ -128,7 +115,7 @@ impl<'a> DnsClient<'a> {
     let path = format!(
       "{}/{}{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_DNSSEC_SUFFIX
     );
     self.client.post(&path, payload).await
@@ -139,9 +126,9 @@ impl<'a> DnsClient<'a> {
     let path = format!(
       "{}/{}{}/{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_DNSSEC_SUFFIX,
-      digest
+      segment(digest)
     );
     self.client.delete(&path).await
   }

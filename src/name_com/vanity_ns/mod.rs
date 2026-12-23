@@ -1,7 +1,7 @@
 //! The VanityNs sub-client and its methods for the Name.com Core API.
 
 use super::{client::NameDotCom, endpoints};
-use crate::Result;
+use crate::{Result, http::segment};
 use self::types::{
   ListVanityNsResponse, VanityNameserver, VanityNsCreatePayload, VanityNsUpdatePayload,
 };
@@ -26,26 +26,13 @@ impl<'a> VanityNameserverClient<'a> {
   /// Retrieves a list of all vanity nameservers for the domain.
   /// This method handles pagination internally.
   pub async fn list(&self) -> Result<Vec<VanityNameserver>> {
-    let mut all_records = Vec::new();
-    let mut page = 1;
-    loop {
-      let path = format!(
-        "{}/{}{}?page={}",
-        endpoints::CORE_V1_DOMAINS_PREFIX,
-        self.domain_name,
-        endpoints::CORE_V1_VANITY_NS_SUFFIX,
-        page
-      );
-      let response: ListVanityNsResponse = self.client.get(&path).await?;
-
-      all_records.extend(response.vanity_ns);
-
-      if response.next_page.is_none() {
-        break;
-      }
-      page = response.next_page.unwrap();
-    }
-    Ok(all_records)
+    let path = format!(
+      "{}/{}{}",
+      endpoints::CORE_V1_DOMAINS_PREFIX,
+      segment(self.domain_name),
+      endpoints::CORE_V1_VANITY_NS_SUFFIX
+    );
+    self.client.get_all::<ListVanityNsResponse>(&path, &[]).await
   }
 
   /// Retrieves a single vanity nameserver by its hostname.
@@ -56,9 +43,9 @@ impl<'a> VanityNameserverClient<'a> {
     let path = format!(
       "{}/{}{}/{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_VANITY_NS_SUFFIX,
-      hostname
+      segment(hostname)
     );
     self.client.get(&path).await
   }
@@ -68,7 +55,7 @@ impl<'a> VanityNameserverClient<'a> {
     let path = format!(
       "{}/{}{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_VANITY_NS_SUFFIX
     );
     self.client.post(&path, payload).await
@@ -87,9 +74,9 @@ impl<'a> VanityNameserverClient<'a> {
     let path = format!(
       "{}/{}{}/{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_VANITY_NS_SUFFIX,
-      hostname
+      segment(hostname)
     );
     self.client.put(&path, payload).await
   }
@@ -102,9 +89,9 @@ impl<'a> VanityNameserverClient<'a> {
     let path = format!(
       "{}/{}{}/{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_VANITY_NS_SUFFIX,
-      hostname
+      segment(hostname)
     );
     self.client.delete(&path).await
   }

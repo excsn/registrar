@@ -99,6 +99,12 @@ pub(crate) struct Envelope {
   pub message: Option<String>,
 }
 
+/// The machine-readable name of an error, such as "INVALID_DOMAIN".
+#[derive(Deserialize)]
+pub(crate) struct ErrorCode {
+  pub code: Option<String>,
+}
+
 /// A request body with the credentials beside its own fields.
 #[derive(Serialize)]
 pub(crate) struct Authed<'a, B: Serialize + ?Sized> {

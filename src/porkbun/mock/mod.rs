@@ -2,7 +2,7 @@
 
 use self::types::*;
 use super::{client::Porkbun, types::push_query};
-use crate::Result;
+use crate::{Result, http::segment};
 use serde_json::Value;
 
 pub mod types;
@@ -33,7 +33,8 @@ impl<'a> Mock<'a> {
   pub async fn response(&self, path: &str, error: bool) -> Result<Value> {
     let mut query = Vec::new();
     push_query(&mut query, "status", error.then_some("error"));
-    let path = path.trim_start_matches('/');
+    let segments: Vec<_> = path.trim_start_matches('/').split('/').map(segment).collect();
+    let path = segments.join("/");
     self.client.get_public(&format!("/mock/{path}"), &query).await
   }
 }

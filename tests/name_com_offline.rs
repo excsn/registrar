@@ -43,7 +43,7 @@ async fn api_error_message_is_read_with_text_null_or_missing_details() {
   ] {
     let server = FakeServer::start(&[(404, body)]);
     match client(&server).hello().await {
-      Err(Error::Api(message)) => assert!(message.starts_with("Not Found"), "{message}"),
+      Err(Error::Api(error)) => assert!(error.message.starts_with("Not Found"), "{error}"),
       other => panic!("expected an API error, got {other:?}"),
     }
   }
@@ -347,4 +347,91 @@ fn every_documented_webhook_payload_parses() {
   let body = r#"{"eventId":"e1","eventName":"domain.expiration","domainName":"a.com","expirationDate":"2026-08-15T00:00:00Z"}"#;
   let payload: WebhookPayload = serde_json::from_str(body).unwrap();
   assert!(matches!(payload.event, WebhookEvent::DomainExpiration { domain_name, .. } if domain_name == "a.com"));
+}
+
+#[tokio::test]
+async fn names_are_escaped_in_the_path() {
+  let ok = r#"{"domainName":"a.com","emailBox":"x","emailTo":"y@b.com"}"#;
+  let server = FakeServer::start(&[(200, ok), (204, ""), (204, ""), (204, ""), (204, "")]);
+  let client = client(&server);
+  client.email_forwarding("a.com").get("a?b#c").await.unwrap();
+  client.email_forwarding("a.com:renew").delete("info").await.unwrap();
+  client.url_forwarding("a.com").delete("x/../y").await.unwrap();
+  client.vanity_ns("a.com").delete("ns1#").await.unwrap();
+  client.dns("a.com").delete_dnssec("a/b").await.unwrap();
+  let paths: Vec<_> = server.requests().into_iter().map(|request| request.path).collect();
+  assert_eq!(paths, [
+    "/core/v1/domains/a.com/email/forwarding/a%3Fb%23c",
+    "/core/v1/domains/a.com%3Arenew/email/forwarding/info",
+    "/core/v1/domains/a.com/url/forwarding/x%2F..%2Fy",
+    "/core/v1/domains/a.com/vanity_nameservers/ns1%23",
+    "/core/v1/domains/a.com/dnssec/a%2Fb",
+  ]);
+}
+
+#[tokio::test]
+async fn redirects_are_not_followed() {
+  let hello = r#"{"serverName":"s","serverTime":"now","username":"u"}"#;
+  let other = FakeServer::start(&[(200, hello)]);
+  let server = FakeServer::start_with_headers(&[(307, &format!("Location: {}/x\r\n", other.url), "")]);
+  assert!(client(&server).hello().await.is_err());
+  assert_eq!(other.requests().len(), 0);
+}
+
+#[tokio::test]
+async fn lists_end_when_the_next_page_does_not_advance() {
+  for next in ["0", "1", "null"] {
+    let body = format!(r#"{{"nextPage":{next}}}"#);
+    let server = FakeServer::start(&vec![(200, body.as_str()); 6]);
+    let client = client(&server);
+    client.dns("a.com").list_records().await.unwrap();
+    client.url_forwarding("a.com").list().await.unwrap();
+    client.vanity_ns("a.com").list().await.unwrap();
+    assert_eq!(server.requests().len(), 3, "nextPage {next}");
+  }
+}
+
+#[tokio::test]
+async fn lists_read_every_page() {
+  let record = |id: i32| format!(r#"{{"id":{id},"domainName":"a.com","fqdn":"a.com.","type":"A","answer":"192.0.2.1","ttl":300}}"#);
+  let first = format!(r#"{{"records":[{}],"nextPage":2,"lastPage":2}}"#, record(1));
+  let second = format!(r#"{{"records":[{}]}}"#, record(2));
+  let server = FakeServer::start(&[(200, &first), (200, &second)]);
+  let ids: Vec<_> = client(&server).dns("a.com").list_records().await.unwrap().iter().map(|r| r.id).collect();
+  assert_eq!(ids, [1, 2]);
+  assert_eq!(server.requests()[1].path, "/core/v1/domains/a.com/records?page=2");
+}
+
+#[test]
+fn a_webhook_with_a_new_event_name_is_read() {
+  use registrar::name_com::notifications::types::WebhookPayload;
+  let body = r#"{"eventId":"1","eventName":"domain.brand_new","domainName":"a.com"}"#;
+  let payload: WebhookPayload = serde_json::from_str(body).unwrap();
+  assert_eq!(payload.event_id, "1");
+  let malformed = r#"{"eventId":"1","eventName":"domain.expiration"}"#;
+  assert!(serde_json::from_str::<WebhookPayload>(malformed).is_err());
+}
+
+#[tokio::test]
+async fn a_server_that_never_answers_times_out() {
+  let silent = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+  let client = NameDotCom::with_host(format!("http://{}", silent.local_addr().unwrap()), "u".to_string(), "t".to_string());
+  assert!(format!("{client:?}").contains("timeout: 120s"));
+  let client = client.with_timeout(std::time::Duration::from_millis(200));
+  let result = tokio::time::timeout(std::time::Duration::from_secs(5), client.hello()).await;
+  assert!(matches!(result, Ok(Err(Error::Http(fibre_http::Error::Timeout)))), "{result:?}");
+}
+
+#[tokio::test]
+async fn api_errors_carry_status_and_retry_delay() {
+  let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs();
+  let reset = format!("X-RateLimit-Reset: {}\r\n", now + 60);
+  let server = FakeServer::start_with_headers(&[(429, &reset, r#"{"message":"slow down"}"#)]);
+  match client(&server).hello().await {
+    Err(Error::Api(error)) => {
+      assert_eq!((error.status, error.code.as_deref(), error.message.as_str()), (429, None, "slow down"));
+      assert!((55..=60).contains(&error.retry_after.unwrap().as_secs()), "{error:?}");
+    }
+    other => panic!("expected an API error, got {other:?}"),
+  }
 }

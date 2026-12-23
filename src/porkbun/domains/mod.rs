@@ -5,7 +5,7 @@ use super::{
   client::Porkbun,
   domain::types::{DomainInfo, DomainListResponse},
 };
-use crate::Result;
+use crate::{Result, http::segment};
 
 pub mod types;
 
@@ -62,7 +62,7 @@ impl<'a> Domains<'a> {
   pub async fn registration_requirements(&self, tld: &str) -> Result<RegistrationRequirements> {
     self
       .client
-      .get(&format!("/domain/getRegistrationRequirements/{tld}"), &[])
+      .get(&format!("/domain/getRegistrationRequirements/{}", segment(tld)), &[])
       .await
   }
 }

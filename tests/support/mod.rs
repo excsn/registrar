@@ -34,14 +34,20 @@ pub struct FakeServer {
 
 impl FakeServer {
   pub fn start(responses: &[(u16, &str)]) -> Self {
+    let responses: Vec<_> = responses.iter().map(|(status, body)| (*status, "", *body)).collect();
+    Self::start_with_headers(&responses)
+  }
+
+  /// The second item of each response holds extra header lines, each ending in `\r\n`.
+  pub fn start_with_headers(responses: &[(u16, &str, &str)]) -> Self {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let url = format!("http://{}", listener.local_addr().unwrap());
     let requests = Arc::new(Mutex::new(Vec::new()));
     let seen = requests.clone();
-    let responses: Vec<(u16, String)> = responses.iter().map(|(s, b)| (*s, b.to_string())).collect();
+    let responses: Vec<(u16, String, String)> = responses.iter().map(|(s, h, b)| (*s, h.to_string(), b.to_string())).collect();
 
     std::thread::spawn(move || {
-      for (status, body) in responses {
+      for (status, extra, body) in responses {
         let (mut stream, _) = listener.accept().unwrap();
         let mut reader = BufReader::new(stream.try_clone().unwrap());
         let mut line = String::new();
@@ -78,7 +84,7 @@ impl FakeServer {
           "HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n".to_string()
         } else {
           format!(
-            "HTTP/1.1 {status} Canned\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+            "HTTP/1.1 {status} Canned\r\n{extra}Content-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
             body.len()
           )
         };

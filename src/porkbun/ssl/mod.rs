@@ -2,7 +2,7 @@
 
 use self::types::SslBundleResponse;
 use super::{client::Porkbun, endpoints};
-use crate::Result;
+use crate::{Result, http::segment};
 
 // Re-export the public types for this module to be used in `porkbun/mod.rs`
 pub mod types;
@@ -26,7 +26,7 @@ impl<'a> Ssl<'a> {
   /// The bundle includes the private key, the full certificate chain,
   /// and the public key.
   pub async fn retrieve_bundle(&self) -> Result<SslBundleResponse> {
-    let path = format!("{}{}", endpoints::SSL_RETRIEVE_BUNDLE, self.domain);
+    let path = format!("{}{}", endpoints::SSL_RETRIEVE_BUNDLE, segment(self.domain));
     self.client.post(&path, &self.client.auth).await
   }
 }

@@ -2,7 +2,7 @@
 
 use self::types::*;
 use super::client::Porkbun;
-use crate::Result;
+use crate::{Result, http::segment};
 use serde::Serialize;
 
 pub mod types;
@@ -21,14 +21,14 @@ impl<'a> LinkInBio<'a> {
   }
 
   async fn change<B: Serialize>(&self, operation: &str, body: &B) -> Result<LinkInBioPage> {
-    let path = format!("/linkinbio/{operation}/{}", self.domain);
+    let path = format!("/linkinbio/{operation}/{}", segment(self.domain));
     let response: PageResponse = self.client.write(&path, body).await?;
     Ok(response.link_in_bio)
   }
 
   /// Retrieves the page.
   pub async fn get(&self) -> Result<LinkInBioPage> {
-    let path = format!("/linkinbio/get/{}", self.domain);
+    let path = format!("/linkinbio/get/{}", segment(self.domain));
     let response: PageResponse = self.client.get(&path, &[]).await?;
     Ok(response.link_in_bio)
   }
@@ -54,13 +54,13 @@ impl<'a> LinkInBio<'a> {
   /// # Arguments
   /// * `position` - "top" or "bottom".
   pub async fn add_link(&self, link: &LinkOptions<'_>, position: Option<&str>) -> Result<LinkResponse> {
-    let path = format!("/linkinbio/addLink/{}", self.domain);
+    let path = format!("/linkinbio/addLink/{}", segment(self.domain));
     self.client.write(&path, &AddLinkBody { link, position }).await
   }
 
   /// Changes a link. Unset fields keep their value.
   pub async fn edit_link(&self, id: i64, link: &LinkOptions<'_>) -> Result<LinkResponse> {
-    let path = format!("/linkinbio/editLink/{}", self.domain);
+    let path = format!("/linkinbio/editLink/{}", segment(self.domain));
     self.client.write(&path, &EditLinkBody { id, link }).await
   }
 

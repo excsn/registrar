@@ -76,7 +76,7 @@ async fn record_with_null_prio_is_read() {
 async fn message_of_a_4xx_response_is_kept() {
   let server = FakeServer::start(&[(400, r#"{"status":"ERROR","message":"Invalid domain.","code":"INVALID_DOMAIN"}"#)]);
   match client(&server).ping().await {
-    Err(Error::Api(message)) => assert_eq!(message, "Invalid domain."),
+    Err(Error::Api(error)) => assert_eq!(error.message, "Invalid domain."),
     other => panic!("expected an API error, got {other:?}"),
   }
 }
@@ -487,7 +487,7 @@ async fn dry_run_never_sends_a_write_that_cannot_be_rehearsed() {
 async fn dry_run_returns_the_api_error() {
   let server = FakeServer::start(&[(400, r#"{"status":"ERROR","message":"no such record"}"#)]);
   let result = client(&server).dry_run(|c| async move { c.dns("a.com").delete_record_by_id(7).await }).await;
-  assert!(matches!(&result, Err(Error::Api(m)) if m == "no such record"), "{result:?}");
+  assert!(matches!(&result, Err(Error::Api(e)) if e.message == "no such record"), "{result:?}");
 }
 
 #[tokio::test]
@@ -530,3 +530,53 @@ operation!(create_dnssec, "dnsCreateDnssecRecord", "POST" "/dns/createDnssecReco
   Some(json!({"keyTag": "1", "alg": "13", "digestType": "2", "digest": "ab", "keyDataPubKey": "key"})),
   |c| async move { c.dns("example.com").create_dnssec_record(&ds_record()).await });
 operation!(delete_dnssec, "dnsDeleteDnssecRecord", "POST" "/dns/deleteDnssecRecord/example.com/1", Some(json!({})), |c| async move { c.dns("example.com").delete_dnssec_record("1").await });
+
+#[tokio::test]
+async fn names_are_escaped_in_the_path() {
+  for (name, sent) in [("#x", "%23x"), ("?x", "%3Fx"), ("a/b", "a%2Fb"), ("a b", "a%20b"), ("..", "%2E%2E"), ("*", "*"), ("_dmarc.www", "_dmarc.www")] {
+    let server = FakeServer::start(&[(200, r#"{"status":"SUCCESS"}"#)]);
+    client(&server).dns("a.com").delete_records_by_name_type("TXT", name).await.unwrap();
+    assert_eq!(server.requests()[0].path, format!("/dns/deleteByNameType/a.com/TXT/{sent}"));
+  }
+  let server = FakeServer::start(&[(200, r#"{"status":"SUCCESS"}"#)]);
+  client(&server).domain("a.com/ns1?").delete_glue_record("ns2").await.unwrap();
+  assert_eq!(server.requests()[0].path, "/domain/deleteGlue/a.com%2Fns1%3F/ns2");
+}
+
+#[tokio::test]
+async fn redirects_are_not_followed() {
+  for status in [301, 302, 307, 308] {
+    let other = FakeServer::start(&[(200, r#"{"status":"SUCCESS","yourIp":"192.0.2.1"}"#), (200, r#"{"status":"SUCCESS","eventTypes":[]}"#)]);
+    let location = format!("Location: {}/x\r\n", other.url);
+    let server = FakeServer::start_with_headers(&[(status, &location, ""), (status, &location, "")]);
+    let client = client(&server);
+    assert!(client.ping().await.is_err());
+    assert!(client.webhooks().event_types().await.is_err());
+    assert_eq!(other.requests().len(), 0, "{status}");
+  }
+}
+
+#[tokio::test]
+async fn a_server_that_never_answers_times_out() {
+  let silent = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+  let client = Porkbun::with_base_url(format!("http://{}", silent.local_addr().unwrap()), "k".to_string(), "s".to_string());
+  assert!(format!("{client:?}").contains("timeout: 120s"));
+  let client = client.with_timeout(std::time::Duration::from_millis(200));
+  let result = tokio::time::timeout(std::time::Duration::from_secs(5), client.ping()).await;
+  assert!(matches!(result, Ok(Err(Error::Http(fibre_http::Error::Timeout)))), "{result:?}");
+}
+
+#[tokio::test]
+async fn api_errors_carry_status_code_and_retry_delay() {
+  let body = r#"{"status":"ERROR","code":"RATE_LIMIT_EXCEEDED","message":"slow down"}"#;
+  let server = FakeServer::start_with_headers(&[(429, "Retry-After: 7\r\n", body), (200, "", body)]);
+  for (status, wait) in [(429, Some(7)), (200, None)] {
+    match client(&server).ping().await {
+      Err(Error::Api(error)) => {
+        assert_eq!((error.status, error.code.as_deref(), error.message.as_str()), (status, Some("RATE_LIMIT_EXCEEDED"), "slow down"));
+        assert_eq!(error.retry_after.map(|wait| wait.as_secs()), wait);
+      }
+      other => panic!("expected an API error, got {other:?}"),
+    }
+  }
+}

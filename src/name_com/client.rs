@@ -16,10 +16,10 @@ use super::{
   url_forwarding::UrlForwardingClient,
   vanity_ns::VanityNameserverClient,
 };
-use crate::{Error, Result, redact::Redacted};
+use crate::{ApiError, Error, Result, http, redact::Redacted};
 use fibre_http::{Async, AsyncBody, AsyncClient as HttpClient, RequestBuilder, Response};
 use serde::{Serialize, de::DeserializeOwned};
-use std::fmt;
+use std::{fmt, time::Duration};
 
 /// The primary client for interacting with the Name.com Core V1 API.
 ///
@@ -30,6 +30,7 @@ use std::fmt;
 #[derive(Clone)]
 pub struct NameDotCom {
   http_client: HttpClient,
+  timeout: Duration,
   host: String,
   username: String,
   token: String,
@@ -41,6 +42,7 @@ impl fmt::Debug for NameDotCom {
       .field("host", &self.host)
       .field("username", &Redacted)
       .field("token", &Redacted)
+      .field("timeout", &self.timeout)
       .finish_non_exhaustive()
   }
 }
@@ -66,22 +68,24 @@ impl NameDotCom {
       host,
       username,
       token,
-      http_client: HttpClient::new(),
+      http_client: http::client(),
+      timeout: http::DEFAULT_TIMEOUT,
     }
   }
 
   /// A simple endpoint to test connectivity to the Name.com API server.
   pub async fn hello(&self) -> Result<Hello> {
-    let url = format!("{}{}", self.host, endpoints::HELLO);
-    // Add the required authentication call
-    let response = self
-      .http_client
-      .get(&url)
-      .basic_auth(&self.username, Some(&self.token))
-      .send()
-      .await?;
-    // Use the handler designated for responses with bodies.
-    Self::handle_response_with_body(response).await
+    self.get(endpoints::HELLO).await
+  }
+
+  /// Returns a client that gives up on a call after `timeout`, response included. The default is 2 minutes.
+  ///
+  /// A write that times out may still have been carried out.
+  pub fn with_timeout(&self, timeout: Duration) -> Self {
+    Self {
+      timeout,
+      ..self.clone()
+    }
   }
 
   // --- Sub-Client Constructors ---\
@@ -136,7 +140,7 @@ impl NameDotCom {
   // --- Internal HTTP Helpers ---
 
   fn authorized(&self, request: RequestBuilder<Async>) -> RequestBuilder<Async> {
-    request.basic_auth(&self.username, Some(&self.token))
+    request.basic_auth(&self.username, Some(&self.token)).timeout(self.timeout)
   }
 
   fn url(&self, path: &str) -> String {
@@ -247,11 +251,18 @@ impl NameDotCom {
 
   /// Helper to build an `Error::Api` from an error response body.
   async fn build_api_error(response: Response<AsyncBody>) -> Error {
-    let error_text = response.text().await.unwrap_or_else(|e| e.to_string());
-    if let Ok(api_error) = serde_json::from_str::<ErrorResponse>(&error_text) {
-      Error::Api(api_error.message)
-    } else {
-      Error::Api(error_text)
-    }
+    let status = response.status().as_u16();
+    let retry_after = http::retry_after(&response);
+    let text = response.text().await.unwrap_or_else(|e| e.to_string());
+    let message = match serde_json::from_str::<ErrorResponse>(&text) {
+      Ok(error) => error.message,
+      Err(_) => text,
+    };
+    Error::Api(ApiError {
+      status,
+      code: None,
+      message,
+      retry_after,
+    })
   }
 }

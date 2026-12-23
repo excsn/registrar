@@ -5,7 +5,7 @@ use self::types::{
   ListTransfersResponse, Transfer, TransferEligibility,
 };
 use super::{client::NameDotCom, domain::types::Domain, endpoints, types::Empty};
-use crate::Result;
+use crate::{Result, http::segment};
 
 pub mod types;
 
@@ -32,7 +32,7 @@ impl<'a> TransfersClient<'a> {
 
   /// Retrieves the state of one transfer.
   pub async fn get(&self, domain_name: &str) -> Result<Transfer> {
-    self.client.get(&format!("{}/{}", endpoints::CORE_V1_TRANSFERS, domain_name)).await
+    self.client.get(&format!("{}/{}", endpoints::CORE_V1_TRANSFERS, segment(domain_name))).await
   }
 
   /// Starts a transfer from another registrar.
@@ -45,7 +45,7 @@ impl<'a> TransfersClient<'a> {
     let path = format!(
       "{}/{}{}",
       endpoints::CORE_V1_TRANSFERS,
-      domain_name,
+      segment(domain_name),
       endpoints::CORE_V1_ACTION_CANCEL
     );
     self.client.post(&path, Empty {}).await
@@ -56,7 +56,7 @@ impl<'a> TransfersClient<'a> {
     let path = format!(
       "{}/{}{}",
       endpoints::CORE_V1_TRANSFERS_EXTERNAL_OUT_PREFIX,
-      domain_name,
+      segment(domain_name),
       endpoints::CORE_V1_ACTION_CANCEL
     );
     self.client.post(&path, Empty {}).await
@@ -69,7 +69,7 @@ impl<'a> TransfersClient<'a> {
 
   /// Checks whether a domain is at name.com and can be moved between name.com accounts.
   pub async fn eligibility(&self, domain_name: &str) -> Result<TransferEligibility> {
-    let path = format!("{}/{}", endpoints::CORE_V1_TRANSFERS_ELIGIBILITY_PREFIX, domain_name);
+    let path = format!("{}/{}", endpoints::CORE_V1_TRANSFERS_ELIGIBILITY_PREFIX, segment(domain_name));
     self.client.get(&path).await
   }
 }

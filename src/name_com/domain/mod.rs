@@ -9,7 +9,7 @@ use self::types::{
   UpdateDomainPayload, ZoneCheckRequest, ZoneCheckResponse,
 };
 use super::{client::NameDotCom, endpoints};
-use crate::Result;
+use crate::{Result, http::segment};
 
 // Re-export the public types for this module.
 pub mod types;
@@ -122,7 +122,7 @@ pub struct DomainClient<'a> {
 
 impl<'a> DomainClient<'a> {
   fn action(&self, action: &str) -> String {
-    format!("{}/{}{}", endpoints::CORE_V1_DOMAINS_PREFIX, self.domain_name, action)
+    format!("{}/{}{}", endpoints::CORE_V1_DOMAINS_PREFIX, segment(self.domain_name), action)
   }
 
   /// Retrieves the prices of the domain for a term of `years`.
@@ -160,13 +160,13 @@ impl<'a> DomainClient<'a> {
 
   /// Retrieves the details for this specific domain.
   pub async fn get(&self) -> Result<Domain> {
-    let path = format!("{}/{}", endpoints::CORE_V1_DOMAINS_PREFIX, self.domain_name);
+    let path = format!("{}/{}", endpoints::CORE_V1_DOMAINS_PREFIX, segment(self.domain_name));
     self.client.get(&path).await
   }
 
   /// Updates the autorenew, privacy, or lock status for the domain.
   pub async fn update(&self, payload: UpdateDomainPayload) -> Result<Domain> {
-    let path = format!("{}/{}", endpoints::CORE_V1_DOMAINS_PREFIX, self.domain_name);
+    let path = format!("{}/{}", endpoints::CORE_V1_DOMAINS_PREFIX, segment(self.domain_name));
     self.client.patch(&path, payload).await
   }
 
@@ -175,7 +175,7 @@ impl<'a> DomainClient<'a> {
     let path = format!(
       "{}/{}{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_ACTION_GET_AUTH_CODE
     );
     let response: GetAuthCodeResponse = self.client.get(&path).await?;
@@ -187,7 +187,7 @@ impl<'a> DomainClient<'a> {
     let path = format!(
       "{}/{}{}",
       endpoints::CORE_V1_DOMAINS_PREFIX,
-      self.domain_name,
+      segment(self.domain_name),
       endpoints::CORE_V1_ACTION_SET_NAMESERVERS
     );
     let body = SetNameserversRequest {

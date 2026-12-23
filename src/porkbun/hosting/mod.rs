@@ -5,7 +5,7 @@ use super::{
   client::Porkbun,
   types::{Empty, StatusResponse, push_query},
 };
-use crate::Result;
+use crate::{Result, http::segment};
 
 pub mod types;
 
@@ -23,7 +23,7 @@ impl<'a> Hosting<'a> {
   }
 
   fn path(&self, operation: &str) -> String {
-    format!("/hosting/{operation}/{}", self.domain)
+    format!("/hosting/{operation}/{}", segment(self.domain))
   }
 
   // --- Plan ---

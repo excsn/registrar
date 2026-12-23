@@ -124,6 +124,9 @@ pub enum WebhookEvent {
   DomainRegistryComplianceNotice(Box<RegistryComplianceNotice>),
   #[serde(rename = "domain.expiration", rename_all = "camelCase")]
   DomainExpiration { domain_name: String, expiration_date: String },
+  /// An event this crate does not know. Its name and fields are in the body you received.
+  #[serde(other)]
+  Unknown,
 }
 
 /// A contact's verification state.

@@ -2,7 +2,7 @@
 
 use self::types::{DomainClaims, DomainClaimsRequest, TldRequirements};
 use super::{client::NameDotCom, endpoints};
-use crate::Result;
+use crate::{Result, http::segment};
 
 pub mod types;
 
@@ -20,13 +20,13 @@ impl<'a> DomainInfoClient<'a> {
 
   /// Retrieves what a TLD supports and what it requires to register a domain.
   pub async fn requirements(&self, tld: &str) -> Result<TldRequirements> {
-    let path = format!("{}/{}", endpoints::CORE_V1_TLD_REQUIREMENTS_PREFIX, tld);
+    let path = format!("{}/{}", endpoints::CORE_V1_TLD_REQUIREMENTS_PREFIX, segment(tld));
     self.client.get(&path).await
   }
 
   /// Retrieves a TLD's registration requirements as a JSON Schema (Draft 7) document.
   pub async fn requirements_schema(&self, tld: &str) -> Result<serde_json::Value> {
-    let path = format!("{}/{}", endpoints::CORE_V1_TLD_REQUIREMENTS_V2_PREFIX, tld);
+    let path = format!("{}/{}", endpoints::CORE_V1_TLD_REQUIREMENTS_V2_PREFIX, segment(tld));
     self.client.get(&path).await
   }
 
@@ -36,7 +36,7 @@ impl<'a> DomainInfoClient<'a> {
   /// * `domain_name` - The domain to check.
   /// * `purchase_type` - "registration", "landrush_eap", "landrush_auction_a" or "landrush_reserve_a".
   pub async fn claims(&self, domain_name: &str, purchase_type: Option<&str>) -> Result<DomainClaims> {
-    let path = format!("{}/{}", endpoints::CORE_V1_DOMAIN_CLAIMS_PREFIX, domain_name);
+    let path = format!("{}/{}", endpoints::CORE_V1_DOMAIN_CLAIMS_PREFIX, segment(domain_name));
     self.client.post(&path, DomainClaimsRequest { purchase_type }).await
   }
 }

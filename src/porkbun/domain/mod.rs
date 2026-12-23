@@ -10,7 +10,7 @@ use super::{
   },
   types::{Agreed, DryRun, Empty, StatusResponse},
 };
-use crate::Result;
+use crate::{Result, http::segment};
 use std::net::IpAddr;
 
 // Re-export the public types for this module to be used in `porkbun/mod.rs`
@@ -35,7 +35,7 @@ impl<'a> Domain<'a> {
   /// # Arguments
   /// * `nameservers` - A slice of nameserver hostnames (e.g., `&["ns1.example.com"]`).
   pub async fn update_nameservers(&self, nameservers: &[&str]) -> Result<StatusResponse> {
-    let path = format!("{}{}", endpoints::DOMAIN_UPDATE_NS, self.domain);
+    let path = format!("{}{}", endpoints::DOMAIN_UPDATE_NS, segment(self.domain));
     let body = NameserverUpdateRequest {
       auth: self.client.auth.clone(),
       ns: nameservers,
@@ -45,7 +45,7 @@ impl<'a> Domain<'a> {
 
   /// Retrieves the authoritative nameservers for the domain.
   pub async fn get_nameservers(&self) -> Result<NameserverListResponse> {
-    let path = format!("{}{}", endpoints::DOMAIN_GET_NS, self.domain);
+    let path = format!("{}{}", endpoints::DOMAIN_GET_NS, segment(self.domain));
     self.client.post(&path, &self.client.auth).await
   }
 
@@ -80,7 +80,7 @@ impl<'a> Domain<'a> {
   /// # Arguments
   /// * `options` - A reference to a `UrlForwardRecord` containing all configuration.
   pub async fn add_url_forward(&self, options: &UrlForwardRecord) -> Result<StatusResponse> {
-    let path = format!("{}{}", endpoints::DOMAIN_ADD_URL_FORWARD, self.domain);
+    let path = format!("{}{}", endpoints::DOMAIN_ADD_URL_FORWARD, segment(self.domain));
     let body = UrlForwardCreateRequest {
       auth: self.client.auth.clone(),
       subdomain: if options.subdomain.is_empty() {
@@ -99,7 +99,7 @@ impl<'a> Domain<'a> {
 
   /// Retrieves all URL forwarding records for the domain.
   pub async fn get_url_forwarding(&self) -> Result<Vec<UrlForwardRecord>> {
-    let path = format!("{}{}", endpoints::DOMAIN_GET_URL_FORWARDING, self.domain);
+    let path = format!("{}{}", endpoints::DOMAIN_GET_URL_FORWARDING, segment(self.domain));
     let response: UrlForwardListResponse = self.client.post(&path, &self.client.auth).await?;
     Ok(response.forwards)
   }
@@ -109,13 +109,13 @@ impl<'a> Domain<'a> {
   /// # Arguments
   /// * `record_id` - The numeric ID of the URL forward record to delete.
   pub async fn delete_url_forward(&self, record_id: u64) -> Result<StatusResponse> {
-    let path = format!("{}{}/{}", endpoints::DOMAIN_DELETE_URL_FORWARD, self.domain, record_id);
+    let path = format!("{}{}/{}", endpoints::DOMAIN_DELETE_URL_FORWARD, segment(self.domain), record_id);
     self.client.write_only(&path, &Empty {}).await
   }
 
   /// Checks the availability of the domain.
   pub async fn check(&self) -> Result<DomainCheckResponse> {
-    let path = format!("{}{}", endpoints::DOMAIN_CHECK, self.domain);
+    let path = format!("{}{}", endpoints::DOMAIN_CHECK, segment(self.domain));
     self.client.post(&path, &self.client.auth).await
   }
 
@@ -125,7 +125,7 @@ impl<'a> Domain<'a> {
   /// * `subdomain` - The host part of the glue record (e.g., "ns1").
   /// * `ips` - A slice of IP addresses (v4 or v6) for the glue record.
   pub async fn create_glue_record(&self, subdomain: &str, ips: &[IpAddr]) -> Result<StatusResponse> {
-    let path = format!("{}{}/{}", endpoints::DOMAIN_CREATE_GLUE, self.domain, subdomain);
+    let path = format!("{}{}/{}", endpoints::DOMAIN_CREATE_GLUE, segment(self.domain), segment(subdomain));
     let body = GlueRecordRequest {
       auth: self.client.auth.clone(),
       ips: ips.to_vec(),
@@ -139,7 +139,7 @@ impl<'a> Domain<'a> {
   /// * `subdomain` - The host part of the glue record to update.
   /// * `ips` - The new slice of IP addresses for the glue record.
   pub async fn update_glue_record(&self, subdomain: &str, ips: &[IpAddr]) -> Result<StatusResponse> {
-    let path = format!("{}{}/{}", endpoints::DOMAIN_UPDATE_GLUE, self.domain, subdomain);
+    let path = format!("{}{}/{}", endpoints::DOMAIN_UPDATE_GLUE, segment(self.domain), segment(subdomain));
     let body = GlueRecordRequest {
       auth: self.client.auth.clone(),
       ips: ips.to_vec(),
@@ -152,13 +152,13 @@ impl<'a> Domain<'a> {
   /// # Arguments
   /// * `subdomain` - The host part of the glue record to delete.
   pub async fn delete_glue_record(&self, subdomain: &str) -> Result<StatusResponse> {
-    let path = format!("{}{}/{}", endpoints::DOMAIN_DELETE_GLUE, self.domain, subdomain);
+    let path = format!("{}{}/{}", endpoints::DOMAIN_DELETE_GLUE, segment(self.domain), segment(subdomain));
     self.client.write_only(&path, &Empty {}).await
   }
 
   /// Retrieves all glue records for the domain.
   pub async fn get_glue_records(&self) -> Result<Vec<(String, GlueRecordIps)>> {
-    let path = format!("{}{}", endpoints::DOMAIN_GET_GLUE, self.domain);
+    let path = format!("{}{}", endpoints::DOMAIN_GET_GLUE, segment(self.domain));
     let response: GlueRecordListResponse = self.client.post(&path, &self.client.auth).await?;
     Ok(response.hosts)
   }
@@ -166,7 +166,7 @@ impl<'a> Domain<'a> {
   /// Retrieves the details of the domain.
   pub async fn get(&self) -> Result<DomainInfo> {
     let query = [("includeLabels", "yes".to_string())];
-    let response: DomainResponse = self.client.get(&format!("/domain/get/{}", self.domain), &query).await?;
+    let response: DomainResponse = self.client.get(&format!("/domain/get/{}", segment(self.domain)), &query).await?;
     Ok(response.domain)
   }
 
@@ -174,7 +174,7 @@ impl<'a> Domain<'a> {
   pub async fn register(&self, options: &RegisterOptions<'_>) -> Result<DomainOrder> {
     self
       .client
-      .write_agreed(&format!("/domain/create/{}", self.domain), options)
+      .write_agreed(&format!("/domain/create/{}", segment(self.domain)), options)
       .await
   }
 
@@ -191,7 +191,7 @@ impl<'a> Domain<'a> {
   pub async fn renew(&self, options: &RenewOptions<'_>) -> Result<DomainOrder> {
     self
       .client
-      .write(&format!("/domain/renew/{}", self.domain), options)
+      .write(&format!("/domain/renew/{}", segment(self.domain)), options)
       .await
   }
 
@@ -204,7 +204,7 @@ impl<'a> Domain<'a> {
   pub async fn transfer(&self, options: &TransferOptions<'_>) -> Result<DomainOrder> {
     self
       .client
-      .write(&format!("/domain/transfer/{}", self.domain), options)
+      .write(&format!("/domain/transfer/{}", segment(self.domain)), options)
       .await
   }
 
@@ -217,7 +217,7 @@ impl<'a> Domain<'a> {
     let body = DryRun { dry_run: true, body };
     self
       .client
-      .post_authed(&format!("/domain/{operation}/{}", self.domain), &body)
+      .post_authed(&format!("/domain/{operation}/{}", segment(self.domain)), &body)
       .await
   }
 
@@ -225,7 +225,7 @@ impl<'a> Domain<'a> {
   pub async fn transfer_status(&self) -> Result<Transfer> {
     let response: TransferResponse = self
       .client
-      .get(&format!("/domain/getTransfer/{}", self.domain), &[])
+      .get(&format!("/domain/getTransfer/{}", segment(self.domain)), &[])
       .await?;
     Ok(response.transfer)
   }
@@ -234,7 +234,7 @@ impl<'a> Domain<'a> {
   pub async fn transfer_setup(&self) -> Result<TransferSetup> {
     self
       .client
-      .get(&format!("/domain/getTransferSetup/{}", self.domain), &[])
+      .get(&format!("/domain/getTransferSetup/{}", segment(self.domain)), &[])
       .await
   }
 
@@ -242,7 +242,7 @@ impl<'a> Domain<'a> {
   pub async fn prepare_transfer(&self) -> Result<TransferPreparation> {
     self
       .client
-      .write(&format!("/domain/prepareTransfer/{}", self.domain), &Empty {})
+      .write(&format!("/domain/prepareTransfer/{}", segment(self.domain)), &Empty {})
       .await
   }
 
@@ -253,7 +253,7 @@ impl<'a> Domain<'a> {
   pub async fn start_transfer(&self, force: bool) -> Result<StatusResponse> {
     self
       .client
-      .write(&format!("/domain/startTransfer/{}", self.domain), &StartTransferBody { force })
+      .write(&format!("/domain/startTransfer/{}", segment(self.domain)), &StartTransferBody { force })
       .await
   }
 
@@ -261,13 +261,13 @@ impl<'a> Domain<'a> {
   pub async fn cancel_transfer(&self) -> Result<TransferCancellation> {
     self
       .client
-      .write(&format!("/domain/cancelTransfer/{}", self.domain), &Empty {})
+      .write(&format!("/domain/cancelTransfer/{}", segment(self.domain)), &Empty {})
       .await
   }
 
   /// Replaces the auth code of the domain's transfer.
   pub async fn update_transfer_auth_code(&self, auth_code: &str) -> Result<TransferAuthCodeUpdate> {
-    let path = format!("/domain/updateTransferAuthCode/{}", self.domain);
+    let path = format!("/domain/updateTransferAuthCode/{}", segment(self.domain));
     self.client.write(&path, &AuthCodeBody { auth_code }).await
   }
 
@@ -279,7 +279,7 @@ impl<'a> Domain<'a> {
     };
     self
       .client
-      .write_only(&format!("/domain/updateAutoRenew/{}", self.domain), &body)
+      .write_only(&format!("/domain/updateAutoRenew/{}", segment(self.domain)), &body)
       .await
   }
 
@@ -287,7 +287,7 @@ impl<'a> Domain<'a> {
   pub async fn contacts(&self) -> Result<Contacts> {
     let response: ContactsResponse = self
       .client
-      .get(&format!("/domain/getContacts/{}", self.domain), &[])
+      .get(&format!("/domain/getContacts/{}", segment(self.domain)), &[])
       .await?;
     Ok(response.contacts)
   }
@@ -296,7 +296,7 @@ impl<'a> Domain<'a> {
   pub async fn update_contacts(&self, options: &UpdateContactsOptions<'_>) -> Result<UpdateContactsResponse> {
     self
       .client
-      .write(&format!("/domain/updateContacts/{}", self.domain), options)
+      .write(&format!("/domain/updateContacts/{}", segment(self.domain)), options)
       .await
   }
 }

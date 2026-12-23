@@ -327,6 +327,7 @@ Async clients for the Porkbun v3 and Name.com Core domain registrar APIs.
 * [7. Error Handling](#7-error-handling)
   * [`registrar::Result`](#registrarresult)
   * [`registrar::Error`](#registrarerror)
+  * [`registrar::ApiError`](#registrarapierror)
 
 ## 1. Porkbun Client
 
@@ -366,6 +367,7 @@ The client for the Porkbun v3 API. It holds the credentials and an HTTP client. 
   * `domain` - The domain name whose page you want to manage.
 * `pub fn agents(&self) -> Agents<'_>`: Access AI agent names (ANS).
 * `pub fn mock(&self) -> Mock<'_>`: Access the mock server.
+* `pub fn with_timeout(&self, timeout: Duration) -> Self`: Returns a client that gives up on a call after `timeout`, response included. The default is 2 minutes. A write that times out may still have been carried out.
 * `pub fn with_idempotency_key(&self, key: impl Into<String>) -> Self`: Returns a client that sends `key` with every write. Repeating a write with the same key within 24 hours returns the first response instead of doing it again. Use a new key for each write: the API rejects a key it has seen with a different body.
 * `pub async fn dry_run<T, F, Fut>(&self, call: F) -> Result<DryRunPreview> where F: FnOnce(Self) -> Fut, Fut: Future<Output = Result<T>>`: Asks what a write would do without doing it. `call` gets a client whose first write is sent as a dry run. Use only that client inside `call`. A write that has no dry run is not sent and gives `Error::NoDryRun`.
 
@@ -2982,6 +2984,7 @@ The client for the Name.com Core API. It holds the credentials and an HTTP clien
   * `username: String`: Your Name.com account username.
   * `token: String`: Your Name.com API token.
 * `pub async fn hello(&self) -> Result<Hello>`: A simple endpoint to test connectivity to the Name.com API server and confirm authentication is working.
+* `pub fn with_timeout(&self, timeout: Duration) -> Self`: Returns a client that gives up on a call after `timeout`, response included. The default is 2 minutes. A write that times out may still have been carried out.
 * `pub fn domains<'a>(&'a self) -> DomainsClient<'a>`: Returns a client for performing general domain actions, such as listing all domains or checking availability.
 * `pub fn dns<'a>(&'a self, domain_name: &'a str) -> DnsClient<'a>`: Returns a client for managing DNS and DNSSEC records for a specific domain.
   * `domain_name: &'a str`: The domain name to operate on (e.g., "example.org").
@@ -3573,6 +3576,7 @@ Provides access to Vanity Nameserver functionality for a specific domain. Create
 * `DomainRegistryRejection { domain_name: String, order_id: i32, order_item_id: i32, occurred_at: String, reason: Option<String> }`
 * `DomainRegistryComplianceNotice(Box<RegistryComplianceNotice>)`
 * `DomainExpiration { domain_name: String, expiration_date: String }`
+* `Unknown`: An event this crate does not know. Its name and fields are in the body you received.
 
 ### `name_com::notifications::types::ContactVerificationStatus`
 
@@ -3818,7 +3822,16 @@ Provides access to Vanity Nameserver functionality for a specific domain. Create
 
 `pub enum Error`: The error of both clients.
 
-* `Http(fibre_http::Error)`: The request failed or the provider answered with a failing status and no message.
+* `Http(fibre_http::Error)`: The request failed or timed out. Porkbun answers with a failing status and no message also give this.
 * `Json(serde_json::Error)`: A request could not be written as JSON or a response could not be read.
-* `Api(String)`: The provider answered with an error message, with any HTTP status. Holds the message as the provider sent it.
+* `Api(ApiError)`: The provider answered with an error.
 * `NoDryRun(String)`: A call inside `porkbun::Porkbun::dry_run` has no dry run and was not sent. Holds its path. Requires the `porkbun` feature.
+
+### `registrar::ApiError`
+
+`pub struct ApiError`: An error a provider answered with. `Display` shows the message.
+
+* `pub status: u16`: The HTTP status. Porkbun can report an error with status 200.
+* `pub code: Option<String>`: Porkbun's name for the error, such as "INVALID_DOMAIN". Name.com sends none.
+* `pub message: String`: The message as the provider sent it.
+* `pub retry_after: Option<Duration>`: How long to wait before trying again, when the provider says so.

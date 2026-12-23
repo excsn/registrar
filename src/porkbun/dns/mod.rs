@@ -9,7 +9,7 @@ use super::{
   endpoints,
   types::{Empty, StatusResponse},
 };
-use crate::{porkbun::dns::types::{DnsRecordCreateOptions, DnsRecordEditOptions}, Result};
+use crate::{http::segment, porkbun::dns::types::{DnsRecordCreateOptions, DnsRecordEditOptions}, Result};
 
 // Re-export the public types for this module to be used in `porkbun/mod.rs`
 pub mod types;
@@ -33,7 +33,7 @@ impl<'a> Dns<'a> {
   /// # Arguments
   /// * `options` - A struct containing all configuration for the new record.
   pub async fn create_record(&self, options: DnsRecordCreateOptions<'_>) -> Result<DnsRecordCreateResponse> {
-    let path = format!("{}{}", endpoints::DNS_CREATE, self.domain);
+    let path = format!("{}{}", endpoints::DNS_CREATE, segment(self.domain));
     // Build the internal request struct using the user's options and the client's auth.
     let body = DnsRecordCreateRequest {
       auth: self.client.auth.clone(),
@@ -53,7 +53,7 @@ impl<'a> Dns<'a> {
   /// * `record_id` - The numeric ID of the DNS record to edit.
   /// * `options` - A struct containing the fields to change.
   pub async fn edit_record_by_id(&self, record_id: u64, options: DnsRecordEditOptions<'_>) -> Result<StatusResponse> {
-    let path = format!("{}{}/{}", endpoints::DNS_EDIT_BY_ID, self.domain, record_id);
+    let path = format!("{}{}/{}", endpoints::DNS_EDIT_BY_ID, segment(self.domain), record_id);
     // Build the internal request struct using the user's options.
     let body = DnsRecordEditRequest {
       auth: self.client.auth.clone(),
@@ -72,13 +72,13 @@ impl<'a> Dns<'a> {
   /// # Arguments
   /// * `record_id` - The numeric ID of the record to delete.
   pub async fn delete_record_by_id(&self, record_id: u64) -> Result<StatusResponse> {
-    let path = format!("{}{}/{}", endpoints::DNS_DELETE_BY_ID, self.domain, record_id);
+    let path = format!("{}{}/{}", endpoints::DNS_DELETE_BY_ID, segment(self.domain), record_id);
     self.client.write(&path, &Empty {}).await
   }
 
   /// Retrieves all DNS records for the domain.
   pub async fn retrieve_all_records(&self) -> Result<Vec<DnsRecord>> {
-    let path = format!("{}{}", endpoints::DNS_RETRIEVE_BY_DOMAIN, self.domain);
+    let path = format!("{}{}", endpoints::DNS_RETRIEVE_BY_DOMAIN, segment(self.domain));
     let response: DnsRecordListResponse = self.client.post(&path, &self.client.auth).await?;
     Ok(response.records)
   }
@@ -90,7 +90,7 @@ impl<'a> Dns<'a> {
   /// # Arguments
   /// * `record_id` - The numeric ID of the record to retrieve.
   pub async fn retrieve_record_by_id(&self, record_id: u64) -> Result<Option<DnsRecord>> {
-    let path = format!("{}{}/{}", endpoints::DNS_RETRIEVE_BY_DOMAIN, self.domain, record_id);
+    let path = format!("{}{}/{}", endpoints::DNS_RETRIEVE_BY_DOMAIN, segment(self.domain), record_id);
     let response: DnsRecordListResponse = self.client.post(&path, &self.client.auth).await?;
     Ok(response.records.into_iter().next())
   }
@@ -101,16 +101,7 @@ impl<'a> Dns<'a> {
   /// * `record_type` - The type of records to retrieve (e.g., "A", "CNAME").
   /// * `subdomain` - The subdomain to match. Use an empty string for the root domain.
   pub async fn retrieve_records_by_name_type(&self, record_type: &str, subdomain: &str) -> Result<Vec<DnsRecord>> {
-    let mut path = format!(
-      "{}{}/{}",
-      endpoints::DNS_RETRIEVE_BY_NAME_TYPE,
-      self.domain,
-      record_type
-    );
-    if !subdomain.is_empty() {
-      path.push('/');
-      path.push_str(subdomain);
-    }
+    let path = self.name_type_path(endpoints::DNS_RETRIEVE_BY_NAME_TYPE, record_type, subdomain);
     let response: DnsRecordListResponse = self.client.post(&path, &self.client.auth).await?;
     Ok(response.records)
   }
@@ -122,7 +113,7 @@ impl<'a> Dns<'a> {
   /// # Arguments
   /// * `record` - A reference to a `DnssecRecord` struct with the new record's data.
   pub async fn create_dnssec_record(&self, record: &'a DnssecRecord) -> Result<StatusResponse> {
-    let path = format!("{}{}", endpoints::DNSSEC_CREATE, self.domain);
+    let path = format!("{}{}", endpoints::DNSSEC_CREATE, segment(self.domain));
     let body = DnssecCreateRequest {
       auth: self.client.auth.clone(),
       record,
@@ -132,7 +123,7 @@ impl<'a> Dns<'a> {
 
   /// Retrieves all DNSSEC records for the domain from the registry.
   pub async fn get_dnssec_records(&self) -> Result<std::collections::HashMap<String, DnssecRecord>> {
-    let path = format!("{}{}", endpoints::DNSSEC_GET, self.domain);
+    let path = format!("{}{}", endpoints::DNSSEC_GET, segment(self.domain));
     let response: DnssecRecordListResponse = self.client.post(&path, &self.client.auth).await?;
     Ok(response.records)
   }
@@ -142,7 +133,7 @@ impl<'a> Dns<'a> {
   /// # Arguments
   /// * `key_tag` - The key tag of the record to delete.
   pub async fn delete_dnssec_record(&self, key_tag: &str) -> Result<StatusResponse> {
-    let path = format!("{}{}/{}", endpoints::DNSSEC_DELETE, self.domain, key_tag);
+    let path = format!("{}{}/{}", endpoints::DNSSEC_DELETE, segment(self.domain), segment(key_tag));
     self.client.write_only(&path, &Empty {}).await
   }
 
@@ -170,11 +161,11 @@ impl<'a> Dns<'a> {
   }
 
   fn name_type_path(&self, prefix: &str, record_type: &str, subdomain: &str) -> String {
-    let path = format!("{prefix}{}/{record_type}", self.domain);
+    let path = format!("{}{}/{}", prefix, segment(self.domain), segment(record_type));
     if subdomain.is_empty() {
       path
     } else {
-      format!("{path}/{subdomain}")
+      format!("{}/{}", path, segment(subdomain))
     }
   }
 
@@ -184,14 +175,14 @@ impl<'a> Dns<'a> {
   /// * `intent` - "general", "move-nameservers", "transfer-out" or "enable-dnssec".
   pub async fn preflight(&self, intent: Option<&str>) -> Result<types::DnsPreflight> {
     let query: Vec<_> = intent.iter().map(|intent| ("intent", intent.to_string())).collect();
-    self.client.get(&format!("/dns/preflight/{}", self.domain), &query).await
+    self.client.get(&format!("/dns/preflight/{}", segment(self.domain)), &query).await
   }
 
   /// Retrieves the saved states of the zone.
   pub async fn history(&self) -> Result<Vec<types::RestorePoint>> {
     let response: types::DnsHistoryResponse = self
       .client
-      .get(&format!("/dns/history/{}", self.domain), &[])
+      .get(&format!("/dns/history/{}", segment(self.domain)), &[])
       .await?;
     Ok(response.restore_points)
   }
@@ -200,7 +191,7 @@ impl<'a> Dns<'a> {
   pub async fn diff(&self, snapshot_id: i64) -> Result<types::DnsDiff> {
     self
       .client
-      .get(&format!("/dns/diff/{}/{}", self.domain, snapshot_id), &[])
+      .get(&format!("/dns/diff/{}/{}", segment(self.domain), snapshot_id), &[])
       .await
   }
 
@@ -208,13 +199,13 @@ impl<'a> Dns<'a> {
   pub async fn restore(&self, options: &types::DnsRestoreOptions) -> Result<types::DnsRestoreResponse> {
     self
       .client
-      .write(&format!("/dns/restore/{}", self.domain), options)
+      .write(&format!("/dns/restore/{}", segment(self.domain)), options)
       .await
   }
 
   /// Looks up the records the domain publishes now. It cannot find every record.
   pub async fn scan(&self) -> Result<Vec<types::ZoneRecord>> {
-    let response: types::DnsScanResponse = self.client.get(&format!("/dns/scan/{}", self.domain), &[]).await?;
+    let response: types::DnsScanResponse = self.client.get(&format!("/dns/scan/{}", segment(self.domain)), &[]).await?;
     Ok(response.records)
   }
 
@@ -223,7 +214,7 @@ impl<'a> Dns<'a> {
   pub async fn import(&self, records: Option<&[types::ZoneRecord]>) -> Result<types::DnsImportResponse> {
     self
       .client
-      .write(&format!("/dns/import/{}", self.domain), &types::DnsImportBody { records })
+      .write(&format!("/dns/import/{}", segment(self.domain)), &types::DnsImportBody { records })
       .await
   }
 }

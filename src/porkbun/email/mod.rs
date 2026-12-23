@@ -2,7 +2,7 @@
 
 use self::types::*;
 use super::{client::Porkbun, types::StatusResponse};
-use crate::Result;
+use crate::{Result, http::segment};
 
 pub mod types;
 
@@ -21,14 +21,14 @@ impl<'a> Email<'a> {
 
   /// Retrieves the email forwards of the domain.
   pub async fn forwards(&self) -> Result<EmailForwardList> {
-    self.client.get(&format!("/email/getForwards/{}", self.domain), &[]).await
+    self.client.get(&format!("/email/getForwards/{}", segment(self.domain)), &[]).await
   }
 
   /// Adds an email forward. It may replace the domain's MX records.
   pub async fn add_forward(&self, options: &EmailForwardOptions<'_>) -> Result<EmailForwardAdded> {
     self
       .client
-      .write(&format!("/email/addForward/{}", self.domain), options)
+      .write(&format!("/email/addForward/{}", segment(self.domain)), options)
       .await
   }
 
@@ -37,20 +37,20 @@ impl<'a> Email<'a> {
     let body = DeleteForwardBody { address, forward_to };
     self
       .client
-      .write_only(&format!("/email/deleteForward/{}", self.domain), &body)
+      .write_only(&format!("/email/deleteForward/{}", segment(self.domain)), &body)
       .await
   }
 
   /// Retrieves the mailboxes of the domain.
   pub async fn mailboxes(&self) -> Result<MailboxList> {
-    self.client.get(&format!("/email/getMailboxes/{}", self.domain), &[]).await
+    self.client.get(&format!("/email/getMailboxes/{}", segment(self.domain)), &[]).await
   }
 
   /// Sets up a mailbox that has already been paid for.
   pub async fn setup_mailbox(&self, options: &MailboxSetupOptions<'_>) -> Result<MailboxResponse> {
     self
       .client
-      .write(&format!("/email/setupMailbox/{}", self.domain), options)
+      .write(&format!("/email/setupMailbox/{}", segment(self.domain)), options)
       .await
   }
 
@@ -58,7 +58,7 @@ impl<'a> Email<'a> {
   pub async fn create_mailbox(&self, options: &MailboxCreateOptions<'_>) -> Result<MailboxResponse> {
     self
       .client
-      .write_agreed(&format!("/email/createMailbox/{}", self.domain), options)
+      .write_agreed(&format!("/email/createMailbox/{}", segment(self.domain)), options)
       .await
   }
 
@@ -66,7 +66,7 @@ impl<'a> Email<'a> {
   pub async fn renew_mailbox(&self, options: &MailboxRenewOptions<'_>) -> Result<MailboxRenewal> {
     self
       .client
-      .write_agreed(&format!("/email/renewMailbox/{}", self.domain), options)
+      .write_agreed(&format!("/email/renewMailbox/{}", segment(self.domain)), options)
       .await
   }
 

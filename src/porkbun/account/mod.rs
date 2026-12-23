@@ -2,7 +2,7 @@
 
 use self::types::*;
 use super::{client::Porkbun, types::Empty};
-use crate::Result;
+use crate::{Result, http::segment};
 
 pub mod types;
 
@@ -52,7 +52,7 @@ impl<'a> Account<'a> {
   pub async fn topup_crypto_status(&self, checkout_id: &str) -> Result<CryptoTopupStatus> {
     self
       .client
-      .get(&format!("/account/topupCryptoStatus/{checkout_id}"), &[])
+      .get(&format!("/account/topupCryptoStatus/{}", segment(checkout_id)), &[])
       .await
   }
 

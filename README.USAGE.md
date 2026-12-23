@@ -25,6 +25,7 @@ This guide shows how to manage domains, DNS and related services at Porkbun and 
 * [Rehearsing and Repeating Porkbun Writes](#rehearsing-and-repeating-porkbun-writes)
 * [Testing Without a Live Account](#testing-without-a-live-account)
 * [Error Handling](#error-handling)
+  * [Setting a Timeout](#setting-a-timeout)
 
 ## Core Concepts
 
@@ -393,7 +394,7 @@ async fn porkbun(client: &Porkbun) -> registrar::Result<()> {
 }
 ```
 
-`WebhookPayload` reads the body of a Name.com delivery.
+`WebhookPayload` reads the body of a Name.com delivery. An event the crate does not know is read as `WebhookEvent::Unknown`.
 
 ```rust,no_run
 use registrar::name_com::{NameDotCom, notifications::types::WebhookPayload};
@@ -492,7 +493,7 @@ async fn test_clients(user: String, token: String, key: String, secret: String) 
 
 ## Error Handling
 
-Every call returns `registrar::Result<T>`. `Error::Api` holds the provider's message and is the one to show or match on. `Error::NoDryRun` exists only with the `porkbun` feature.
+Every call returns `registrar::Result<T>`. `Error::Api` holds the HTTP status, the provider's message, Porkbun's error code and how long to wait when a rate limit was hit. `Error::NoDryRun` exists only with the `porkbun` feature.
 
 ```rust,no_run
 use registrar::{Error, porkbun::Porkbun};
@@ -500,10 +501,25 @@ use registrar::{Error, porkbun::Porkbun};
 async fn check(client: &Porkbun) {
     match client.ping().await {
         Ok(response) => println!("{}", response.your_ip),
-        Err(Error::Api(message)) => eprintln!("refused: {message}"),
+        Err(Error::Api(error)) if error.status == 429 => eprintln!("wait {:?}", error.retry_after),
+        Err(Error::Api(error)) => eprintln!("refused: {error} ({:?})", error.code),
         Err(Error::Http(error)) => eprintln!("network: {error}"),
         Err(Error::Json(error)) => eprintln!("unexpected response: {error}"),
         Err(Error::NoDryRun(path)) => eprintln!("cannot rehearse {path}"),
     }
+}
+```
+
+### Setting a Timeout
+
+A call gives up after 2 minutes with `Error::Http`. `with_timeout` changes that on both clients. A write that times out may still have been carried out, so check before you repeat it or send an idempotency key.
+
+```rust,no_run
+use registrar::porkbun::Porkbun;
+use std::time::Duration;
+
+async fn quick_check(client: &Porkbun) -> registrar::Result<()> {
+    client.with_timeout(Duration::from_secs(10)).ping().await?;
+    Ok(())
 }
 ```

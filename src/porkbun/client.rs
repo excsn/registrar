@@ -19,15 +19,16 @@ use super::{
   mock::Mock,
   sandbox::Sandbox,
   ssl::Ssl,
-  types::{Agreed, Auth, Authed, DryRun, DryRunPreview, Empty, Envelope, IpResponse, PingResponse, PricingResponse},
+  types::{Agreed, Auth, Authed, DryRun, DryRunPreview, Empty, Envelope, ErrorCode, IpResponse, PingResponse, PricingResponse},
   webhooks::Webhooks,
 };
-use crate::{Error, Result};
+use crate::{ApiError, Error, Result, http};
 use fibre_http::{Async, AsyncClient as HttpClient, RequestBuilder};
 use serde::{Serialize, de::DeserializeOwned};
 use std::{
   fmt,
   sync::{Arc, OnceLock},
+  time::Duration,
 };
 
 /// The primary client for interacting with the Porkbun v3 API.
@@ -39,6 +40,7 @@ use std::{
 #[derive(Clone)]
 pub struct Porkbun {
   http_client: HttpClient,
+  timeout: Duration,
   base_url: String,
   // Authentication details, cloned into each request body.
   pub(super) auth: Auth,
@@ -52,6 +54,7 @@ impl fmt::Debug for Porkbun {
     f.debug_struct("Porkbun")
       .field("base_url", &self.base_url)
       .field("auth", &self.auth)
+      .field("timeout", &self.timeout)
       .finish_non_exhaustive()
   }
 }
@@ -69,7 +72,8 @@ impl Porkbun {
   /// Creates a client for another API address, such as a test server.
   pub fn with_base_url(base_url: String, apikey: String, secretapikey: String) -> Self {
     Self {
-      http_client: HttpClient::new(),
+      http_client: http::client(),
+      timeout: http::DEFAULT_TIMEOUT,
       base_url,
       auth: Auth { apikey, secretapikey },
       idempotency_key: None,
@@ -205,6 +209,16 @@ impl Porkbun {
     Mock::new(self)
   }
 
+  /// Returns a client that gives up on a call after `timeout`, response included. The default is 2 minutes.
+  ///
+  /// A write that times out may still have been carried out.
+  pub fn with_timeout(&self, timeout: Duration) -> Self {
+    Self {
+      timeout,
+      ..self.clone()
+    }
+  }
+
   /// Returns a client that sends `key` with every write.
   ///
   /// Repeating a write with the same key within 24 hours returns the first response instead of doing it again.
@@ -250,7 +264,7 @@ impl Porkbun {
   {
     let url = format!("{}{}", self.base_url, path);
 
-    Self::read(self.http_client.post(&url).json(body)).await
+    self.read(self.http_client.post(&url).json(body)).await
   }
 
   /// Sends a POST request with the credentials added to `body`.
@@ -292,10 +306,10 @@ impl Porkbun {
       request = request.header("Idempotency-Key", key);
     }
     let Some(slot) = &self.preview else {
-      return Self::read(request.json(body)).await;
+      return self.read(request.json(body)).await;
     };
     if has_dry_run && slot.get().is_none() {
-      let mut preview: DryRunPreview = Self::read(request.json(&DryRun { dry_run: true, body })).await?;
+      let mut preview: DryRunPreview = self.read(request.json(&DryRun { dry_run: true, body })).await?;
       preview.details.retain(|name, _| name != "status" && name != "dryRun");
       let _ = slot.set(preview);
     }
@@ -312,7 +326,7 @@ impl Porkbun {
     if !query.is_empty() {
       request = request.query(query);
     }
-    Self::read(request).await
+    self.read(request).await
   }
 
   /// Sends a GET request without credentials.
@@ -321,7 +335,7 @@ impl Porkbun {
     if !query.is_empty() {
       request = request.query(query);
     }
-    Self::read(request).await
+    self.read(request).await
   }
 
   /// Sends a write without credentials.
@@ -334,21 +348,31 @@ impl Porkbun {
     self.post(path, body).await
   }
 
-  async fn read<T: DeserializeOwned>(request: RequestBuilder<Async>) -> Result<T> {
-    let response = request.send().await?;
+  async fn read<T: DeserializeOwned>(&self, request: RequestBuilder<Async>) -> Result<T> {
+    let response = request.timeout(self.timeout).send().await?;
     let status = response.status();
+    let retry_after = http::retry_after(&response);
     let text = response.text().await?;
+
+    let api_error = |message| {
+      Error::Api(ApiError {
+        status: status.as_u16(),
+        code: serde_json::from_str::<ErrorCode>(&text).ok().and_then(|error| error.code),
+        message,
+        retry_after,
+      })
+    };
 
     if !status.is_success() {
       return Err(match serde_json::from_str::<Envelope>(&text) {
-        Ok(Envelope { message: Some(message), .. }) => Error::Api(message),
+        Ok(Envelope { message: Some(message), .. }) => api_error(message),
         _ => Error::Http(fibre_http::Error::Status(status.as_u16())),
       });
     }
 
     let envelope: Envelope = serde_json::from_str(&text)?;
     if envelope.status.as_deref() == Some("ERROR") {
-      return Err(Error::Api(
+      return Err(api_error(
         envelope.message.unwrap_or_else(|| "Unknown API error".to_string()),
       ));
     }

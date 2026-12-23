@@ -1,5 +1,6 @@
 //! Contains all serde structs for the Name.com Core API DNS endpoints.
 
+use crate::name_com::types::Page;
 use serde::{Deserialize, Serialize};
 
 // =================================================================================
@@ -30,7 +31,13 @@ pub(crate) struct ListDnsRecordsResponse {
   #[serde(default)]
   pub records: Vec<DnsRecord>,
   pub next_page: Option<i32>,
-  pub last_page: Option<i32>,
+}
+
+impl Page for ListDnsRecordsResponse {
+  type Item = DnsRecord;
+  fn into_parts(self) -> (Vec<DnsRecord>, Option<i32>) {
+    (self.records, self.next_page)
+  }
 }
 
 /// The request body used for creating or updating a DNS record.

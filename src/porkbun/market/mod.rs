@@ -2,7 +2,7 @@
 
 use self::types::*;
 use super::client::Porkbun;
-use crate::Result;
+use crate::{Result, http::segment};
 
 pub mod types;
 
@@ -35,7 +35,7 @@ impl<'a> Market<'a> {
 
   /// Retrieves the closeout of one domain or `None` when it is not on closeout.
   pub async fn closeout(&self, domain: &str) -> Result<Option<Closeout>> {
-    let response: CloseoutLookup = self.client.get(&format!("/closeout/get/{domain}"), &[]).await?;
+    let response: CloseoutLookup = self.client.get(&format!("/closeout/get/{}", segment(domain)), &[]).await?;
     Ok(response.closeout)
   }
 
@@ -43,7 +43,7 @@ impl<'a> Market<'a> {
   pub async fn buy_closeout(&self, domain: &str, options: &CloseoutBuyOptions<'_>) -> Result<CloseoutPurchase> {
     self
       .client
-      .write(&format!("/closeout/buy/{domain}"), options)
+      .write(&format!("/closeout/buy/{}", segment(domain)), options)
       .await
   }
 }

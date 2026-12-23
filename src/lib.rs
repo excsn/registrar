@@ -12,10 +12,33 @@
 //! - `name-com` (requires the "name-com" feature)
 //!
 
+use std::{fmt, time::Duration};
 use thiserror::Error;
 
 #[cfg(any(feature = "porkbun", feature = "name-com"))]
+mod http;
+#[cfg(any(feature = "porkbun", feature = "name-com"))]
 mod redact;
+
+/// An error a registrar's API answered with. `Display` shows the message.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
+pub struct ApiError {
+  /// The HTTP status. Porkbun can report an error with status 200.
+  pub status: u16,
+  /// Porkbun's name for the error, such as "INVALID_DOMAIN". Name.com sends none.
+  pub code: Option<String>,
+  /// The message as the API sent it.
+  pub message: String,
+  /// How long to wait before trying again, when the API says so.
+  pub retry_after: Option<Duration>,
+}
+
+impl fmt::Display for ApiError {
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    f.write_str(&self.message)
+  }
+}
 
 /// A universal error type for all registrar operations.
 ///
@@ -34,9 +57,9 @@ pub enum Error {
   #[error("Failed to parse JSON: {0}")]
   Json(#[from] serde_json::Error),
 
-  /// The registrar's API returned an error message (e.g., "Invalid API Key"), with any HTTP status.
+  /// The registrar's API answered with an error.
   #[error("API Error: {0}")]
-  Api(String),
+  Api(ApiError),
 
   /// A call inside `porkbun::Porkbun::dry_run` has no dry run, so it was not sent. Holds its path.
   #[cfg(feature = "porkbun")]
