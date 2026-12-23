@@ -19,6 +19,7 @@ include = [
   "/README.md",
   "/README.USAGE.md",
   "/API_REFERENCE.md",
+  "/LICENSE",
 ]
 
 [features]

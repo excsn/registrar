@@ -1,10 +1,11 @@
 # registrar
+## Unified, asynchronous and strongly-typed clients for domain registrar APIs.
 
 [![Crates.io](https://img.shields.io/crates/v/registrar.svg)](https://crates.io/crates/registrar)
 [![Docs.rs](https://docs.rs/registrar/badge.svg)](https://docs.rs/registrar)
 [![License](https://img.shields.io/crates/l/registrar.svg)](https://github.com/excsn/registrar/blob/main/LICENSE)
 
-A unified, asynchronous, and strongly-typed client for domain registrar APIs. This crate provides a clean and consistent Rust interface for interacting with various registrars, abstracting away the differences in their specific API protocols. It allows developers to manage domains, DNS records, and other registrar services without needing to write clients for each provider.
+This crate provides a clean and consistent Rust interface for interacting with various registrars, abstracting away the differences in their specific API protocols. It allows developers to manage domains, DNS records and other registrar services without needing to write clients for each provider.
 
 ## Key Features
 
@@ -25,14 +26,14 @@ Add `registrar` to your `Cargo.toml` file. By default, both `porkbun` and `name-
 
 ```toml
 [dependencies]
-registrar = "0.9.0"
+registrar = "0"
 ```
 
 To enable only specific providers and reduce dependencies, disable the default features and specify the ones you need:
 
 ```toml
 [dependencies]
-registrar = { version = "0.9.0", default-features = false, features = ["porkbun"] }
+registrar = { version = "0", default-features = false, features = ["porkbun"] }
 ```
 
 ## Documentation
