@@ -1,5 +1,6 @@
 //! Contains all serde structs for the Porkbun agent naming (ANS) endpoints.
 
+use crate::porkbun::lenient;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -203,6 +204,7 @@ pub struct AgentSearchResult {
   #[serde(default)]
   pub tags: Vec<String>,
   pub updated_at: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub score: Option<i64>,
 }
 
@@ -223,6 +225,7 @@ pub struct AgentEndpoint {
   pub profile: Option<String>,
   pub protocol: Option<String>,
   pub url: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub port: Option<u16>,
   pub metadata_url: Option<String>,
 }
@@ -339,6 +342,7 @@ pub struct ManifestCheck {
   pub authentic: bool,
   pub inconclusive: Option<bool>,
   pub manifest_sha256: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub manifest_bytes: Option<u64>,
   pub artifacts_ok: Option<bool>,
   pub pending_publish: Option<bool>,

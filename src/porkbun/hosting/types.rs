@@ -1,6 +1,7 @@
 //! Contains all serde structs for the Porkbun hosting endpoints.
 
 use crate::{porkbun::types::{Payment, push_query}, redact::Redacted};
+use crate::porkbun::lenient;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{collections::HashMap, fmt};
@@ -8,6 +9,7 @@ use std::{collections::HashMap, fmt};
 /// A price that recurs, in US cents.
 #[derive(Deserialize, Debug, Clone)]
 pub struct HostingCost {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub amount: Option<i64>,
   pub formatted: Option<String>,
   pub interval: Option<String>,
@@ -23,8 +25,10 @@ pub struct HostingPlan {
   pub sku: String,
   pub interval: Option<String>,
   /// In US cents.
+  #[serde(deserialize_with = "lenient::number")]
   pub price: i64,
   pub price_formatted: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub trial_days: Option<u32>,
   pub name: Option<String>,
   /// Porkbun does not document this field's shape.
@@ -80,9 +84,11 @@ pub struct PurchasedHosting {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct HostingPurchase {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub order_id: Option<i64>,
   pub hosting: Option<PurchasedHosting>,
   /// In US cents.
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub charged: Option<i64>,
   pub cost: Option<HostingCost>,
   pub message: Option<String>,
@@ -100,8 +106,11 @@ pub struct SiteSsl {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct SiteStorage {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub used_bytes: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub quota_bytes: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub percent_used: Option<f64>,
   pub note: Option<String>,
 }
@@ -118,6 +127,7 @@ pub struct SearchVisibility {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct SiteOperation {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub id: Option<i64>,
   /// Such as "restore", "factory_reset" or "copy_site".
   pub r#type: Option<String>,
@@ -143,6 +153,7 @@ pub struct StagingSummary {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct WordPressSite {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub site_id: Option<i64>,
   pub php_version: Option<String>,
   pub available_php_versions: Option<Vec<String>>,
@@ -283,6 +294,7 @@ pub(crate) struct PathsBody<'a> {
 #[derive(Deserialize, Debug, Clone)]
 pub struct SiteFile {
   pub path: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub size: Option<u64>,
   /// Set for a text file.
   pub text: Option<String>,
@@ -350,14 +362,17 @@ pub struct WpRequestOptions<'a> {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct WpResponse {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub http_status: Option<u16>,
   /// The WordPress user the call ran as.
   pub acts_as: Option<String>,
   /// WordPress's own JSON.
   pub data: Option<Value>,
   /// Set for a list.
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub total: Option<u64>,
   /// Set for a list.
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub total_pages: Option<u64>,
   pub message: Option<String>,
 }
@@ -392,6 +407,7 @@ pub struct WpMediaOptions<'a> {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct WpMedia {
+  #[serde(deserialize_with = "lenient::number")]
   pub id: i64,
   pub url: Option<String>,
   pub mime_type: Option<String>,
@@ -541,6 +557,7 @@ pub struct Backup {
   pub r#type: Option<String>,
   pub on_demand: Option<bool>,
   pub created_at: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub bytes: Option<u64>,
 }
 
@@ -551,7 +568,9 @@ pub struct BackupList {
   pub target: Option<String>,
   #[serde(default)]
   pub backups: Vec<Backup>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub count: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub total: Option<u64>,
   pub retention: Option<String>,
   pub message: Option<String>,

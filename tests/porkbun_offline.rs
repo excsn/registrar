@@ -15,13 +15,33 @@ fn examples(operation: &str) -> Vec<String> {
   found.iter().map(|example| example.to_string()).collect()
 }
 
-/// Sends the call once per example response, then checks the request line, the credentials and, when given, the rest of the JSON body.
+/// Porkbun sends some numbers as text where its documentation shows a number.
+fn numbers_as_text(value: &mut serde_json::Value) {
+  match value {
+    serde_json::Value::Number(number) => *value = serde_json::Value::String(number.to_string()),
+    serde_json::Value::Array(items) => items.iter_mut().for_each(numbers_as_text),
+    serde_json::Value::Object(fields) => fields.values_mut().for_each(numbers_as_text),
+    _ => {}
+  }
+}
+
+fn examples_with_text_numbers(operation: &str) -> Vec<String> {
+  let mut all = examples(operation);
+  for example in examples(operation) {
+    let mut value = serde_json::from_str(&example).unwrap();
+    numbers_as_text(&mut value);
+    all.push(value.to_string());
+  }
+  all
+}
+
+/// Sends the call once per example response and once with its numbers as text, then checks the request line, the credentials and, when given, the rest of the JSON body.
 macro_rules! operation {
   ($name:ident, $operation:literal, $method:literal $path:literal, $body:expr, |$client:ident| $call:expr) => {
     #[tokio::test]
     async fn $name() {
       let expected: Option<serde_json::Value> = $body;
-      for example in examples($operation) {
+      for example in examples_with_text_numbers($operation) {
         let server = FakeServer::start(&[(200, &example)]);
         let $client = client(&server);
         if let Err(e) = $call.await {

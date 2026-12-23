@@ -1,5 +1,6 @@
 //! Contains all serde structs for the Porkbun sandbox endpoints. Amounts are in US cents.
 
+use crate::porkbun::lenient;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -20,7 +21,9 @@ pub(crate) struct TriggerBody<'a> {
 /// The response after a sandbox top-up.
 #[derive(Deserialize, Debug, Clone)]
 pub struct SandboxTopup {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub granted: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub balance: Option<i64>,
   pub display: Option<String>,
 }
@@ -29,7 +32,9 @@ pub struct SandboxTopup {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct SandboxReset {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub domains_cleared: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub balance: Option<i64>,
   pub message: Option<String>,
 }
@@ -41,6 +46,7 @@ pub struct SandboxWebhook {
   pub event: Option<String>,
   /// The event's own data, whose shape depends on the event.
   pub data: Option<Value>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub endpoints_registered: Option<u64>,
   pub message: Option<String>,
 }

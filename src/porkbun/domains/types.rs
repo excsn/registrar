@@ -58,6 +58,7 @@ pub(crate) struct DomainsBody<'a> {
 /// The result of checking several domains.
 #[derive(Deserialize, Debug, Clone)]
 pub struct BulkCheckResponse {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub checked: Option<u64>,
   /// Keyed by domain name.
   #[serde(default, deserialize_with = "lenient::map")]
@@ -101,6 +102,7 @@ pub struct Transfer {
   pub status: String,
   pub status_description: Option<String>,
   pub transfer_date: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub order_id: Option<i64>,
 }
 
@@ -117,7 +119,9 @@ pub struct RegistrationRequirements {
   pub tld: Option<String>,
   pub api_registerable: Option<bool>,
   pub not_api_registerable_reason: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub registration_duration_years: Option<u32>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub max_registration_years: Option<u32>,
   pub whois_privacy_supported: Option<bool>,
   pub requires_validated_address: Option<bool>,

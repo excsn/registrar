@@ -1,6 +1,7 @@
 //! Contains all serde structs for the Porkbun marketplace, aftermarket and closeout endpoints.
 
 use crate::porkbun::types::{Payment, push_query};
+use crate::porkbun::lenient;
 use serde::{Deserialize, Serialize};
 
 /// Filters for marketplace listings.
@@ -33,14 +34,17 @@ pub struct Listing {
   pub domain: String,
   pub tld: Option<String>,
   pub create_date: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub sld_length: Option<u32>,
   /// In US dollars.
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub price: Option<f64>,
 }
 
 /// One page of marketplace listings.
 #[derive(Deserialize, Debug, Clone)]
 pub struct ListingResponse {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub count: Option<u64>,
   pub filtered: Option<bool>,
   #[serde(default)]
@@ -77,6 +81,7 @@ impl AftermarketOptions<'_> {
 pub struct AftermarketListing {
   pub domain: String,
   pub tld: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub price: Option<i64>,
   pub price_display: Option<String>,
   /// "buy_now_price", "minimum_offer" or "current_bid".
@@ -94,7 +99,9 @@ pub struct AftermarketResponse {
   pub exact_match: Option<AftermarketListing>,
   #[serde(default)]
   pub listings: Vec<AftermarketListing>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub count: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub total: Option<u64>,
   #[serde(default)]
   pub sources_unavailable: Vec<String>,
@@ -139,24 +146,36 @@ impl CloseoutOptions<'_> {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Closeout {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub closeout_id: Option<i64>,
   pub domain: String,
   pub tld: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub price: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub provider_renewal_price: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub renewal_price: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub total_price: Option<i64>,
   pub local_domain: Option<bool>,
   /// In years.
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub age: Option<i64>,
   pub registration_date: Option<String>,
   pub end_time: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub name_length: Option<u32>,
   pub is_idn: Option<bool>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub estibot_appraisal: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub monthly_visitors: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub inbound_links: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub expired_revenue: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub other_tld_count: Option<i64>,
 }
 
@@ -164,9 +183,13 @@ pub struct Closeout {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct CloseoutResponse {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub count: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub total_available: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub start: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub limit: Option<u64>,
   #[serde(default)]
   pub closeouts: Vec<Closeout>,
@@ -192,10 +215,15 @@ pub struct CloseoutBuyOptions<'a> {
 #[serde(rename_all = "camelCase")]
 pub struct CloseoutPurchase {
   pub domain: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub order_id: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub closeout_id: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub closeout_price: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub renewal_price: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub total_price: Option<i64>,
   pub message: Option<String>,
 }

@@ -1,7 +1,7 @@
 //! Readers for fields Porkbun sends in more than one JSON type.
 
 use serde::{Deserialize, Deserializer, de::DeserializeOwned};
-use std::collections::HashMap;
+use std::{collections::HashMap, fmt::Display, str::FromStr};
 
 #[derive(Deserialize)]
 #[serde(untagged)]
@@ -31,6 +31,31 @@ pub(crate) fn text<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String,
 /// Text, a number or null.
 pub(crate) fn optional_text<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<String>, D::Error> {
   Ok(Option::<Scalar>::deserialize(deserializer)?.map(Scalar::into_text))
+}
+
+fn parse<E: serde::de::Error, T: FromStr<Err: Display>>(value: &str) -> Result<T, E> {
+  value.parse().map_err(|e| E::custom(format_args!("invalid number {value:?}: {e}")))
+}
+
+/// A number, which may be sent as text.
+pub(crate) fn number<'de, D: Deserializer<'de>, T: FromStr<Err: Display>>(deserializer: D) -> Result<T, D::Error> {
+  parse(&text(deserializer)?)
+}
+
+/// A number, which may be sent as text. Null and empty text are `None`.
+pub(crate) fn optional_number<'de, D: Deserializer<'de>, T: FromStr<Err: Display>>(
+  deserializer: D,
+) -> Result<Option<T>, D::Error> {
+  match optional_text(deserializer)? {
+    Some(value) if !value.is_empty() => parse(&value).map(Some),
+    _ => Ok(None),
+  }
+}
+
+/// A list of numbers, which may be sent as text.
+pub(crate) fn numbers<'de, D: Deserializer<'de>, T: FromStr<Err: Display>>(deserializer: D) -> Result<Vec<T>, D::Error> {
+  let values = Vec::<Scalar>::deserialize(deserializer)?;
+  values.into_iter().map(|value| parse(&value.into_text())).collect()
 }
 
 /// 1 or 0, sent as a number, text or a boolean.

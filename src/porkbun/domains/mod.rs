@@ -52,7 +52,7 @@ impl<'a> Domains<'a> {
     self.client.write_only("/domain/updateAutoRenew", &body).await
   }
 
-  /// Retrieves every transfer into the account.
+  /// Retrieves the active transfers into the account. Completed and canceled ones are left out.
   pub async fn transfers(&self) -> Result<Vec<Transfer>> {
     let response: TransferListResponse = self.client.get("/domain/listTransfers", &[]).await?;
     Ok(response.transfers)

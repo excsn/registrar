@@ -1,6 +1,7 @@
 //! Contains all serde structs for the Porkbun email endpoints. Amounts are in US cents.
 
 use crate::{porkbun::types::Payment, redact::Redacted};
+use crate::porkbun::lenient;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::fmt;
@@ -17,7 +18,9 @@ pub struct EmailForward {
 /// How many of a limited thing are in use.
 #[derive(Deserialize, Debug, Clone)]
 pub struct Usage {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub used: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub max: Option<u64>,
 }
 
@@ -94,6 +97,7 @@ pub struct EmailForwardDeleted {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct Mailbox {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub id: Option<i64>,
   /// `None` until the mailbox is set up.
   pub address: Option<String>,
@@ -103,12 +107,14 @@ pub struct Mailbox {
   pub expires: Option<String>,
   pub quota: Option<String>,
   pub auto_renews: Option<bool>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub renewal_price: Option<i64>,
 }
 
 /// A recurring price.
 #[derive(Deserialize, Debug, Clone)]
 pub struct RecurringPrice {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub amount: Option<i64>,
   pub formatted: Option<String>,
   pub interval: Option<String>,
@@ -210,7 +216,9 @@ pub struct MailboxResponse {
   pub dns_changes: Option<Value>,
   /// IMAP and SMTP settings. Porkbun does not document their shape.
   pub client_settings: Option<Value>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub order_id: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub charged: Option<i64>,
   pub message: Option<String>,
 }
@@ -234,7 +242,9 @@ impl fmt::Debug for MailboxResponse {
 #[serde(rename_all = "camelCase")]
 pub struct MailboxRenewal {
   pub mailbox: Option<Mailbox>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub order_id: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub charged: Option<i64>,
   pub message: Option<String>,
 }

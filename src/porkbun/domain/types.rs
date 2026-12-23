@@ -151,6 +151,7 @@ pub struct DomainAvailability {
   pub premium: String, // "yes" or "no"
   pub additional: AdditionalPricing,
   /// In years.
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub min_duration: Option<u32>,
   pub in_your_account: Option<bool>,
   pub note: Option<String>,
@@ -163,6 +164,7 @@ pub struct RateLimitInfo {
   pub ttl: String,
   #[serde(deserialize_with = "lenient::text")]
   pub limit: String,
+  #[serde(deserialize_with = "lenient::number")]
   pub used: u64,
   pub natural_language: String,
 }
@@ -258,12 +260,16 @@ impl fmt::Debug for TransferOptions<'_> {
 #[serde(rename_all = "camelCase")]
 pub struct DomainOrder {
   pub domain: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub cost: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub order_id: Option<i64>,
   /// Set after a transfer.
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub transfer_id: Option<i64>,
   /// Set after a renewal.
   pub expiration_date: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub balance: Option<i64>,
   pub message: Option<String>,
   pub request_id: Option<String>,
@@ -280,11 +286,16 @@ pub struct OrderPreview {
   pub tld: Option<String>,
   pub premium: Option<bool>,
   /// In years.
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub duration: Option<u32>,
+  #[serde(deserialize_with = "lenient::number")]
   pub cost: i64,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub balance: Option<i64>,
   pub sufficient_funds: Option<bool>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub monthly_spend_limit: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub monthly_spend_so_far: Option<i64>,
   pub within_monthly_spend_limit: Option<bool>,
   pub message: Option<String>,
@@ -312,6 +323,7 @@ pub struct TransferSetup {
   /// 1 or 0.
   #[serde(default, deserialize_with = "lenient::flag")]
   pub zone_ready: u8,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub record_count: Option<u64>,
   /// 1 or 0.
   #[serde(default, deserialize_with = "lenient::flag")]
@@ -332,6 +344,7 @@ pub struct TransferSetup {
 pub struct TransferPreparation {
   pub domain: Option<String>,
   pub zone_ready: Option<bool>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub record_count: Option<u64>,
   pub message: Option<String>,
   #[serde(default)]
@@ -353,7 +366,9 @@ pub struct TransferCancellation {
   pub withdrawn_at_registry: Option<bool>,
   pub refunded: Option<bool>,
   /// In US cents.
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub refund_amount: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub order_id: Option<i64>,
   pub message: Option<String>,
 }

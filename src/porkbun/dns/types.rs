@@ -68,6 +68,7 @@ pub(crate) struct DnsRecordCreateRequest<'a> {
 #[derive(Deserialize, Debug, Clone)]
 pub struct DnsRecordCreateResponse {
   pub status: String,
+  #[serde(deserialize_with = "lenient::number")]
   pub id: u64,
   #[serde(default)]
   pub warnings: Vec<String>,
@@ -172,8 +173,10 @@ pub struct ZoneRecord {
   pub r#type: String,
   pub content: String,
   #[serde(skip_serializing_if = "Option::is_none")]
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub ttl: Option<i64>,
   #[serde(skip_serializing_if = "Option::is_none")]
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub prio: Option<i64>,
 }
 
@@ -206,10 +209,12 @@ pub struct DnsPreflight {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct RestorePoint {
+  #[serde(deserialize_with = "lenient::number")]
   pub id: i64,
   pub taken_at: Option<String>,
   pub reason: Option<String>,
   pub source: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub record_count: Option<u64>,
   pub matches_live: Option<bool>,
 }
@@ -258,10 +263,14 @@ pub struct RestoreFailure {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct DnsRestoreResponse {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub restored_from: Option<i64>,
   /// The restore point holding the zone as it was before.
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub previous_state_saved_as: Option<i64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub restored: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub removed: Option<u64>,
   #[serde(default)]
   pub failed: Vec<RestoreFailure>,
@@ -284,8 +293,11 @@ pub(crate) struct DnsImportBody<'a> {
 /// The response after importing records.
 #[derive(Deserialize, Debug, Clone)]
 pub struct DnsImportResponse {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub created: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub skipped: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub failed: Option<u64>,
   /// Porkbun does not document the shape of an entry.
   #[serde(default)]

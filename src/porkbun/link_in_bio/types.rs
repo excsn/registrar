@@ -1,6 +1,7 @@
 //! Contains all serde structs for the Porkbun Link in Bio endpoints.
 
 use crate::redact::Redacted;
+use crate::porkbun::lenient;
 use serde::{Deserialize, Serialize};
 use std::{collections::HashMap, fmt};
 
@@ -16,6 +17,7 @@ pub struct PagePlan {
   pub sku: Option<String>,
   pub name: Option<String>,
   pub free: Option<bool>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub price: Option<i64>,
   pub interval: Option<String>,
 }
@@ -24,6 +26,7 @@ pub struct PagePlan {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct PageFeatures {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub max_links: Option<u32>,
   pub scheduling: Option<bool>,
   pub animation: Option<bool>,
@@ -67,12 +70,14 @@ impl fmt::Debug for LinkProtection {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct PageLink {
+  #[serde(deserialize_with = "lenient::number")]
   pub id: i64,
   /// "link", "featured" or "category".
   pub r#type: String,
   pub title: String,
   pub url: Option<String>,
   pub enabled: Option<bool>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub position: Option<i64>,
   pub start_date: Option<String>,
   pub end_date: Option<String>,
@@ -103,6 +108,7 @@ pub struct PageAppearance {
   pub preset: Option<String>,
   pub font_family: Option<String>,
   pub button_style: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub radius: Option<i64>,
   pub page_background_mode: Option<String>,
   pub text_align: Option<String>,
@@ -155,6 +161,7 @@ pub struct LinkInBioPage {
   pub is_trial: Option<bool>,
   pub expire_date: Option<String>,
   pub features: Option<PageFeatures>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub link_count: Option<u32>,
   pub profile: Option<PageProfile>,
   /// In display order.

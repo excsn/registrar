@@ -1,6 +1,7 @@
 //! Contains all serde structs for the Porkbun webhook endpoints.
 
 use crate::{porkbun::types::push_query, redact::Redacted};
+use crate::porkbun::lenient;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::fmt;
@@ -18,6 +19,7 @@ pub(crate) struct EventTypesResponse {
 #[derive(Deserialize, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct WebhookEndpoint {
+  #[serde(deserialize_with = "lenient::number")]
   pub id: i64,
   pub url: String,
   pub secret: Option<String>,
@@ -25,6 +27,7 @@ pub struct WebhookEndpoint {
   pub events: Vec<String>,
   /// "ACTIVE" or "DISABLED".
   pub status: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub consecutive_failures: Option<u32>,
   pub last_success_date: Option<String>,
   pub last_failure_date: Option<String>,
@@ -115,13 +118,18 @@ impl DeliveryOptions<'_> {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct WebhookDelivery {
+  #[serde(deserialize_with = "lenient::number")]
   pub id: i64,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub endpoint_id: Option<i64>,
   pub event_type: Option<String>,
   pub event_id: Option<String>,
   pub status: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub attempts: Option<u32>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub max_attempts: Option<u32>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub http_status: Option<u16>,
   pub last_error: Option<String>,
   pub next_attempt_at: Option<String>,
@@ -141,7 +149,10 @@ pub(crate) struct DeliveryResponse {
 pub struct DeliveryListResponse {
   #[serde(default)]
   pub deliveries: Vec<WebhookDelivery>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub total: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub start: Option<u64>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub limit: Option<u64>,
 }

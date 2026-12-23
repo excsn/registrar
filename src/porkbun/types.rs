@@ -67,12 +67,14 @@ pub struct IpResponse {
 #[derive(Deserialize, Debug, Clone)]
 pub struct Coupon {
   pub code: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub max_per_user: Option<i64>,
   /// "yes" or "no".
   pub first_year_only: Option<String>,
   /// `amount` is in US dollars when this is "amount".
   #[serde(rename = "type")]
   pub r#type: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub amount: Option<f64>,
 }
 

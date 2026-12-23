@@ -536,7 +536,7 @@ Provides access to calls that cover more than one domain. Created via `Porkbun::
 * `pub async fn list(&self, options: &ListDomainsOptions<'_>) -> Result<Vec<DomainInfo>>`: Retrieves every domain that matches `options`. This method handles pagination internally, from `options.start` on.
 * `pub async fn check(&self, domains: &[&str]) -> Result<BulkCheckResponse>`: Checks the availability of several domains in one call.
 * `pub async fn set_auto_renew(&self, domains: &[&str], on: bool) -> Result<AutoRenewResponse>`: Turns automatic renewal on or off for several domains.
-* `pub async fn transfers(&self) -> Result<Vec<Transfer>>`: Retrieves every transfer into the account.
+* `pub async fn transfers(&self) -> Result<Vec<Transfer>>`: Retrieves the active transfers into the account. Completed and canceled ones are left out.
 * `pub async fn registration_requirements(&self, tld: &str) -> Result<RegistrationRequirements>`: Retrieves what a TLD requires to register a domain.
 
 ### `porkbun::email::Email`

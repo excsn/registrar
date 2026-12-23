@@ -1,6 +1,7 @@
 //! Contains all serde structs for the Porkbun API key endpoints.
 
 use crate::redact::Redacted;
+use crate::porkbun::lenient;
 use serde::{Deserialize, Serialize};
 use std::fmt;
 
@@ -153,6 +154,7 @@ pub struct ApiKeyShareOptions<'a> {
 #[derive(Deserialize, Debug, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct ApiKeyShareResponse {
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub share_id: Option<i64>,
   pub domain: Option<String>,
   pub shared_with: Option<String>,
@@ -160,6 +162,7 @@ pub struct ApiKeyShareResponse {
   pub approve_url: Option<String>,
   pub expires: Option<String>,
   pub message: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub access_hours: Option<u32>,
 }
 
@@ -169,6 +172,7 @@ pub struct ApiKeyShareResponse {
 #[derive(Deserialize, Clone)]
 #[serde(rename_all = "camelCase")]
 pub struct ApiKeyShare {
+  #[serde(deserialize_with = "lenient::number")]
   pub id: i64,
   pub domain: Option<String>,
   pub shared_with: Option<String>,
@@ -184,6 +188,7 @@ pub struct ApiKeyShare {
   pub qr_code_url: Option<String>,
   pub share_code: Option<String>,
   pub handoff_prompt: Option<String>,
+  #[serde(default, deserialize_with = "lenient::optional_number")]
   pub access_hours: Option<u32>,
   pub access_until: Option<String>,
 }
