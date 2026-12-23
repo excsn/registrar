@@ -5,7 +5,7 @@ edition = "2024"
 license = "MPL-2.0"
 authors = ["Excerion Sun <dev@excsn.com>"]
 
-description = "A client for domain registrar APIs like Porkbun and Name.com"
+description = "Domain registrar API clients for Porkbun and Name.com: domains, DNS, orders, transfers and more"
 keywords = ["api", "dns", "domain", "registrar", "porkbun"]
 categories = ["api-bindings", "web-programming"]
 
